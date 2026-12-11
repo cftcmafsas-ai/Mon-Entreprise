@@ -412,7 +412,7 @@ using (private.has_company_access(organization_id,array['admin','hr','manager'])
 drop policy if exists company_memberships_manage on public.company_memberships;
 create policy company_memberships_manage on public.company_memberships for all to authenticated
 using (private.has_company_access(organization_id,array['admin','hr']))
-with check (private.has_company_access(organization_id,array['admin','hr']) and role <> 'admin' or private.has_company_access(organization_id,array['admin','hr']));
+with check (private.has_company_access(organization_id,array['admin']) or (private.has_company_access(organization_id,array['hr']) and role <> 'admin'));
 
 -- Profil et organisation : membres actifs en lecture, direction/RH en écriture.
 do $$
