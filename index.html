@@ -94,8 +94,8 @@ const definitions={
   ['name','Nom de l’entreprise','text',true],['legal_form','Forme juridique','text'],['siret','SIRET','text'],['vat','N° TVA intracommunautaire','text'],['email','Adresse e-mail professionnelle','email'],['phone','Téléphone','tel'],['website','Site internet','url'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['contact_name','Responsable / dirigeant','text'],['notes','Informations complémentaires','textarea']
  ],columns:['name','legal_form','siret']},
  employees:{title:'Employés',intro:'Conservez les fiches professionnelles, les fonctions et les informations utiles de chaque salarié.',fields:[
-  ['first_name','Prénom','text',true],['last_name','Nom','text',true],['email','E-mail professionnel','email'],['phone','Téléphone','tel'],['job_title','Fonction','text'],['team','Équipe / service','text'],['contract_type','Type de contrat','select',false,['CDI','CDD','Alternance','Stage','Intérim','Autre']],['start_date','Date d’arrivée','date'],['status','Statut','select',false,['Actif','En congé','Suspendu','Sorti']],['notes','Notes du dossier','textarea']
- ],columns:['first_name','last_name','job_title','team','status']},
+  ['first_name','Prénom','text',true],['last_name','Nom','text',true],['email','E-mail professionnel','email'],['phone','Téléphone','tel'],['job_title','Fonction','text'],['team','Équipe / service','text'],['contract_type','Type de contrat','select',false,['CDI','CDD','Alternance','Stage','Intérim','Autre']],['start_date','Date d’arrivée','date'],['contract_end_date','Date de fin de contrat','date'],['status','Statut','select',false,['Actif','En congé','Suspendu','Fin de contrat','Sorti']],['notes','Notes du dossier','textarea']
+ ],columns:['first_name','last_name','job_title','team','contract_end_date','status']},
  teams:{title:'Équipes et fonctions',intro:'Organisez les services, les responsables, les missions et les responsabilités.',fields:[
   ['name','Nom de l’équipe / service','text',true],['manager','Responsable','text'],['members','Employés','textarea'],['responsibilities','Missions et responsabilités','textarea'],['notes','Notes','textarea']
  ],columns:['name','manager','responsibilities']},
@@ -126,7 +126,7 @@ const moduleCopy={
  payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
  messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.']
 };
-let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null;
+let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null,choosingCreation=false,creationReturnModule='overview';
 function toast(message){const node=$('toast');node.textContent=message;node.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.style.display='none',3300);}
 async function requestParentSession(){
  if(window.parent===window)return null;
@@ -254,10 +254,26 @@ function renderTable(module,items){
 }
 function openEditor(module,record){
  if(!canEdit()){toast('Votre niveau d’accès ne permet pas de modifier ces informations.');return;}
- if(module==='overview')module='company';
+ if(module==='overview'){openCreationChooser();return;}
+ const def=definitions[module];
+ if(def?.single&&!record){record=primaryRowsFor(module)[0]||null;}
+ choosingCreation=false;
  activeModule=module;
  editing={module,record:record||null};
  render();
+}
+function openCreationChooser(){
+ if(!canEdit()){toast('Votre niveau d’accès ne permet pas de créer des éléments.');return;}
+ clearTimeout(autoSaveTimer);
+ creationReturnModule=activeModule;
+ choosingCreation=true;
+ editing=null;
+ render();
+}
+function renderCreationChooser(){
+ const items=Object.entries(definitions).map(([key,def])=>({key,title:def.title,description:def.intro}));
+ $('content').innerHTML='<div class="editor-page"><div class="editor-page-head"><div><div class="eyebrow">Nouvelle création</div><h3>Que souhaitez-vous ajouter ?</h3><p style="margin:4px 0 0;color:var(--muted);font-size:12px">Choisissez une rubrique. Son formulaire dédié s’ouvrira sur toute la page.</p></div><button class="btn" type="button" id="backFromChooser">← Retour</button></div><div class="cards">'+items.map(item=>'<button class="module-card" type="button" style="text-align:left;color:inherit;cursor:pointer" data-create-module="'+esc(item.key)+'"><h4>'+esc(item.title)+'</h4><p>'+esc(item.description)+'</p><span class="tag" style="margin-top:12px">Créer une fiche →</span></button>').join('')+'</div></div>';
+ $('backFromChooser').addEventListener('click',()=>{choosingCreation=false;activeModule=creationReturnModule;render();});
 }
 function renderEditorPage(){
  const module=editing.module,record=editing.record,def=definitions[module],payload=record?.payload||{};
@@ -350,18 +366,20 @@ async function deleteRecord(module,key){
  if(error)throw error;await loadRecords();render();toast('Élément supprimé.');
 }
 function render(){
- $('app').classList.toggle('editor-mode',!!editing);
+ $('app').classList.toggle('editor-mode',!!editing||choosingCreation);
  const copy=moduleCopy[activeModule]||moduleCopy.overview;
  $('heroEyebrow').textContent=copy[0];$('heroTitle').textContent=copy[1];$('heroText').textContent=copy[2];
  $('stats').hidden=activeModule!=='overview';
  document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.module===activeModule));
+ if(choosingCreation){renderCreationChooser();return;}
  if(editing){renderEditorPage();return;}
  if(activeModule==='overview')renderOverview();else renderModule(activeModule);
 }
-$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{activeModule=button.dataset.module;render();});}else{activeModule=button.dataset.module;render();}}});
-$('sidebarAdd').addEventListener('click',()=>openEditor(activeModule,null));
+$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{choosingCreation=false;activeModule=button.dataset.module;render();});}else{choosingCreation=false;activeModule=button.dataset.module;render();}}});
+$('sidebarAdd').addEventListener('click',()=>activeModule==='overview'?openCreationChooser():openEditor(activeModule,null));
 $('content').addEventListener('click',async event=>{
- const go=event.target.closest('[data-go]');if(go){activeModule=go.dataset.go;render();return;}
+ const create=event.target.closest('[data-create-module]');if(create){openEditor(create.dataset.createModule,null);return;}
+ const go=event.target.closest('[data-go]');if(go){choosingCreation=false;activeModule=go.dataset.go;render();return;}
  const edit=event.target.closest('[data-edit]');if(edit){const row=rowsFor(edit.dataset.edit).find(r=>r.record_key===edit.dataset.key);if(!row){toast('Cette fiche est introuvable. Actualisez la rubrique puis réessayez.');return;}openEditor(edit.dataset.edit,row);return;}
  const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
 });
