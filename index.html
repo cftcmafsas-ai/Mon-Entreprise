@@ -126,7 +126,7 @@ const moduleCopy={
  payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
  messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.']
 };
-let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null,choosingCreation=false,creationReturnModule='overview';
+let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null,choosingCreation=false,creationReturnModule='overview',editorReturnToChooser=false;
 function toast(message){const node=$('toast');node.textContent=message;node.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.style.display='none',3300);}
 async function requestParentSession(){
  if(window.parent===window)return null;
@@ -255,8 +255,10 @@ function renderTable(module,items){
 function openEditor(module,record){
  if(!canEdit()){toast('Votre niveau d’accès ne permet pas de modifier ces informations.');return;}
  if(module==='overview'){openCreationChooser();return;}
+ const cameFromChooser=choosingCreation;
  const def=definitions[module];
  if(def?.single&&!record){record=primaryRowsFor(module)[0]||null;}
+ editorReturnToChooser=cameFromChooser;
  choosingCreation=false;
  activeModule=module;
  editing={module,record:record||null};
@@ -280,7 +282,7 @@ function renderEditorPage(){
  const categoryOptions=Object.entries(definitions).filter(([key])=>key!==module&&key!=='company');
  const categoryMarkup=categoryOptions.map(([key,item])=>'<label class="category-pick"><input type="checkbox" name="categories" value="'+esc(key)+'" '+((payload.categories||[]).includes(key)?'checked':'')+'><span>'+esc(item.title)+'</span></label>').join('');
  $('content').innerHTML='<div class="editor-page">'+
-  '<div class="editor-page-head"><div><div class="eyebrow">'+(record?'Fiche existante':'Nouvelle fiche')+'</div><h3>'+(record?'Modifier : ':'Créer : ')+esc(def.title)+'</h3><p style="margin:4px 0 0;color:var(--muted);font-size:12px">Tous les changements sont enregistrés automatiquement.</p></div><div style="display:flex;align-items:center;gap:10px"><span class="autosave" id="autosaveStatus">● Sauvegarde automatique activée</span><button class="btn" type="button" id="backToCategory">← Retour</button></div></div>'+
+  '<div class="editor-page-head"><div><div class="eyebrow">'+(record?'Fiche existante':'Nouvelle fiche')+'</div><h3>'+(record?'Modifier : ':'Créer : ')+esc(def.title)+'</h3><p style="margin:4px 0 0;color:var(--muted);font-size:12px">Tous les changements sont enregistrés automatiquement.</p></div><div style="display:flex;align-items:center;gap:10px"><span class="autosave" id="autosaveStatus">● Sauvegarde automatique activée</span><button class="btn" type="button" id="backToCategory">'+(editorReturnToChooser?'← Retour au choix':'← Retour à la rubrique')+'</button></div></div>'+
   '<form id="pageRecordForm" class="editor-section" autocomplete="off"><div class="form-grid">'+def.fields.map(f=>{
    const key=f[0],value=payload[key]??'',type=f[2],required=f[3]===true,options=f[4];let control='';
    if(type==='textarea')control='<textarea class="field" name="'+key+'" data-autosave '+(required?'required':'')+'>'+esc(value)+'</textarea>';
@@ -358,6 +360,7 @@ async function leaveEditor(){
  if(!saved)return;
  editing=null;
  await loadRecords();
+ if(editorReturnToChooser){choosingCreation=true;editorReturnToChooser=false;}
  render();
 }
 async function deleteRecord(module,key){
