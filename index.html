@@ -444,6 +444,89 @@ function scheduleAutoSave(){
  clearTimeout(autoSaveTimer);
  autoSaveTimer=setTimeout(()=>saveDraft(),650);
 }
+async function persistRelationalRecord(module,payload,record){
+ if(module==='company'){
+  const settings={contact_name:payload.contact_name||'',notes:payload.notes||''};
+  const row={organization_id:organizationId,legal_name:payload.name||'Entreprise',trade_name:payload.name||null,
+   legal_form:payload.legal_form||null,siret:payload.siret||null,vat_number:payload.vat||null,
+   email:payload.email||null,phone:payload.phone||null,website:payload.website||null,
+   address_line1:payload.address||null,postal_code:payload.postal_code||null,city:payload.city||null,
+   country_code:(payload.country||'FR').toUpperCase().slice(0,2),settings,updated_at:new Date().toISOString()};
+  let result;
+  if(companyProfileId)result=await supabase.from('company_profiles').update(row).eq('id',companyProfileId).select('id').single();
+  else result=await supabase.from('company_profiles').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  companyProfileId=result.data.id;
+  return {id:companyProfileId,record_key:companyProfileId,module_key:'company',payload};
+ }
+ if(module==='employees'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const row={organization_id:organizationId,company_id:companyProfileId,
+   first_name:payload.first_name||'',last_name:payload.last_name||'',
+   birth_date:payload.birth_date||null,address_line1:payload.address||null,
+   postal_code:payload.postal_code||null,city:payload.city||null,country_code:(payload.country||'FR').toUpperCase().slice(0,2),
+   work_email:payload.email||null,work_phone:payload.phone||null,job_title:payload.job_title||null,
+   hire_date:payload.start_date||null,termination_date:payload.contract_end_date||null,
+   employment_status:({'Actif':'active','En congé':'on_leave','Suspendu':'suspended','Fin de contrat':'ended','Sorti':'ended'})[payload.status]||'active',
+   notes:payload.notes||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('employees').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('employees').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:'employees',payload};
+ }
+ if(module==='teams'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employees=employeeResult.data||[];
+  const manager=employees.find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.manager||'').trim().toLocaleLowerCase('fr'));
+  const row={organization_id:organizationId,company_id:companyProfileId,name:payload.name||'Équipe',
+   description:[payload.responsibilities,payload.notes].filter(Boolean).join('\n\n')||null,
+   manager_employee_id:manager?.id||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('company_teams').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('company_teams').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  const teamId=result.data.id;
+  const memberNames=(payload.members||'').split(/[\n,;]+/).map(x=>x.trim().toLocaleLowerCase('fr')).filter(Boolean);
+  const matched=employees.filter(e=>memberNames.includes((e.first_name+' '+e.last_name).toLocaleLowerCase('fr')));
+  const clear=await supabase.from('company_team_members').delete().eq('team_id',teamId).eq('organization_id',organizationId);
+  if(clear.error)throw clear.error;
+  if(matched.length){
+   const inserted=await supabase.from('company_team_members').insert(matched.map(e=>({organization_id:organizationId,team_id:teamId,employee_id:e.id})));
+   if(inserted.error)throw inserted.error;
+  }
+  return {id:teamId,record_key:teamId,module_key:'teams',payload};
+ }
+ if(module==='leave'){
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employee=(employeeResult.data||[]).find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.employee||'').trim().toLocaleLowerCase('fr'));
+  if(!employee)throw new Error('Sélectionnez un employé déjà enregistré dans les dossiers salariés.');
+  if(!payload.start_date||!payload.end_date)throw new Error('Renseignez les dates de début et de fin.');
+  const typeName=payload.type||'Congés payés';
+  const code=typeName.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'autre';
+  let typeResult=await supabase.from('leave_types').select('id').eq('organization_id',organizationId).eq('code',code).limit(1).maybeSingle();
+  if(typeResult.error)throw typeResult.error;
+  let leaveTypeId=typeResult.data?.id;
+  if(!leaveTypeId){
+   const created=await supabase.from('leave_types').insert({organization_id:organizationId,company_id:companyProfileId,code,name:typeName,paid:true}).select('id').single();
+   if(created.error)throw created.error;leaveTypeId=created.data.id;
+  }
+  const span=Math.max(1,Math.round((Date.parse(payload.end_date+'T00:00:00Z')-Date.parse(payload.start_date+'T00:00:00Z'))/86400000)+1);
+  const row={organization_id:organizationId,employee_id:employee.id,leave_type_id:leaveTypeId,
+   start_date:payload.start_date,end_date:payload.end_date,requested_days:Number(payload.days)||span,
+   status:({'À valider':'pending','Acceptée':'approved','Refusée':'rejected','Annulée':'cancelled'})[payload.status]||'pending',
+   employee_comment:payload.notes||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('leave_requests').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('leave_requests').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:'leave',payload};
+ }
+ return null;
+}
 async function saveDraft(){
  if(!editing||!user?.id)return true;
  if(autoSavePromise){
@@ -457,6 +540,14 @@ async function saveDraft(){
  if(!hasContent){setSaveStatus('En attente de votre première information.');return true;}
  const work=(async()=>{
   setSaveStatus('● Enregistrement en cours…');
+  const relational=await persistRelationalRecord(module,payload,record);
+  if(relational){
+   if(editing)editing.record=relational;
+   records=records.filter(r=>!(r.module_key===module&&r.id===relational.id));
+   records.push(relational);
+   updateStats();
+   return;
+  }
   if(record?.id){
    const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('id',record.id);
    if(error)throw error;
@@ -476,9 +567,7 @@ async function saveDraft(){
  }catch(error){
   setSaveStatus('Erreur de sauvegarde : '+(error.message||error),true);
   return false;
- }finally{
-  autoSavePromise=null;
- }
+ }finally{autoSavePromise=null;}
 }
 async function leaveEditor(){
  clearTimeout(autoSaveTimer);
