@@ -200,7 +200,7 @@ async function loadRecords(){
 function primaryRowsFor(module){return records.filter(row=>row.module_key===module);}
 function rowsFor(module){return records.filter(row=>row.module_key===module||(Array.isArray(row.payload?.categories)&&row.payload.categories.includes(module)));}
 function updateStats(){
- $('statEmployees').textContent=String(primaryRowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length);
+ $('statEmployees').textContent=String(primaryRowsFor('employees').filter(r=>!['Sorti','Fin de contrat'].includes(r.payload.status||'Actif')).length);
  $('statTeams').textContent=String(primaryRowsFor('teams').length);
  $('statRequests').textContent=String(primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length);
  $('statLeave').textContent=String(primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length);
@@ -215,7 +215,7 @@ function emptyState(title,description,button){
 }
 function renderOverview(){
  const company=primaryRowsFor('company')[0]?.payload||{};
- const employeeCount=primaryRowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length;
+ const employeeCount=primaryRowsFor('employees').filter(r=>!['Sorti','Fin de contrat'].includes(r.payload.status||'Actif')).length;
  const pending=primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length;
  const pendingLeave=primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
  const cards=[
@@ -249,7 +249,7 @@ function renderTable(module,items){
  const def=definitions[module],cols=def.columns;
  if(!items.length)return emptyState('Aucun élément enregistré.','Ajoutez votre premier élément pour commencer à organiser cette rubrique.',true);
  const headings=cols.map(key=>'<th>'+esc(def.fields.find(f=>f[0]===key)?.[1]||key)+'</th>').join('');
- const rows=items.map(row=>{const p=row.payload||{},source=row.module_key;const fallback=p.name||[p.first_name,p.last_name].filter(Boolean).join(' ')||p.title||p.subject||p.employee||p.period||'Fiche liée';return '<tr>'+cols.map((key,index)=>'<td>'+esc(formatValue(p[key]||(index===0?fallback:''),key))+'</td>').join('')+'<td><div class="row-actions">'+(canEdit()?'<button class="btn small" data-edit="'+esc(source)+'" data-key="'+esc(row.record_key)+'">Modifier</button>':'<span class="tag">Lecture seule</span>')+(accessLevel==='admin'?'<button class="btn small danger" data-delete="'+esc(source)+'" data-key="'+esc(row.record_key)+'" aria-label="Supprimer">Supprimer</button>':'')+'</div></td></tr>';}).join('');
+ const rows=items.map(row=>{const p=row.payload||{},source=row.module_key;const fallback=p.name||[p.first_name,p.last_name].filter(Boolean).join(' ')||p.title||p.subject||p.employee||p.period||'Fiche liée';return '<tr>'+cols.map((key,index)=>'<td>'+esc(formatValue(p[key]||(index===0?fallback:''),key))+'</td>').join('')+'<td><div class="row-actions">'+(canEdit()?'<button class="btn small" data-edit="'+esc(source)+'" data-key="'+esc(row.record_key)+'">Modifier</button>':'<span class="tag">Lecture seule</span>')+(canEdit()?'<button class="btn small danger" data-delete="'+esc(source)+'" data-key="'+esc(row.record_key)+'" aria-label="Supprimer">Supprimer</button>':'')+'</div></td></tr>';}).join('');
  return '<div class="toolbar"><input class="field" id="tableSearch" placeholder="Rechercher dans cette rubrique…"><span class="tag">'+items.length+' élément(s)</span></div><div class="table-wrap"><table><thead><tr>'+headings+'<th style="text-align:right">Actions</th></tr></thead><tbody id="tableRows">'+rows+'</tbody></table></div>';
 }
 function openEditor(module,record){
@@ -361,7 +361,7 @@ async function leaveEditor(){
  render();
 }
 async function deleteRecord(module,key){
- if(!(user?.is_anonymous||accessLevel==='admin')||!confirm('Supprimer définitivement cet élément ?'))return;
+ if(!canEdit()||!confirm('Supprimer définitivement cet élément ? Cette action est irréversible.'))return;
  const {error}=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
  if(error)throw error;await loadRecords();render();toast('Élément supprimé.');
 }
