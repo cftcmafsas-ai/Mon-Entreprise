@@ -353,6 +353,11 @@ async function loadRecords(){
    members:(membersByTeam.get(t.id)||[]).join(', '),responsibilities:t.description||'',notes:''
   }});
  }
+ for(const employeeRecord of normalized.filter(row=>row.module_key==='employees')){
+  const employeeId=employeeRecord.id;
+  const teamNames=(teams.data||[]).filter(team=>(teamMembers.data||[]).some(link=>link.team_id===team.id&&link.employee_id===employeeId)).map(team=>team.name);
+  employeeRecord.payload.team=teamNames.join(', ');
+ }
  const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
  for(const request of leaveRequests.data||[]){
   const employee=employeeById.get(request.employee_id),type=leaveTypeById.get(request.leave_type_id);
