@@ -356,11 +356,19 @@ async function start(){
   await loadRecords();
   render();
   if(!user){
-   $('content').insertAdjacentHTML('afterbegin','<div class="notice">Mon Entreprise reste accessible directement, comme Contact Intelligent. Connectez-vous à Mon Univers pour retrouver vos données privées et vos droits de modification.</div>');
+   $('authPanel').hidden=false;
+   $('authStatus').textContent='● Non connecté';
+   $('logoutButton').hidden=true;
+  }else{
+   $('authPanel').hidden=true;
+   $('authStatus').textContent='● Connecté';
+   $('logoutButton').hidden=false;
   }
  }catch(error){
   user=null;records=[];updateStats();render();
-  $('content').insertAdjacentHTML('afterbegin','<div class="notice warning">Connexion aux données centrales indisponible : '+esc(error.message||'Erreur de connexion')+'</div>');
+  $('authPanel').hidden=false;
+  $('authStatus').textContent='● Connexion requise';
+  $('loginFeedback').textContent='Accès aux données indisponible : '+(error.message||'Erreur de connexion');
  }
 }
 start();
