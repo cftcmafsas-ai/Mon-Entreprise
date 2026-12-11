@@ -108,6 +108,23 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 .auth-gate h2{margin:0 0 8px;color:#10243a}.auth-gate p{color:#263b50}.auth-gate form{display:grid;gap:12px;margin-top:18px}.auth-gate label{display:grid;gap:5px;color:#18324a;font-weight:750;font-size:13px}.auth-gate input{width:100%;padding:12px;border:1.5px solid #009dff;border-radius:10px;background:rgba(255,255,255,.9);color:#10243a}.auth-gate button{padding:12px 16px;border:1px solid #007bdb;border-radius:11px;background:linear-gradient(110deg,#009dff,#416cff);color:#fff;font-weight:800}.auth-gate button:disabled{opacity:.6;cursor:wait}.auth-feedback{min-height:20px;margin-top:10px;color:#173b59;font-size:13px}.auth-feedback.error{color:#a3223c}
 
 
+/* Encadré bleu du texte d’accueil : contour uniquement, intérieur transparent. */
+#app .hero-copy-frame{
+  display:inline-block;
+  max-width:100%;
+  padding:15px 19px;
+  border:1.5px solid var(--electric-blue,#009dff);
+  border-radius:14px;
+  background:transparent!important;
+}
+#app .hero-copy-frame .eyebrow,
+#app .hero-copy-frame h2,
+#app .hero-copy-frame p{
+  color:#fff!important;
+  font-weight:800!important;
+}
+#app .hero-copy-frame h2{margin-top:5px}
+#app .hero-copy-frame p{line-height:1.55}
 /* Couleur temporaire des écritures uniquement — conserver intégralement la transparence. */
 body,#app,#app .workspace,#app .main,#app .content{color:#b83278!important}
 #app h1,#app h2,#app h3,#app h4,#app h5,
@@ -170,7 +187,7 @@ body,#app,#app .workspace,#app .main,#app .content{color:#b83278!important}
   </aside>
   <main class="main">
    <section class="hero">
-    <div class="hero-top"><div><div class="eyebrow" id="heroEyebrow">Pilotage professionnel</div><h2 id="heroTitle">Votre entreprise, réunie dans un seul espace.</h2><p id="heroText">Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.</p></div><span class="secure">Données privées</span></div>
+    <div class="hero-top"><div class="hero-copy-frame"><div class="eyebrow" id="heroEyebrow">Pilotage professionnel</div><h2 id="heroTitle">Votre entreprise, réunie dans un seul espace.</h2><p id="heroText">Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.</p></div><span class="secure">Données privées</span></div>
    </section>
    <section class="stats" id="stats">
     <article class="stat"><small>Employés</small><strong id="statEmployees">0</strong></article>
