@@ -12,7 +12,7 @@ body:before,body:after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-e
 body:before{background:radial-gradient(circle at 8% 18%,rgba(95,227,255,.25) 0 2px,transparent 4px),radial-gradient(circle at 28% 78%,rgba(166,135,255,.3) 0 3px,transparent 6px),radial-gradient(circle at 67% 24%,rgba(255,136,221,.23) 0 2px,transparent 5px),radial-gradient(circle at 89% 72%,rgba(83,222,255,.22) 0 3px,transparent 6px);animation:drift 26s ease-in-out infinite alternate}
 body:after{background:radial-gradient(ellipse at 15% 50%,rgba(0,193,255,.11),transparent 38%),radial-gradient(ellipse at 84% 48%,rgba(160,84,255,.12),transparent 42%);filter:blur(32px)}
 @keyframes drift{to{transform:translate3d(1.5%,-1%,0) scale(1.03)}}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px 26px 34px}
+button,input,select,textarea{font:inherit}\n.side-brand{display:flex;align-items:center;gap:10px;padding:7px 8px 14px;margin-bottom:8px;border-bottom:1px solid rgba(103,201,255,.2)}.side-brand-logo{width:42px;height:42px;object-fit:contain;background:transparent;border-radius:10px}.side-brand strong{font-size:15px;font-weight:800;color:#fff}\nbutton{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px 26px 34px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;margin-bottom:20px;border:1px solid var(--line);border-radius:20px;background:rgba(4,15,37,.22);box-shadow:0 0 28px rgba(34,192,255,.1),inset 0 1px rgba(255,255,255,.16);backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:13px;min-width:0}.brand-logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:16px;padding:3px;box-shadow:0 0 22px rgba(65,205,255,.22)}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}.brand h1{font-size:clamp(20px,2.4vw,27px);line-height:1.1;margin:2px 0 3px}.brand p{margin:0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .btn{border:1px solid rgba(111,207,255,.44);border-radius:12px;padding:9px 13px;color:var(--text);background:rgba(9,28,57,.28);font-weight:700;transition:.18s}.btn:hover{border-color:var(--cyan);box-shadow:0 0 17px rgba(57,214,255,.2);transform:translateY(-1px)}.btn.primary{border-color:rgba(255,255,255,.45);background:linear-gradient(110deg,rgba(0,211,255,.82),rgba(67,110,255,.82) 48%,rgba(151,83,255,.84));box-shadow:0 0 20px rgba(39,193,255,.2)}.btn.ghost{background:transparent}.btn.small{padding:6px 9px;font-size:12px}.btn.danger{border-color:rgba(255,133,164,.55);color:#ffd7e2}
@@ -195,7 +195,7 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
  </header>
  <div class="workspace" id="workspace">
   <aside class="sidebar">
-   <div class="side-title">Espace entreprise</div>
+   <div class="side-brand"><img class="side-brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><strong>Mon Entreprise</strong></div>
    <button class="btn primary sidebar-add" id="sidebarAdd" type="button">＋ Ajouter</button>
    <nav class="nav" id="nav">
     <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
