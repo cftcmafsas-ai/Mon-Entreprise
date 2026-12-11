@@ -235,15 +235,9 @@ async function getSession(){
    session=verified.data.session;
   }
  }
- // Accès direct : identité anonyme créée en arrière-plan, sans formulaire ni mot de passe.
- if(!session?.user){
-  const anonymous=await supabase.auth.signInAnonymously();
-  if(anonymous.error)throw new Error('Ouverture automatique impossible : '+anonymous.error.message);
-  session=anonymous.data.session;
- }
- if(session.user.is_anonymous){
-  accessLevel='admin';
-  return session;
+ // Mon Entreprise n'accorde aucun accès anonyme : la session doit venir de Mon Univers.
+ if(!session?.user||session.user.is_anonymous){
+  throw new Error('Veuillez ouvrir Mon Entreprise depuis votre session Mon Univers.');
  }
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
@@ -296,7 +290,7 @@ function renderOverview(){
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
-function canEdit(){return !!user&&(user.is_anonymous||accessLevel==='admin'||accessLevel==='user');}
+function canEdit(){return !!user&&!user.is_anonymous&&(accessLevel==='admin'||accessLevel==='user');}
 function renderModule(module){
  activeModule=module;
  const def=definitions[module];if(!def)return renderOverview();
