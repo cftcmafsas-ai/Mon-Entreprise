@@ -102,6 +102,10 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
  box-shadow:0 0 0 2px rgba(0,157,255,.18),0 0 13px rgba(0,157,255,.55)!important;
 }
 #app .modal-head,#app .modal-foot{border-color:rgba(0,157,255,.65)!important}
+
+/* Connexion directe à l'identité centrale : aucun compte ni stockage local métier. */
+.auth-gate{max-width:620px;margin:34px auto;padding:26px;border:1.5px solid var(--electric-blue,#009dff);border-radius:20px;background:rgba(255,255,255,.82);box-shadow:0 0 18px rgba(0,157,255,.2);color:#142333}
+.auth-gate h2{margin:0 0 8px;color:#10243a}.auth-gate p{color:#263b50}.auth-gate form{display:grid;gap:12px;margin-top:18px}.auth-gate label{display:grid;gap:5px;color:#18324a;font-weight:750;font-size:13px}.auth-gate input{width:100%;padding:12px;border:1.5px solid #009dff;border-radius:10px;background:rgba(255,255,255,.9);color:#10243a}.auth-gate button{padding:12px 16px;border:1px solid #007bdb;border-radius:11px;background:linear-gradient(110deg,#009dff,#416cff);color:#fff;font-weight:800}.auth-gate button:disabled{opacity:.6;cursor:wait}.auth-feedback{min-height:20px;margin-top:10px;color:#173b59;font-size:13px}.auth-feedback.error{color:#a3223c}
 </style>
 </head>
 <body>
@@ -113,7 +117,18 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
   </div>
   <div class="top-actions"><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
  </header>
- <div class="workspace">
+  <section class="auth-gate" id="authGate" hidden>
+   <div class="eyebrow">Connexion centralisée</div>
+   <h2>Accéder à Mon Entreprise</h2>
+   <p>Connectez-vous avec les identifiants de votre compte central Mon Univers. Aucun compte séparé n’est créé ici et vos informations restent enregistrées dans l’infrastructure centrale.</p>
+   <form id="directLoginForm" autocomplete="on">
+    <label>Adresse e-mail<input id="directLoginEmail" type="email" autocomplete="username" required placeholder="vous@exemple.fr"></label>
+    <label>Mot de passe Mon Univers<input id="directLoginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"></label>
+    <button id="directLoginSubmit" type="submit">Se connecter</button>
+   </form>
+   <div class="auth-feedback" id="directLoginFeedback" role="status" aria-live="polite"></div>
+  </section>
+ <div class="workspace" id="workspace">
   <aside class="sidebar">
    <div class="side-title">Espace entreprise</div>
    <button class="btn primary sidebar-add" id="sidebarAdd" type="button">＋ Ajouter</button>
@@ -300,10 +315,9 @@ async function getSession(){
    session=verified.data.session;
   }
  }
- // Mon Entreprise n'accorde aucun accès anonyme : la session doit venir de Mon Univers.
- if(!session?.user||session.user.is_anonymous){
-  throw new Error('Veuillez ouvrir Mon Entreprise depuis votre session Mon Univers.');
- }
+ // En accès direct, l'application peut demander une connexion centrale sans ouvrir Mon Univers.
+ // Dans une tuile intégrée, la transmission de session Mon Univers reste prioritaire.
+ if(!session?.user||session.user.is_anonymous)return null;
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
   .eq('user_id',session.user.id)
@@ -311,8 +325,8 @@ async function getSession(){
   .maybeSingle();
  if(accessError)throw accessError;
  if(!access||!['admin','user','viewer'].includes(access.access_level)){
-  await supabase.auth.signOut();
-  throw new Error('Cette application ne fait pas partie de vos autorisations Mon Univers.');
+  await supabase.auth.signOut({scope:'local'});
+  throw new Error('Ce compte ne dispose pas des autorisations nécessaires pour Mon Entreprise.');
  }
  accessLevel=access.access_level;
  return session;
@@ -901,17 +915,50 @@ $('content').addEventListener('click',async event=>{
  const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
 });
 $('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}if(event.target.id==='lexiconSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('[data-lexicon-entry]').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
-async function start(){
- $('app').hidden=false;
+async function activateSession(session){
+ user=session?.user||null;
+ if(!user)throw new Error('La connexion centrale n’a pas fourni de session valide.');
+ await loadRecords();
+ $('authGate').hidden=true;
+ $('workspace').hidden=false;
+ render();
+}
+$('directLoginForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const button=$('directLoginSubmit'),feedback=$('directLoginFeedback');
+ button.disabled=true;feedback.classList.remove('error');feedback.textContent='Vérification de votre compte central…';
  try{
+  const {data,error}=await supabase.auth.signInWithPassword({
+   email:$('directLoginEmail').value.trim(),
+   password:$('directLoginPassword').value
+  });
+  if(error)throw error;
   const session=await getSession();
-  user=session?.user||null;
-  await loadRecords();
+  await activateSession(session||data.session);
  }catch(error){
   user=null;records=[];accessLevel='viewer';updateStats();
-  console.warn('Session Mon Univers indisponible :',error);
+  feedback.classList.add('error');
+  feedback.textContent=error.message||'Connexion impossible. Vérifiez vos identifiants et vos autorisations.';
+ }finally{button.disabled=false;}
+});
+async function start(){
+ $('app').hidden=false;
+ $('workspace').hidden=true;
+ $('authGate').hidden=true;
+ try{
+  const session=await getSession();
+  if(!session){
+   $('authGate').hidden=false;
+   return;
+  }
+  await activateSession(session);
+ }catch(error){
+  user=null;records=[];accessLevel='viewer';updateStats();
+  $('authGate').hidden=false;
+  $('directLoginFeedback').classList.add('error');
+  $('directLoginFeedback').textContent=error.message||'Connexion centrale indisponible.';
+  console.warn('Initialisation de Mon Entreprise :',error);
  }
- render();
 }
 start();
 </script>
