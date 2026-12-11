@@ -121,6 +121,7 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
     <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
     <button data-module="company"><span>▣</span>Identité de l’entreprise</button>
     <button data-module="employees"><span>♙</span>Employés</button>
+    <button data-module="contracts"><span>▤</span>Contrats de travail</button>
     <button data-module="teams"><span>♧</span>Équipes et fonctions</button>
     <button data-module="letters"><span>▤</span>Courriers et documents</button>
     <button data-module="requests"><span>✉</span>Demandes</button>
@@ -169,6 +170,9 @@ const definitions={
  company:{title:'Identité de l’entreprise',intro:'Centralisez les coordonnées et les informations administratives de votre structure.',single:true,fields:[
   ['name','Nom de l’entreprise','text',true],['legal_form','Forme juridique','text'],['siret','SIRET','text'],['vat','N° TVA intracommunautaire','text'],['email','Adresse e-mail professionnelle','email'],['phone','Téléphone','tel'],['website','Site internet','url'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['contact_name','Responsable / dirigeant','text'],['notes','Informations complémentaires','textarea']
  ],columns:['name','legal_form','siret']},
+ contracts:{title:'Contrats de travail',intro:'Suivez les contrats, leurs dates, durées, classifications et informations contractuelles.',fields:[
+  ['employee','Employé','text',true],['contract_type','Type de contrat','select',false,['CDI','CDD','apprentissage','professionnalisation','stage','interim','freelance','autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date'],['trial_period_end','Fin de période d’essai','date'],['weekly_hours','Durée hebdomadaire (heures)','number'],['work_time_type','Organisation du temps','select',false,['full_time','part_time','forfait_days','other']],['job_title','Intitulé du poste','text'],['classification','Classification / coefficient','text'],['gross_monthly_salary','Salaire mensuel brut','number'],['currency','Devise','text'],['status','État du contrat','select',false,['draft','pending_signature','active','suspended','ended','cancelled']],['signed_at','Date de signature','date'],['document_ref','Référence du document','text'],['notes','Notes','textarea']
+ ],columns:['employee','contract_type','start_date','end_date','weekly_hours','status']},
  employees:{title:'Employés',intro:'Conservez les fiches professionnelles, les fonctions et les informations utiles de chaque salarié.',fields:[
   ['first_name','Prénom','text',true],['last_name','Nom','text',true],['birth_date','Date de naissance','date'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['email','E-mail professionnel','email'],['phone','Téléphone','tel'],['job_title','Fonction','text'],['team','Équipe / service','text'],['contract_type','Type de contrat','select',false,['CDI','CDD','Alternance','Stage','Intérim','Autre']],['start_date','Date d’arrivée','date'],['contract_end_date','Date de fin de contrat','date'],['status','Statut','select',false,['Actif','En congé','Suspendu','Fin de contrat','Sorti']],['notes','Notes du dossier','textarea']
  ],columns:['first_name','last_name','birth_date','job_title','team','status']},
@@ -222,6 +226,7 @@ const moduleCopy={
  overview:['Pilotage professionnel','Votre entreprise, réunie dans un seul espace.','Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.'],
  company:['Votre structure','Les informations officielles et les coordonnées de l’entreprise.','Renseignez une seule fiche centrale pour retrouver rapidement les coordonnées et les informations administratives.'],
  employees:['Ressources humaines','Les dossiers de vos employés.','Centralisez les fonctions, coordonnées professionnelles, contrats et informations de suivi.'],
+ contracts:['Administration du personnel','Contrats et avenants.','Suivez les contrats, les dates, les signatures et les classifications applicables.'],
  teams:['Organisation','Les équipes, les services et leurs responsabilités.','Définissez qui fait quoi et identifiez les responsables de chaque service.'],
  letters:['Gestion documentaire','Les courriers et documents administratifs.','Suivez les documents reçus, envoyés et classés, ainsi que les dossiers RH.'],
  requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des employés et conservez les réponses apportées.'],
@@ -311,7 +316,7 @@ async function loadRecords(){
   organizationId=membership?.organization_id||null;
  }
  if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Mon Univers.');
- const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements]=await Promise.all([
+ const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements,contracts,workSchedules,timeEntries]=await Promise.all([
   supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
   supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle(),
   supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name'),
@@ -320,9 +325,12 @@ async function loadRecords(){
   supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false}),
   supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true),
   supabase.from('payroll_periods').select('*').eq('organization_id',organizationId).order('period_start',{ascending:false}),
-  supabase.from('payroll_statements').select('*').eq('organization_id',organizationId).order('payment_date',{ascending:false})
+  supabase.from('payroll_statements').select('*').eq('organization_id',organizationId).order('payment_date',{ascending:false}),
+  supabase.from('employment_contracts').select('*').eq('organization_id',organizationId).order('start_date',{ascending:false}),
+  supabase.from('work_schedules').select('*').eq('organization_id',organizationId).order('valid_from',{ascending:false}),
+  supabase.from('time_entries').select('*').eq('organization_id',organizationId).order('work_date',{ascending:false})
  ]);
- for(const result of [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements])if(result.error)throw result.error;
+ for(const result of [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements,contracts,workSchedules,timeEntries])if(result.error)throw result.error;
  companyProfileId=profile.data?.id||null;
  const normalized=[...(legacy.data||[])];
  if(profile.data){
@@ -361,6 +369,36 @@ async function loadRecords(){
   const employeeId=employeeRecord.id;
   const teamNames=(teams.data||[]).filter(team=>(teamMembers.data||[]).some(link=>link.team_id===team.id&&link.employee_id===employeeId)).map(team=>team.name);
   employeeRecord.payload.team=teamNames.join(', ');
+ }
+ const relatedEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ for(const contract of contracts.data||[]){
+  const employee=relatedEmployeeById.get(contract.employee_id);
+  normalized.push({id:contract.id,record_key:contract.id,module_key:'contracts',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',contract_type:contract.contract_type,
+   start_date:contract.start_date,end_date:contract.end_date||'',trial_period_end:contract.trial_period_end||'',
+   weekly_hours:contract.weekly_hours??'',work_time_type:contract.work_time_type||'',job_title:contract.job_title||'',
+   classification:contract.classification||'',gross_monthly_salary:contract.gross_monthly_salary??'',
+   currency:contract.currency||'EUR',status:contract.status,signed_at:contract.signed_at||'',
+   document_ref:contract.metadata?.document_ref||'',notes:contract.metadata?.notes||''
+  }});
+ }
+ for(const schedule of workSchedules.data||[]){
+  const employee=relatedEmployeeById.get(schedule.employee_id),meta=schedule.schedule||{};
+  normalized.push({id:schedule.id,record_key:schedule.id,module_key:'planning',payload:{
+   name:meta.name||'Planning de travail',team:meta.team||'',employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+   start_date:schedule.valid_from,end_date:schedule.valid_until||'',weekly_hours:schedule.weekly_hours??'',
+   schedule:meta.details||'',status:meta.status||'Publié',notes:meta.notes||''
+  }});
+ }
+ for(const entry of timeEntries.data||[]){
+  const employee=relatedEmployeeById.get(entry.employee_id);
+  const localTime=value=>value?new Date(value).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
+  normalized.push({id:entry.id,record_key:entry.id,module_key:'time',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',work_date:entry.work_date,
+   start_time:localTime(entry.started_at),end_time:localTime(entry.ended_at),break_minutes:entry.break_minutes,
+   entry_type:({work:'Travail',overtime:'Heures supplémentaires',absence:'Absence',travel:'Déplacement',training:'Formation'})[entry.entry_type]||'Travail',
+   status:({draft:'Brouillon',submitted:'Soumis',approved:'Validé',rejected:'Refusé'})[entry.status]||'Brouillon',notes:entry.note||''
+  }});
  }
  const payrollEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
  const payrollPeriodById=new Map((payrollPeriods.data||[]).map(p=>[p.id,p]));
@@ -417,6 +455,7 @@ function renderOverview(){
  const cards=[
   ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
   ['♙','Employés',employeeCount+' dossier(s) salarié(s)','employees'],
+  ['▤','Contrats de travail',primaryRowsFor('contracts').length+' contrat(s)','contracts'],
   ['♧','Équipes et fonctions',primaryRowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
   ['▤','Courriers et documents',primaryRowsFor('letters').length+' élément(s) suivi(s)','letters'],
   ['✉','Demandes',pending+' demande(s) à traiter','requests'],
@@ -632,6 +671,46 @@ async function persistRelationalRecord(module,payload,record){
   }
   return {id:teamId,record_key:teamId,module_key:'teams',payload};
  }
+ if(module==='contracts'||module==='planning'||module==='time'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employee=(employeeResult.data||[]).find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.employee||'').trim().toLocaleLowerCase('fr'));
+  if(!employee)throw new Error('Sélectionnez un employé déjà enregistré dans les dossiers salariés.');
+  let table,row;
+  if(module==='contracts'){
+   if(!payload.start_date)throw new Error('La date de début du contrat est obligatoire.');
+   table='employment_contracts';
+   row={organization_id:organizationId,company_id:companyProfileId,employee_id:employee.id,contract_type:payload.contract_type||'autre',
+    status:payload.status||'draft',start_date:payload.start_date,end_date:payload.end_date||null,
+    trial_period_end:payload.trial_period_end||null,weekly_hours:payload.weekly_hours===''?null:Number(payload.weekly_hours),
+    work_time_type:payload.work_time_type||'other',job_title:payload.job_title||null,classification:payload.classification||null,
+    gross_monthly_salary:payload.gross_monthly_salary===''?null:Number(payload.gross_monthly_salary),
+    currency:(payload.currency||'EUR').toUpperCase().slice(0,3),signed_at:payload.signed_at||null,
+    metadata:{document_ref:payload.document_ref||'',notes:payload.notes||''},updated_at:new Date().toISOString()};
+  }else if(module==='planning'){
+   if(!payload.start_date)throw new Error('La date de début du planning est obligatoire.');
+   table='work_schedules';
+   row={organization_id:organizationId,employee_id:employee.id,valid_from:payload.start_date,valid_until:payload.end_date||null,
+    weekly_hours:payload.weekly_hours===''?null:Number(payload.weekly_hours),
+    schedule:{name:payload.name||'Planning de travail',team:payload.team||'',details:payload.schedule||'',status:payload.status||'Publié',notes:payload.notes||''},
+    updated_at:new Date().toISOString()};
+  }else{
+   if(!payload.work_date)throw new Error('La date travaillée est obligatoire.');
+   const timestamp=value=>value?new Date(payload.work_date+'T'+value+':00').toISOString():null;
+   const entryType=({'Travail':'work','Heures supplémentaires':'overtime','Absence':'absence','Déplacement':'travel','Formation':'training'})[payload.entry_type]||'work';
+   const entryStatus=({'Brouillon':'draft','Soumis':'submitted','Validé':'approved','Refusé':'rejected'})[payload.status]||'draft';
+   table='time_entries';
+   row={organization_id:organizationId,employee_id:employee.id,work_date:payload.work_date,
+    started_at:timestamp(payload.start_time),ended_at:timestamp(payload.end_time),break_minutes:Number(payload.break_minutes)||0,
+    entry_type:entryType,status:entryStatus,note:payload.notes||null,updated_at:new Date().toISOString()};
+  }
+  let result;
+  if(record?.id)result=await supabase.from(table).update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from(table).insert(row).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:module,payload};
+ }
  if(module==='payroll'){
   if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
   const periodText=String(payload.period||'');
@@ -763,7 +842,7 @@ async function leaveEditor(){
 async function deleteRecord(module,key){
  if(!canEdit()||!confirm('Supprimer définitivement cet élément ? Cette action est irréversible.'))return;
  if(module==='company'){toast('La fiche entreprise principale ne peut pas être supprimée depuis cette rubrique.');return;}
- const tables={employees:'employees',teams:'company_teams',leave:'leave_requests'};
+ const tables={employees:'employees',teams:'company_teams',leave:'leave_requests',contracts:'employment_contracts',planning:'work_schedules',time:'time_entries',payroll:'payroll_statements'};
  let result;
  if(tables[module]){
   result=await supabase.from(tables[module]).delete().eq('id',key).eq('organization_id',organizationId);
