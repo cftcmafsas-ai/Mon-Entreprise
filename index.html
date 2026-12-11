@@ -37,7 +37,7 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
    <img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado">
    <div><div class="eyebrow">Votre espace professionnel centralisé</div><h1>Mon Entreprise</h1><p>L’entreprise, ses employés et toute son organisation au même endroit.</p></div>
   </div>
-  <div class="top-actions"><span class="secure" id="authStatus">● Accès indépendant</span><button class="btn ghost" id="logoutButton" type="button" hidden>Déconnexion</button><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
+  <div class="top-actions"><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
  </header>
  <div class="workspace">
   <aside class="sidebar">
@@ -60,17 +60,7 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
     <div class="hero-top"><div><div class="eyebrow" id="heroEyebrow">Pilotage professionnel</div><h2 id="heroTitle">Votre entreprise, réunie dans un seul espace.</h2><p id="heroText">Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.</p></div><span class="secure">Données privées</span></div>
    </section>
    <section class="panel" id="authPanel" hidden style="margin-bottom:14px">
-     <div class="panel-head"><div><h3>Connexion à Mon Entreprise</h3><p>Connectez-vous avec les mêmes identifiants que votre compte Mon Univers. Aucun nouveau compte n’est créé ici.</p></div></div>
-     <form id="directLoginForm" class="form-grid" style="max-width:680px">
-      <div class="form-row"><label for="directLoginEmail">Adresse e-mail</label><input class="field" id="directLoginEmail" name="email" type="email" autocomplete="username" required></div>
-      <div class="form-row"><label for="directLoginPassword">Mot de passe</label><input class="field" id="directLoginPassword" name="password" type="password" autocomplete="current-password" required></div>
-      <div class="form-row full" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit">Se connecter et utiliser l’application</button><button class="btn ghost" id="resetPasswordButton" type="button">Mot de passe oublié ?</button></div>
-      <p class="notice full" id="loginFeedback" role="status" aria-live="polite">La connexion donne accès à vos données privées et aux fonctions de création, modification et suppression selon vos droits.</p>
-     </form>
-    </section>
-    <section class="stats" id="stats">
-    <article class="stat"><small>Employés</small><strong id="statEmployees">0</strong></article>
-    <article class="stat"><small>Équipes</small><strong id="statTeams">0</strong></article>
+     <div class="panel-head"><div><h3>Connexion à Mon Entreprise</h3><p> class="stat"><small>Équipes</small><strong id="statTeams">0</strong></article>
     <article class="stat"><small>Demandes à traiter</small><strong id="statRequests">0</strong></article>
     <article class="stat"><small>Congés en attente</small><strong id="statLeave">0</strong></article>
    </section>
@@ -267,7 +257,7 @@ function openEditor(module,record){
 }
 async function saveRecord(event){
  event.preventDefault();
- if(!editing||!canEdit()||!user?.id){toast('Connectez-vous à Mon Univers pour enregistrer vos modifications.');return;}
+ if(!editing||!canEdit()||!user?.id){toast('Pour enregistrer des données privées, ouvrez cette application depuis Mon Univers.');return;}
  const submit=event.currentTarget.querySelector('button[type="submit"]');
  submit.disabled=true;
  try{
@@ -317,30 +307,6 @@ $('content').addEventListener('click',async event=>{
  const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
 });
 $('recordForm').addEventListener('submit',async event=>{try{await saveRecord(event);}catch(error){toast('Enregistrement impossible : '+(error.message||error));}});
-$('directLoginForm').addEventListener('submit',async event=>{
- event.preventDefault();
- const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),feedback=$('loginFeedback');
- button.disabled=true;feedback.textContent='Connexion en cours…';
- try{
-  const {error}=await supabase.auth.signInWithPassword({email:$('directLoginEmail').value.trim(),password:$('directLoginPassword').value});
-  if(error)throw error;
-  const session=await getSession();
-  if(!session?.user)throw new Error('La connexion n’a pas ouvert de session valide.');
-  user=session.user;
-  await loadRecords();
-  $('authPanel').hidden=true;$('authStatus').textContent='● Connecté';$('logoutButton').hidden=false;
-  render();toast('Connexion réussie. Vous pouvez maintenant utiliser Mon Entreprise.');
- }catch(error){feedback.textContent='Connexion impossible : '+(error.message||'vérifiez vos identifiants et vos autorisations Mon Univers.');}
- finally{button.disabled=false;}
-});
-$('resetPasswordButton').addEventListener('click',()=>{
- location.assign('https://mon-univers.rodolphetorrestirado.com/connexion.html');
-});
-$('logoutButton').addEventListener('click',async()=>{
- const {error}=await supabase.auth.signOut({scope:'local'});
- if(error){toast('Déconnexion impossible : '+error.message);return;}
- user=null;accessLevel='viewer';records=[];updateStats();$('logoutButton').hidden=true;$('authStatus').textContent='● Accès indépendant';$('authPanel').hidden=false;render();
-});
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$('editor').close()));
 $('editor').addEventListener('click',event=>{if(event.target===$('editor'))$('editor').close();});
 $('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
@@ -350,22 +316,11 @@ async function start(){
   const session=await getSession();
   user=session?.user||null;
   await loadRecords();
-  render();
-  if(!user){
-   $('authPanel').hidden=false;
-   $('authStatus').textContent='● Non connecté';
-   $('logoutButton').hidden=true;
-  }else{
-   $('authPanel').hidden=true;
-   $('authStatus').textContent='● Connecté';
-   $('logoutButton').hidden=false;
-  }
  }catch(error){
-  user=null;records=[];updateStats();render();
-  $('authPanel').hidden=false;
-  $('authStatus').textContent='● Connexion requise';
-  $('loginFeedback').textContent='Accès aux données indisponible : '+(error.message||'Erreur de connexion');
+  user=null;records=[];accessLevel='viewer';updateStats();
+  console.warn('Session Mon Univers indisponible :',error);
  }
+ render();
 }
 start();
 </script>
