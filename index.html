@@ -233,13 +233,13 @@ function renderCompany(row){
  const p=row?.payload||{};
  if(!row)return emptyState('Votre fiche entreprise n’est pas encore renseignée.','Ajoutez les informations principales de votre structure.',true);
  const fields=definitions.company.fields;
- return '<div class="cards">'+fields.filter(f=>p[f[0]]).map(f=>'<article class="module-card"><p>'+esc(f[1])+'</p><h4>'+esc(p[f[0]])+'</h4></article>').join('')+'</div><div class="notice">'+esc(p.notes||'Fiche entreprise enregistrée dans Mon Univers.')+'</div><div style="margin-top:14px">'+(canEdit()?'<button class="btn primary" data-edit="company" data-key="profile">Modifier la fiche</button>':'')+'</div>';
+ return '<div class="cards">'+fields.filter(f=>p[f[0]]).map(f=>'<article class="module-card"><p>'+esc(f[1])+'</p><h4>'+esc(p[f[0]])+'</h4></article>').join('')+'</div><div class="notice">'+esc(p.notes||'Fiche entreprise enregistrée dans Mon Univers.')+'</div><div style="margin-top:14px">'+(canEdit()?'<button class="btn primary" data-edit="company" data-key="'+esc(row.record_key)+'">Modifier la fiche</button>':'')+'</div>';
 }
 function renderTable(module,items){
  const def=definitions[module],cols=def.columns;
  if(!items.length)return emptyState('Aucun élément enregistré.','Ajoutez votre premier élément pour commencer à organiser cette rubrique.',true);
  const headings=cols.map(key=>'<th>'+esc(def.fields.find(f=>f[0]===key)?.[1]||key)+'</th>').join('');
- const rows=items.map(row=>'<tr>'+cols.map(key=>'<td>'+esc(formatValue(row.payload[key],key))+'</td>').join('')+'<td><div class="row-actions"><button class="btn small" data-edit="'+module+'" data-key="'+esc(row.record_key)+'">Ouvrir</button>'+(accessLevel==='admin'?'<button class="btn small danger" data-delete="'+module+'" data-key="'+esc(row.record_key)+'" aria-label="Supprimer">×</button>':'')+'</div></td></tr>').join('');
+ const rows=items.map(row=>'<tr>'+cols.map(key=>'<td>'+esc(formatValue(row.payload[key],key))+'</td>').join('')+'<td><div class="row-actions">'+(canEdit()?'<button class="btn small" data-edit="'+module+'" data-key="'+esc(row.record_key)+'">Modifier</button>':'<span class="tag">Lecture seule</span>')+(accessLevel==='admin'?'<button class="btn small danger" data-delete="'+module+'" data-key="'+esc(row.record_key)+'" aria-label="Supprimer">Supprimer</button>':'')+'</div></td></tr>').join('');
  return '<div class="toolbar"><input class="field" id="tableSearch" placeholder="Rechercher dans cette rubrique…"><span class="tag">'+items.length+' élément(s)</span></div><div class="table-wrap"><table><thead><tr>'+headings+'<th style="text-align:right">Actions</th></tr></thead><tbody id="tableRows">'+rows+'</tbody></table></div>';
 }
 function openEditor(module,record){
@@ -257,19 +257,36 @@ function openEditor(module,record){
  $('editor').showModal();
 }
 async function saveRecord(event){
- event.preventDefault();if(!editing||!canEdit())return;
- const module=editing.module,record=editing.record,form=new FormData(event.currentTarget),payload={};
- definitions[module].fields.forEach(f=>{const value=form.get(f[0]);payload[f[0]]=value===null?'':(f[2]==='number'&&value!==''?Number(value):String(value??'').trim());});
- if(module==='company'){
-  const existing=rowsFor('company')[0];
-  if(existing){const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('module_key','company').eq('record_key','profile');if(error)throw error;}
-  else{const {error}=await supabase.from('app_records').insert({owner_id:user.id,app_slug:APP,module_key:'company',record_key:'profile',payload});if(error)throw error;}
- }else if(record){
-  const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',record.record_key);if(error)throw error;
- }else{
-  const {error}=await supabase.from('app_records').insert({owner_id:user.id,app_slug:APP,module_key:module,payload});if(error)throw error;
- }
- $('editor').close();editing=null;await loadRecords();render();toast('Enregistrement confirmé dans Mon Univers.');
+ event.preventDefault();
+ if(!editing||!canEdit()||!user?.id){toast('Connectez-vous à Mon Univers pour enregistrer vos modifications.');return;}
+ const submit=event.currentTarget.querySelector('button[type="submit"]');
+ submit.disabled=true;
+ try{
+  const module=editing.module,record=editing.record,form=new FormData(event.currentTarget),payload={};
+  definitions[module].fields.forEach(f=>{
+   const value=form.get(f[0]);
+   payload[f[0]]=value===null?'':(f[2]==='number'&&value!==''?Number(value):String(value??'').trim());
+  });
+  const requiredMissing=definitions[module].fields.find(f=>f[3]===true&&!String(payload[f[0]]??'').trim());
+  if(requiredMissing)throw new Error('Le champ « '+requiredMissing[1]+' » est obligatoire.');
+  if(record?.id){
+   const {data,error}=await supabase.from('app_records')
+    .update({payload,updated_at:new Date().toISOString()})
+    .eq('owner_id',user.id).eq('app_slug',APP).eq('id',record.id)
+    .select('id').single();
+   if(error)throw error;
+   if(!data)throw new Error('La fiche à modifier est introuvable.');
+  }else{
+   const recordKey=module==='company'?'profile':crypto.randomUUID();
+   const {data,error}=await supabase.from('app_records')
+    .insert({owner_id:user.id,app_slug:APP,module_key:module,record_key:recordKey,payload})
+    .select('id').single();
+   if(error)throw error;
+   if(!data)throw new Error('La fiche n’a pas été créée.');
+  }
+  $('editor').close();editing=null;await loadRecords();render();
+  toast(record?'Fiche modifiée et enregistrée.':'Nouvelle fiche créée et enregistrée.');
+ }finally{submit.disabled=false;}
 }
 async function deleteRecord(module,key){
  if(accessLevel!=='admin'||!confirm('Supprimer définitivement cet élément ?'))return;
@@ -287,7 +304,7 @@ $('nav').addEventListener('click',event=>{const button=event.target.closest('[da
 $('content').addEventListener('click',async event=>{
  const go=event.target.closest('[data-go]');if(go){activeModule=go.dataset.go;render();return;}
  const add=event.target.closest('[data-add]');if(add){openEditor(add.dataset.add,null);return;}
- const edit=event.target.closest('[data-edit]');if(edit){const row=rowsFor(edit.dataset.edit).find(r=>r.record_key===edit.dataset.key);openEditor(edit.dataset.edit,row||null);return;}
+ const edit=event.target.closest('[data-edit]');if(edit){const row=rowsFor(edit.dataset.edit).find(r=>r.record_key===edit.dataset.key);if(!row){toast('Cette fiche est introuvable. Actualisez la rubrique puis réessayez.');return;}openEditor(edit.dataset.edit,row);return;}
  const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
 });
 $('recordForm').addEventListener('submit',async event=>{try{await saveRecord(event);}catch(error){toast('Enregistrement impossible : '+(error.message||error));}});
