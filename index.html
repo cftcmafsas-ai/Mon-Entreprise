@@ -52,6 +52,11 @@ body:before,body:after{display:none!important}
 .field:focus{background:transparent!important;box-shadow:none!important}
 dialog::backdrop{background:transparent!important;backdrop-filter:none!important}
 .brand-logo{background:transparent!important;box-shadow:none!important}
+
+/* Lisibilité : toutes les écritures de l’interface en noir sur le fond transparent. */
+#app,#app *{color:#000!important}
+#app input::placeholder,#app textarea::placeholder{color:#000!important;opacity:1}
+#app select option{color:#000!important}
 </style>
 </head>
 <body>
