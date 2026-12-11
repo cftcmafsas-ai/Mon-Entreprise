@@ -252,10 +252,66 @@ async function getSession(){
  accessLevel=access.access_level;
  return session;
 }
+let organizationId=null,companyProfileId=null;
 async function loadRecords(){
- if(!user){records=[];updateStats();return;}
- const {data,error}=await supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000);
- if(error)throw error;records=data||[];updateStats();
+ if(!user){records=[];organizationId=null;companyProfileId=null;updateStats();return;}
+ const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
+ if(orgError)throw orgError;
+ if(ownedOrg)organizationId=ownedOrg.id;
+ else{
+  const {data:membership,error:membershipError}=await supabase.from('company_memberships').select('organization_id').eq('user_id',user.id).eq('status','active').limit(1).maybeSingle();
+  if(membershipError)throw membershipError;
+  organizationId=membership?.organization_id||null;
+ }
+ if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Mon Univers.');
+ const [legacy,profile,employees,teams,leaveRequests,leaveTypes]=await Promise.all([
+  supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
+  supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle(),
+  supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name'),
+  supabase.from('company_teams').select('*').eq('organization_id',organizationId).order('name'),
+  supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false}),
+  supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true)
+ ]);
+ for(const result of [legacy,profile,employees,teams,leaveRequests,leaveTypes])if(result.error)throw result.error;
+ companyProfileId=profile.data?.id||null;
+ const normalized=[...(legacy.data||[])];
+ if(profile.data){
+  const p=profile.data,settings=p.settings||{};
+  normalized.push({id:p.id,record_key:p.id,module_key:'company',payload:{
+   name:p.trade_name||p.legal_name,legal_form:p.legal_form||'',siret:p.siret||'',vat:p.vat_number||'',
+   email:p.email||'',phone:p.phone||'',website:p.website||'',address:p.address_line1||'',
+   postal_code:p.postal_code||'',city:p.city||'',country:p.country_code||'FR',
+   contact_name:settings.contact_name||'',notes:settings.notes||''
+  }});
+ }
+ for(const e of employees.data||[]){
+  normalized.push({id:e.id,record_key:e.id,module_key:'employees',payload:{
+   first_name:e.first_name,last_name:e.last_name,birth_date:e.birth_date||'',
+   address:e.address_line1||'',postal_code:e.postal_code||'',city:e.city||'',country:e.country_code||'FR',
+   email:e.work_email||e.personal_email||'',phone:e.work_phone||e.personal_phone||'',
+   job_title:e.job_title||'',team:'',contract_type:'Autre',start_date:e.hire_date||'',
+   contract_end_date:e.termination_date||'',status:({active:'Actif',on_leave:'En congé',suspended:'Suspendu',ended:'Sorti',preboarding:'À venir'})[e.employment_status]||'Actif',
+   notes:e.notes||''
+  }});
+ }
+ for(const t of teams.data||[]){
+  normalized.push({id:t.id,record_key:t.id,module_key:'teams',payload:{
+   name:t.name,manager:'',members:'',responsibilities:t.description||'',notes:''
+  }});
+ }
+ const employeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
+ for(const request of leaveRequests.data||[]){
+  const employee=employeeById.get(request.employee_id),type=leaveTypeById.get(request.leave_type_id);
+  normalized.push({id:request.id,record_key:request.id,module_key:'leave',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+   type:type?.name||'Autre',start_date:request.start_date,end_date:request.end_date,
+   days:Number(request.requested_days),status:({pending:'À valider',approved:'Acceptée',rejected:'Refusée',cancelled:'Annulée'})[request.status]||'À valider',
+   notes:request.employee_comment||''
+  }});
+ }
+ records=normalized.sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
+ updateStats();
 }
 function primaryRowsFor(module){return records.filter(row=>row.module_key===module);}
 function rowsFor(module){return records.filter(row=>row.module_key===module||(Array.isArray(row.payload?.categories)&&row.payload.categories.includes(module)));}
