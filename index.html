@@ -53,11 +53,12 @@ body:before,body:after{display:none!important}
 dialog::backdrop{background:transparent!important;backdrop-filter:none!important}
 .brand-logo{background:transparent!important;box-shadow:none!important}
 
-/* Typographie harmonisée avec l’architecture lumineuse : nette, élégante et contrastée. */
+/* Typographie harmonisée : rendu net sur écrans Retina, sans halo sur les glyphes. */
 #app,#app *{
  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
  color:#17212b!important;
- text-shadow:0 1px 0 rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.92)!important;
+ -webkit-font-smoothing:auto!important;
+ text-shadow:none!important;
 }
 #app{font-weight:550}
 #app h1,#app h2,#app h3,#app .title,#app .brand-name,#app .stat strong{
