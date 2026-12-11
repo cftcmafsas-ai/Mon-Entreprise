@@ -182,6 +182,29 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 #app input,#app textarea,#app select,#app .field{
   color:#ffffff!important;
 }
+
+/* Surlignage ajusté au texte : aucun grand cadre derrière les blocs. */
+#app .text-highlight{
+  display:inline!important;
+  width:auto!important;
+  max-width:100%;
+  color:#fff!important;
+  background:#a9d8ff!important;
+  padding:2px 5px;
+  border:0!important;
+  border-radius:3px;
+  box-shadow:none!important;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+/* Les champs gardent leur contour propre et leur fond transparent. */
+#app input,#app textarea,#app select{
+  color:#fff!important;
+  background:transparent!important;
+  caret-color:#fff!important;
+  text-shadow:none!important;
+}
+#app input::placeholder,#app textarea::placeholder{color:#fff!important;opacity:1}
 </style>
 </head>
 <body>
@@ -1013,6 +1036,37 @@ async function activateSession(session){
    toast('Ouverture impossible : '+(error.message||'service central indisponible'));
   }
  }
+/* Applique le surlignage à chaque fragment de texte, y compris au contenu rendu dynamiquement. */
+function highlightVisibleText(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+  acceptNode(node){
+   if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+   const parent=node.parentElement;
+   if(!parent||parent.closest('script,style,textarea,input,select,option,.text-highlight,[contenteditable="true"]'))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;
+  }
+ });
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){
+  const span=document.createElement('span');
+  span.className='text-highlight';
+  node.parentNode.replaceChild(span,node);
+  span.appendChild(node);
+ }
+}
+const textHighlightObserver=new MutationObserver(()=>{
+ if(!highlightVisibleText.busy){
+  highlightVisibleText.busy=true;
+  highlightVisibleText(document.getElementById('app'));
+  highlightVisibleText.busy=false;
+ }
+});
+const appRoot=document.getElementById('app');
+if(appRoot){
+ highlightVisibleText(appRoot);
+ textHighlightObserver.observe(appRoot,{childList:true,subtree:true});
+}
+
 start();
 </script>
 </body>
