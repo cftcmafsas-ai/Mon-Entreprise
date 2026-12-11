@@ -152,6 +152,7 @@ async function getSession(){
   if(current.error)throw current.error;
   session=current.data.session;
  }
+ // Si l'application est ouverte dans Mon Univers, conserver la session centrale.
  if(!session?.user&&window.parent!==window){
   const handoff=await requestParentSession();
   if(handoff){
@@ -160,10 +161,15 @@ async function getSession(){
    session=verified.data.session;
   }
  }
+ // Accès direct : identité anonyme créée en arrière-plan, sans formulaire ni mot de passe.
  if(!session?.user){
-  // Même comportement que Contact Intelligent : l’application reste ouverte de façon autonome.
-  // Les données privées ne sont chargées qu’avec une session Mon Univers valide.
-  return null;
+  const anonymous=await supabase.auth.signInAnonymously();
+  if(anonymous.error)throw new Error('Ouverture automatique impossible : '+anonymous.error.message);
+  session=anonymous.data.session;
+ }
+ if(session.user.is_anonymous){
+  accessLevel='admin';
+  return session;
  }
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
@@ -214,9 +220,9 @@ function renderOverview(){
   ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s) de paie','payroll'],
   ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages']
  ];
- $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers et informations salariales sont actuellement accessibles au compte administrateur autorisé dans Mon Univers. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
+ $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
-function canEdit(){return !!user&&(accessLevel==='admin'||accessLevel==='user');}
+function canEdit(){return !!user&&(user.is_anonymous||accessLevel==='admin'||accessLevel==='user');}
 function renderModule(module){
  activeModule=module;
  const def=definitions[module];if(!def)return renderOverview();
@@ -229,7 +235,7 @@ function renderCompany(row){
  const p=row?.payload||{};
  if(!row)return emptyState('Votre fiche entreprise n’est pas encore renseignée.','Utilisez « + Ajouter » dans la colonne de gauche pour créer la fiche.');
  const fields=definitions.company.fields;
- return '<div class="cards">'+fields.filter(f=>p[f[0]]).map(f=>'<article class="module-card"><p>'+esc(f[1])+'</p><h4>'+esc(p[f[0]])+'</h4></article>').join('')+'</div><div class="notice">'+esc(p.notes||'Fiche entreprise enregistrée dans Mon Univers.')+'</div><div style="margin-top:14px">'+(canEdit()?'<button class="btn primary" data-edit="company" data-key="'+esc(row.record_key)+'">Modifier la fiche</button>':'')+'</div>';
+ return '<div class="cards">'+fields.filter(f=>p[f[0]]).map(f=>'<article class="module-card"><p>'+esc(f[1])+'</p><h4>'+esc(p[f[0]])+'</h4></article>').join('')+'</div><div class="notice">'+esc(p.notes||'Fiche entreprise enregistrée automatiquement.')+'</div><div style="margin-top:14px">'+(canEdit()?'<button class="btn primary" data-edit="company" data-key="'+esc(row.record_key)+'">Modifier la fiche</button>':'')+'</div>';
 }
 function renderTable(module,items){
  const def=definitions[module],cols=def.columns;
@@ -331,7 +337,7 @@ async function leaveEditor(){
  render();
 }
 async function deleteRecord(module,key){
- if(accessLevel!=='admin'||!confirm('Supprimer définitivement cet élément ?'))return;
+ if(!(user?.is_anonymous||accessLevel==='admin')||!confirm('Supprimer définitivement cet élément ?'))return;
  const {error}=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
  if(error)throw error;await loadRecords();render();toast('Élément supprimé.');
 }
