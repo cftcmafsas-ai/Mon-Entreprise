@@ -24,7 +24,6 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
 .panel{padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{margin:0;font-size:18px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:13px}.field{width:100%;min-width:0;padding:10px 12px;border:1px solid rgba(105,201,255,.32);border-radius:11px;background:rgba(2,12,31,.32);color:var(--text);outline:none}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(76,229,255,.1)}.field::placeholder{color:#8fa9c5}
 .table-wrap{overflow:auto;border:1px solid rgba(103,194,255,.2);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:11px 12px;border-bottom:1px solid rgba(102,186,255,.15);text-align:left;vertical-align:middle}th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9beaff;background:rgba(18,57,91,.18)}td{font-size:13px;color:#edf6ff}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(65,185,235,.055)}.row-actions{display:flex;gap:6px;justify-content:flex-end}.tag{display:inline-flex;padding:3px 8px;border:1px solid rgba(119,204,255,.3);border-radius:99px;color:#c5edff;background:rgba(30,128,180,.12);font-size:10px;white-space:nowrap}.empty{padding:35px 20px;text-align:center;border:1px dashed rgba(106,197,255,.3);border-radius:14px;color:var(--muted)}.empty b{display:block;color:#eaf8ff;font-size:15px;margin-bottom:5px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.module-card{padding:15px}.module-card h4{margin:0 0 4px}.module-card p{margin:0;color:var(--muted);font-size:12px}.notice{margin-top:13px;padding:11px 13px;border:1px solid rgba(111,201,255,.22);border-radius:12px;color:var(--muted);font-size:11px;background:rgba(6,23,48,.15)}.notice.warning{border-color:rgba(255,190,110,.3);color:#ffe0b7}
 dialog{width:min(720px,calc(100% - 24px));max-height:88vh;padding:0;border:1px solid rgba(113,220,255,.55);border-radius:19px;background:rgba(5,14,36,.94);color:var(--text);box-shadow:0 25px 90px #000b;backdrop-filter:blur(22px)}dialog::backdrop{background:rgba(0,5,20,.72);backdrop-filter:blur(5px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid rgba(111,201,255,.2)}.modal-head h3{margin:0}.modal-body{padding:18px 20px;max-height:65vh;overflow:auto}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-row{display:grid;gap:5px}.form-row.full{grid-column:1/-1}.form-row label{color:#bdd8f2;font-size:11px;font-weight:700}.form-row textarea{min-height:90px;resize:vertical}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid rgba(111,201,255,.2)}.toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);display:none;max-width:min(90vw,600px);padding:11px 16px;border:1px solid rgba(92,222,255,.5);border-radius:12px;background:#0a1a36;color:#fff;box-shadow:0 8px 35px #0008}
-.locked{max-width:700px;margin:12vh auto;padding:32px;text-align:center;border:1px solid rgba(105,207,255,.4);border-radius:22px;background:rgba(5,18,42,.5);box-shadow:0 20px 70px #0006}.locked h2{font-size:28px;margin:0 0 8px}.locked p{color:var(--muted)}.locked .btn{margin-top:12px}
 footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
 @media(max-width:980px){.workspace{grid-template-columns:1fr}.sidebar{position:static;padding:10px}.side-title{padding:3px 8px 8px}.nav{display:flex;overflow:auto;padding-bottom:3px}.nav button{width:auto;min-width:max-content;padding:8px 10px}.side-note{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.shell{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:11px}.top-actions{width:100%}.top-actions .btn{flex:1;text-align:center}.brand-logo{width:48px;height:48px}.hero{padding:17px}.hero-top{display:block}.secure{margin-top:12px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:23px}.panel{padding:13px}.panel-head{align-items:flex-start;flex-direction:column}.toolbar{flex-direction:column;align-items:stretch}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-row.full{grid-column:auto}.modal-body{padding:14px}.modal-head,.modal-foot{padding:13px 14px}}
@@ -32,12 +31,6 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
 </style>
 </head>
 <body>
-<div id="locked" class="locked" hidden>
- <div class="eyebrow">Accès centralisé</div><h2>Mon Entreprise</h2>
- <p>Pour protéger les dossiers de l’entreprise et les informations salariales, ouvrez cet espace depuis votre Centre de pilotage Mon Univers. Aucun compte indépendant n’est créé ici.</p>
- <a class="btn primary" href="https://mon-univers.rodolphetorrestirado.com/">← Retour à Mon Univers</a>
- <p id="lockMessage" aria-live="polite"></p>
-</div>
 <div class="shell" id="app" hidden>
  <header class="top">
   <div class="brand">
@@ -151,18 +144,47 @@ async function requestParentSession(){
  });
 }
 async function getSession(){
- const params=new URLSearchParams(location.hash.slice(1));const tokenHash=params.get('token_hash'),tokenType=params.get('type');let session=null;
+ const params=new URLSearchParams(location.hash.slice(1));
+ const tokenHash=params.get('token_hash'),tokenType=params.get('type');
+ let session=null;
  if(tokenHash&&tokenType==='magiclink'){
   history.replaceState(null,'',location.pathname+location.search);
-  const verified=await supabase.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});if(verified.error)throw verified.error;session=verified.data.session;
- }else{const current=await supabase.auth.getSession();if(current.error)throw current.error;session=current.data.session;}
- if(!session?.user&&window.parent!==window){const handoff=await requestParentSession();if(handoff){const verified=await supabase.auth.verifyOtp({token_hash:handoff.token_hash,type:handoff.type});if(verified.error)throw verified.error;session=verified.data.session;}}
- if(!session?.user)return null;
- const {data:access,error}=await supabase.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',session.user.id).eq('managed_apps.slug',APP).maybeSingle();
- if(error)throw error;if(!access||!['admin','user','viewer'].includes(access.access_level)){await supabase.auth.signOut();throw new Error('Cette application ne fait pas partie de vos autorisations Mon Univers.');}
- accessLevel=access.access_level;return session;
+  const verified=await supabase.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
+  if(verified.error)throw verified.error;
+  session=verified.data.session;
+ }else{
+  const current=await supabase.auth.getSession();
+  if(current.error)throw current.error;
+  session=current.data.session;
+ }
+ if(!session?.user&&window.parent!==window){
+  const handoff=await requestParentSession();
+  if(handoff){
+   const verified=await supabase.auth.verifyOtp({token_hash:handoff.token_hash,type:handoff.type});
+   if(verified.error)throw verified.error;
+   session=verified.data.session;
+  }
+ }
+ if(!session?.user){
+  // Même comportement que Contact Intelligent : l’application reste ouverte de façon autonome.
+  // Les données privées ne sont chargées qu’avec une session Mon Univers valide.
+  return null;
+ }
+ const {data:access,error:accessError}=await supabase.from('app_access')
+  .select('access_level,managed_apps!inner(slug)')
+  .eq('user_id',session.user.id)
+  .eq('managed_apps.slug',APP)
+  .maybeSingle();
+ if(accessError)throw accessError;
+ if(!access||!['admin','user','viewer'].includes(access.access_level)){
+  await supabase.auth.signOut();
+  throw new Error('Cette application ne fait pas partie de vos autorisations Mon Univers.');
+ }
+ accessLevel=access.access_level;
+ return session;
 }
 async function loadRecords(){
+ if(!user){records=[];updateStats();return;}
  const {data,error}=await supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000);
  if(error)throw error;records=data||[];updateStats();
 }
@@ -198,7 +220,7 @@ function renderOverview(){
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers et informations salariales sont actuellement accessibles au compte administrateur autorisé dans Mon Univers. L’ouverture des accès individuels aux collaborateurs et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
-function canEdit(){return accessLevel==='admin'||accessLevel==='user';}
+function canEdit(){return !!user&&(accessLevel==='admin'||accessLevel==='user');}
 function renderModule(module){
  activeModule=module;
  const def=definitions[module];if(!def)return renderOverview();
@@ -273,11 +295,19 @@ document.querySelectorAll('[data-close]').forEach(button=>button.addEventListene
 $('editor').addEventListener('click',event=>{if(event.target===$('editor'))$('editor').close();});
 $('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
 async function start(){
+ $('app').hidden=false;
  try{
   const session=await getSession();
-  if(!session){$('locked').hidden=false;$('app').hidden=true;$('lockMessage').textContent=window.parent===window?'Connectez-vous à Mon Univers puis ouvrez Mon Entreprise depuis le Centre de pilotage.':'La session centrale n’a pas pu être transférée. Revenez au pilotage puis réessayez.';return;}
-  user=session.user;await loadRecords();$('locked').hidden=true;$('app').hidden=false;render();
- }catch(error){$('locked').hidden=false;$('app').hidden=true;$('lockMessage').textContent=error.message||'La connexion centrale est indisponible.';}
+  user=session?.user||null;
+  await loadRecords();
+  render();
+  if(!user){
+   $('content').insertAdjacentHTML('afterbegin','<div class="notice">Mon Entreprise reste accessible directement, comme Contact Intelligent. Connectez-vous à Mon Univers pour retrouver vos données privées et vos droits de modification.</div>');
+  }
+ }catch(error){
+  user=null;records=[];updateStats();render();
+  $('content').insertAdjacentHTML('afterbegin','<div class="notice warning">Connexion aux données centrales indisponible : '+esc(error.message||'Erreur de connexion')+'</div>');
+ }
 }
 start();
 </script>
