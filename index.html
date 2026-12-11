@@ -121,12 +121,23 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
     <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
     <button data-module="company"><span>▣</span>Identité de l’entreprise</button>
     <button data-module="employees"><span>♙</span>Employés</button>
+    <button data-module="contracts"><span>▤</span>Contrats de travail</button>
     <button data-module="teams"><span>♧</span>Équipes et fonctions</button>
     <button data-module="letters"><span>▤</span>Courriers et documents</button>
     <button data-module="requests"><span>✉</span>Demandes</button>
     <button data-module="leave"><span>◷</span>Congés et absences</button>
     <button data-module="payroll"><span>€</span>Salaires et bulletins</button>
+    <button data-module="lexicon"><span>§</span>Lexique juridique et paie</button>
     <button data-module="messages"><span>↔</span>Communications</button>
+    <button data-module="planning"><span>▦</span>Plannings et horaires</button>
+    <button data-module="time"><span>◷</span>Temps et pointage</button>
+    <button data-module="expenses"><span>€</span>Frais professionnels</button>
+    <button data-module="suppliers"><span>▣</span>Fournisseurs et achats</button>
+    <button data-module="budgets"><span>▤</span>Budgets et dépenses</button>
+    <button data-module="recruitment"><span>♙</span>Recrutement</button>
+    <button data-module="training"><span>◆</span>Formations</button>
+    <button data-module="performance"><span>★</span>Entretiens et évolution</button>
+    <button data-module="projects"><span>⌘</span>Projets et activités</button>
    </nav>
    <div class="side-note">Les données sont enregistrées dans l’infrastructure centrale Mon Univers et cloisonnées pour Mon Entreprise.</div>
   </aside>
@@ -159,6 +170,9 @@ const definitions={
  company:{title:'Identité de l’entreprise',intro:'Centralisez les coordonnées et les informations administratives de votre structure.',single:true,fields:[
   ['name','Nom de l’entreprise','text',true],['legal_form','Forme juridique','text'],['siret','SIRET','text'],['vat','N° TVA intracommunautaire','text'],['email','Adresse e-mail professionnelle','email'],['phone','Téléphone','tel'],['website','Site internet','url'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['contact_name','Responsable / dirigeant','text'],['notes','Informations complémentaires','textarea']
  ],columns:['name','legal_form','siret']},
+ contracts:{title:'Contrats de travail',intro:'Suivez les contrats, leurs dates, durées, classifications et informations contractuelles.',fields:[
+  ['employee','Employé','text',true],['contract_type','Type de contrat','select',false,['CDI','CDD','apprentissage','professionnalisation','stage','interim','freelance','autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date'],['trial_period_end','Fin de période d’essai','date'],['weekly_hours','Durée hebdomadaire (heures)','number'],['work_time_type','Organisation du temps','select',false,['full_time','part_time','forfait_days','other']],['job_title','Intitulé du poste','text'],['classification','Classification / coefficient','text'],['gross_monthly_salary','Salaire mensuel brut','number'],['currency','Devise','text'],['status','État du contrat','select',false,['draft','pending_signature','active','suspended','ended','cancelled']],['signed_at','Date de signature','date'],['document_ref','Référence du document','text'],['notes','Notes','textarea']
+ ],columns:['employee','contract_type','start_date','end_date','weekly_hours','status']},
  employees:{title:'Employés',intro:'Conservez les fiches professionnelles, les fonctions et les informations utiles de chaque salarié.',fields:[
   ['first_name','Prénom','text',true],['last_name','Nom','text',true],['birth_date','Date de naissance','date'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['email','E-mail professionnel','email'],['phone','Téléphone','tel'],['job_title','Fonction','text'],['team','Équipe / service','text'],['contract_type','Type de contrat','select',false,['CDI','CDD','Alternance','Stage','Intérim','Autre']],['start_date','Date d’arrivée','date'],['contract_end_date','Date de fin de contrat','date'],['status','Statut','select',false,['Actif','En congé','Suspendu','Fin de contrat','Sorti']],['notes','Notes du dossier','textarea']
  ],columns:['first_name','last_name','birth_date','job_title','team','status']},
@@ -174,9 +188,36 @@ const definitions={
  leave:{title:'Congés et absences',intro:'Enregistrez les demandes, périodes d’absence et décisions de validation.',fields:[
   ['employee','Employé','text',true],['type','Type d’absence','select',false,['Congés payés','RTT','Maladie','Événement familial','Sans solde','Autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date',true],['days','Nombre de jours','number'],['status','Décision','select',false,['À valider','Acceptée','Refusée','Annulée']],['notes','Commentaire','textarea']
  ],columns:['employee','type','start_date','end_date','days','status']},
- payroll:{title:'Salaires et bulletins',intro:'Suivez les périodes de paie, montants et références des bulletins. Ces informations sont strictement privées.',fields:[
-  ['employee','Employé','text',true],['period','Période de paie','month',true],['gross_salary','Salaire brut (€)','number'],['net_salary','Net à payer (€)','number'],['payment_date','Date de paiement','date'],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
- ],columns:['employee','period','gross_salary','net_salary','payment_date']},
+ payroll:{title:'Salaires et bulletins',intro:'Préparez les périodes de paie, rassemblez les variables et suivez les bulletins reçus de votre prestataire. Les calculs légaux doivent être validés par un moteur de paie conforme au pays concerné.',fields:[
+  ['employee','Employé','text',true],['period','Période de paie','month',true],['country','Pays / juridiction','text'],['currency','Devise (code ISO)','text'],['convention','Convention collective / accord applicable','text'],['gross_salary','Rémunération brute','number'],['net_social','Montant net social','number'],['net_taxable','Net imposable','number'],['net_before_tax','Net à payer avant impôt','number'],['withholding_rate','Taux de prélèvement (%)','number'],['withholding_amount','Prélèvement à la source','number'],['net_salary','Net effectivement payé','number'],['employer_total','Coût total employeur','number'],['payment_date','Date de paiement','date'],['provider','Prestataire / moteur de paie','text'],['status','État du dossier','select',false,['À préparer','Variables à contrôler','Transmis au prestataire','Bulletin reçu','Distribué','Clôturé']],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
+ ],columns:['employee','period','country','gross_salary','net_salary','payment_date','status']},
+ planning:{title:'Plannings et horaires',intro:'Préparez les plannings de travail, affectations et horaires des équipes.',fields:[
+  ['name','Nom du planning','text',true],['team','Équipe / service','text'],['employee','Employé concerné','text'],['start_date','Date de début','date',true],['end_date','Date de fin','date'],['weekly_hours','Heures hebdomadaires','number'],['schedule','Détail des horaires par jour','textarea'],['status','État','select',false,['Brouillon','Publié','Archivé']],['notes','Consignes','textarea']
+ ],columns:['name','team','employee','start_date','end_date','status']},
+ time:{title:'Temps et pointage',intro:'Suivez les heures travaillées, pauses, heures supplémentaires et validations.',fields:[
+  ['employee','Employé','text',true],['work_date','Date travaillée','date',true],['start_time','Heure d’arrivée','time'],['end_time','Heure de départ','time'],['break_minutes','Pause (minutes)','number'],['entry_type','Type','select',false,['Travail','Heures supplémentaires','Déplacement','Formation','Absence']],['status','Validation','select',false,['Brouillon','Soumis','Validé','Refusé']],['notes','Commentaire','textarea']
+ ],columns:['employee','work_date','start_time','end_time','break_minutes','status']},
+ expenses:{title:'Frais professionnels',intro:'Enregistrez les notes de frais, justificatifs, remboursements et validations.',fields:[
+  ['employee','Employé','text',true],['date','Date de dépense','date',true],['category','Catégorie','select',false,['Déplacement','Repas','Hébergement','Matériel','Téléphone','Autre']],['description','Description','text',true],['amount','Montant TTC (€)','number',true],['vat','TVA (€)','number'],['receipt','Référence du justificatif','text'],['status','État','select',false,['À valider','Validé','Refusé','Remboursé']],['notes','Commentaire','textarea']
+ ],columns:['employee','date','category','description','amount','status']},
+ suppliers:{title:'Fournisseurs et achats',intro:'Centralisez les coordonnées fournisseurs, conditions et historique des achats.',fields:[
+  ['name','Nom du fournisseur','text',true],['category','Catégorie','text'],['contact','Interlocuteur','text'],['email','E-mail','email'],['phone','Téléphone','tel'],['siret','SIRET','text'],['vat','N° TVA','text'],['address','Adresse','text'],['payment_terms','Conditions de paiement','text'],['status','Statut','select',false,['Actif','À vérifier','Inactif']],['notes','Notes','textarea']
+ ],columns:['name','category','contact','email','phone','status']},
+ budgets:{title:'Budgets et dépenses',intro:'Définissez les enveloppes budgétaires et suivez le réalisé par service ou projet.',fields:[
+  ['name','Nom du budget','text',true],['department','Service','text'],['period_start','Début de période','date',true],['period_end','Fin de période','date'],['planned_amount','Budget prévu (€)','number',true],['committed_amount','Engagé (€)','number'],['actual_amount','Réalisé (€)','number'],['owner','Responsable','text'],['status','État','select',false,['Préparation','Actif','Clôturé']],['notes','Commentaires','textarea']
+ ],columns:['name','department','period_start','period_end','planned_amount','actual_amount','status']},
+ recruitment:{title:'Recrutement',intro:'Suivez les postes ouverts, candidatures, entretiens et décisions.',fields:[
+  ['position','Poste recherché','text',true],['department','Service','text'],['candidate','Candidat','text'],['email','E-mail du candidat','email'],['source','Origine','text'],['received_at','Date de candidature','date'],['stage','Étape','select',false,['À étudier','Préqualification','Entretien RH','Entretien manager','Proposition','Embauché','Refusé']],['interview_date','Date d’entretien','date'],['owner','Responsable du recrutement','text'],['notes','Évaluation / notes','textarea']
+ ],columns:['position','department','candidate','received_at','stage','interview_date']},
+ training:{title:'Formations et compétences',intro:'Planifiez les formations, habilitations, échéances et acquis des collaborateurs.',fields:[
+  ['title','Formation / compétence','text',true],['employee','Employé','text'],['provider','Organisme','text'],['start_date','Date de début','date'],['end_date','Date de fin','date'],['duration','Durée (heures)','number'],['cost','Coût (€)','number'],['certificate','Référence de l’attestation','text'],['status','État','select',false,['À planifier','Inscrit','En cours','Terminée','À renouveler']],['notes','Commentaires','textarea']
+ ],columns:['title','employee','provider','start_date','end_date','status']},
+ performance:{title:'Entretiens et évolution',intro:'Préparez les entretiens, objectifs, compétences et plans de progression.',fields:[
+  ['employee','Employé','text',true],['meeting_type','Type d’entretien','select',false,['Annuel','Professionnel','Période d’essai','Retour de mission','Autre']],['meeting_date','Date prévue','date'],['manager','Responsable','text'],['objectives','Objectifs','textarea'],['strengths','Points forts','textarea'],['development','Axes de progression','textarea'],['actions','Actions convenues','textarea'],['next_review','Prochaine échéance','date'],['status','État','select',false,['À préparer','Planifié','Réalisé','À suivre']]
+ ],columns:['employee','meeting_type','meeting_date','manager','next_review','status']},
+ projects:{title:'Projets et activités',intro:'Organisez les projets internes, responsables, échéances et tâches associées.',fields:[
+  ['name','Nom du projet','text',true],['client','Client / service','text'],['owner','Responsable','text'],['team','Équipe','text'],['start_date','Date de début','date'],['due_date','Échéance','date'],['budget','Budget (€)','number'],['progress','Avancement (%)','number'],['status','État','select',false,['À préparer','En cours','En attente','Terminé','Annulé']],['description','Description et tâches','textarea']
+ ],columns:['name','client','owner','team','due_date','progress','status']},
  messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des employés.',fields:[
   ['employee','Employé concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
  ],columns:['employee','subject','date','direction','status']}
@@ -185,12 +226,23 @@ const moduleCopy={
  overview:['Pilotage professionnel','Votre entreprise, réunie dans un seul espace.','Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.'],
  company:['Votre structure','Les informations officielles et les coordonnées de l’entreprise.','Renseignez une seule fiche centrale pour retrouver rapidement les coordonnées et les informations administratives.'],
  employees:['Ressources humaines','Les dossiers de vos employés.','Centralisez les fonctions, coordonnées professionnelles, contrats et informations de suivi.'],
+ contracts:['Administration du personnel','Contrats et avenants.','Suivez les contrats, les dates, les signatures et les classifications applicables.'],
  teams:['Organisation','Les équipes, les services et leurs responsabilités.','Définissez qui fait quoi et identifiez les responsables de chaque service.'],
  letters:['Gestion documentaire','Les courriers et documents administratifs.','Suivez les documents reçus, envoyés et classés, ainsi que les dossiers RH.'],
  requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des employés et conservez les réponses apportées.'],
  leave:['Temps et absences','Les congés et absences des employés.','Suivez les périodes demandées et les validations à effectuer.'],
  payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
- messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.']
+ lexicon:['Référentiel juridique','Les notions qui encadrent la rémunération et le travail.','Un lexique documenté en droit français, européen et international, à lire selon la juridiction applicable.'],
+ messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.'],
+ planning:['Organisation du travail','Plannings et horaires des équipes.','Préparez les horaires, affectations et changements de planning.'],
+ time:['Temps de travail','Suivi des heures et pointage.','Enregistrez les heures, pauses et validations avant leur transmission à la paie.'],
+ expenses:['Gestion des frais','Notes de frais et remboursements.','Suivez les justificatifs, validations et remboursements des dépenses professionnelles.'],
+ suppliers:['Achats et fournisseurs','Répertoire et suivi des fournisseurs.','Conservez les coordonnées, conditions et informations des partenaires.'],
+ budgets:['Pilotage financier','Budgets prévisionnels et dépenses réalisées.','Comparez les enveloppes prévues, les engagements et les dépenses réelles.'],
+ recruitment:['Développement des équipes','Candidatures et recrutements.','Suivez les postes ouverts, candidats et étapes de sélection.'],
+ training:['Formation professionnelle','Compétences et habilitations.','Planifiez les formations et surveillez les échéances de renouvellement.'],
+ performance:['Évolution professionnelle','Entretiens et objectifs.','Préparez les entretiens et les plans de progression des collaborateurs.'],
+ projects:['Activités et projets','Suivi des projets de l’entreprise.','Centralisez les responsables, échéances, budgets et avancées.']
 };
 let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null,choosingCreation=false,creationReturnModule='overview',editorReturnToChooser=false;
 function toast(message){const node=$('toast');node.textContent=message;node.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.style.display='none',3300);}
@@ -235,15 +287,9 @@ async function getSession(){
    session=verified.data.session;
   }
  }
- // Accès direct : identité anonyme créée en arrière-plan, sans formulaire ni mot de passe.
- if(!session?.user){
-  const anonymous=await supabase.auth.signInAnonymously();
-  if(anonymous.error)throw new Error('Ouverture automatique impossible : '+anonymous.error.message);
-  session=anonymous.data.session;
- }
- if(session.user.is_anonymous){
-  accessLevel='admin';
-  return session;
+ // Mon Entreprise n'accorde aucun accès anonyme : la session doit venir de Mon Univers.
+ if(!session?.user||session.user.is_anonymous){
+  throw new Error('Veuillez ouvrir Mon Entreprise depuis votre session Mon Univers.');
  }
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
@@ -258,10 +304,132 @@ async function getSession(){
  accessLevel=access.access_level;
  return session;
 }
+let organizationId=null,companyProfileId=null;
 async function loadRecords(){
- if(!user){records=[];updateStats();return;}
- const {data,error}=await supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000);
- if(error)throw error;records=data||[];updateStats();
+ if(!user){records=[];organizationId=null;companyProfileId=null;updateStats();return;}
+ const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
+ if(orgError)throw orgError;
+ if(ownedOrg)organizationId=ownedOrg.id;
+ else{
+  const {data:membership,error:membershipError}=await supabase.from('company_memberships').select('organization_id').eq('user_id',user.id).eq('status','active').limit(1).maybeSingle();
+  if(membershipError)throw membershipError;
+  organizationId=membership?.organization_id||null;
+ }
+ if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Mon Univers.');
+ const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements,contracts,workSchedules,timeEntries]=await Promise.all([
+  supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
+  supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle(),
+  supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name'),
+  supabase.from('company_teams').select('*').eq('organization_id',organizationId).order('name'),
+  supabase.from('company_team_members').select('*').eq('organization_id',organizationId).is('ended_at',null),
+  supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false}),
+  supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true),
+  supabase.from('payroll_periods').select('*').eq('organization_id',organizationId).order('period_start',{ascending:false}),
+  supabase.from('payroll_statements').select('*').eq('organization_id',organizationId).order('payment_date',{ascending:false}),
+  supabase.from('employment_contracts').select('*').eq('organization_id',organizationId).order('start_date',{ascending:false}),
+  supabase.from('work_schedules').select('*').eq('organization_id',organizationId).order('valid_from',{ascending:false}),
+  supabase.from('time_entries').select('*').eq('organization_id',organizationId).order('work_date',{ascending:false})
+ ]);
+ for(const result of [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements,contracts,workSchedules,timeEntries])if(result.error)throw result.error;
+ companyProfileId=profile.data?.id||null;
+ const normalized=[...(legacy.data||[])];
+ if(profile.data){
+  const p=profile.data,settings=p.settings||{};
+  normalized.push({id:p.id,record_key:p.id,module_key:'company',payload:{
+   name:p.trade_name||p.legal_name,legal_form:p.legal_form||'',siret:p.siret||'',vat:p.vat_number||'',
+   email:p.email||'',phone:p.phone||'',website:p.website||'',address:p.address_line1||'',
+   postal_code:p.postal_code||'',city:p.city||'',country:p.country_code||'FR',
+   contact_name:settings.contact_name||'',notes:settings.notes||''
+  }});
+ }
+ for(const e of employees.data||[]){
+  normalized.push({id:e.id,record_key:e.id,module_key:'employees',payload:{
+   first_name:e.first_name,last_name:e.last_name,birth_date:e.birth_date||'',
+   address:e.address_line1||'',postal_code:e.postal_code||'',city:e.city||'',country:e.country_code||'FR',
+   email:e.work_email||e.personal_email||'',phone:e.work_phone||e.personal_phone||'',
+   job_title:e.job_title||'',team:'',contract_type:'Autre',start_date:e.hire_date||'',
+   contract_end_date:e.termination_date||'',status:({active:'Actif',on_leave:'En congé',suspended:'Suspendu',ended:'Sorti',preboarding:'À venir'})[e.employment_status]||'Actif',
+   notes:e.notes||''
+  }});
+ }
+ const employeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ const membersByTeam=new Map();
+ for(const membership of teamMembers.data||[]){
+  const employee=employeeById.get(membership.employee_id);
+  if(employee){const names=membersByTeam.get(membership.team_id)||[];names.push(employee.first_name+' '+employee.last_name);membersByTeam.set(membership.team_id,names);}
+ }
+ for(const t of teams.data||[]){
+  const manager=employeeById.get(t.manager_employee_id);
+  normalized.push({id:t.id,record_key:t.id,module_key:'teams',payload:{
+   name:t.name,manager:manager?[manager.first_name,manager.last_name].join(' '):'',
+   members:(membersByTeam.get(t.id)||[]).join(', '),responsibilities:t.description||'',notes:''
+  }});
+ }
+ for(const employeeRecord of normalized.filter(row=>row.module_key==='employees')){
+  const employeeId=employeeRecord.id;
+  const teamNames=(teams.data||[]).filter(team=>(teamMembers.data||[]).some(link=>link.team_id===team.id&&link.employee_id===employeeId)).map(team=>team.name);
+  employeeRecord.payload.team=teamNames.join(', ');
+ }
+ const relatedEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ for(const contract of contracts.data||[]){
+  const employee=relatedEmployeeById.get(contract.employee_id);
+  normalized.push({id:contract.id,record_key:contract.id,module_key:'contracts',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',contract_type:contract.contract_type,
+   start_date:contract.start_date,end_date:contract.end_date||'',trial_period_end:contract.trial_period_end||'',
+   weekly_hours:contract.weekly_hours??'',work_time_type:contract.work_time_type||'',job_title:contract.job_title||'',
+   classification:contract.classification||'',gross_monthly_salary:contract.gross_monthly_salary??'',
+   currency:contract.currency||'EUR',status:contract.status,signed_at:contract.signed_at||'',
+   document_ref:contract.metadata?.document_ref||'',notes:contract.metadata?.notes||''
+  }});
+ }
+ for(const schedule of workSchedules.data||[]){
+  const employee=relatedEmployeeById.get(schedule.employee_id),meta=schedule.schedule||{};
+  normalized.push({id:schedule.id,record_key:schedule.id,module_key:'planning',payload:{
+   name:meta.name||'Planning de travail',team:meta.team||'',employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+   start_date:schedule.valid_from,end_date:schedule.valid_until||'',weekly_hours:schedule.weekly_hours??'',
+   schedule:meta.details||'',status:meta.status||'Publié',notes:meta.notes||''
+  }});
+ }
+ for(const entry of timeEntries.data||[]){
+  const employee=relatedEmployeeById.get(entry.employee_id);
+  const localTime=value=>value?new Date(value).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
+  normalized.push({id:entry.id,record_key:entry.id,module_key:'time',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',work_date:entry.work_date,
+   start_time:localTime(entry.started_at),end_time:localTime(entry.ended_at),break_minutes:entry.break_minutes,
+   entry_type:({work:'Travail',overtime:'Heures supplémentaires',absence:'Absence',travel:'Déplacement',training:'Formation'})[entry.entry_type]||'Travail',
+   status:({draft:'Brouillon',submitted:'Soumis',approved:'Validé',rejected:'Refusé'})[entry.status]||'Brouillon',notes:entry.note||''
+  }});
+ }
+ const payrollEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ const payrollPeriodById=new Map((payrollPeriods.data||[]).map(p=>[p.id,p]));
+ for(const statement of payrollStatements.data||[]){
+  const employee=payrollEmployeeById.get(statement.employee_id);
+  const period=payrollPeriodById.get(statement.payroll_period_id);
+  normalized.push({id:statement.id,record_key:statement.id,module_key:'payroll',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+   period:period?.period_start?.slice(0,7)||'',
+   country:statement.country_code||'FR',currency:statement.currency||'EUR',
+   convention:statement.collective_agreement||'',gross_salary:statement.gross_amount??'',
+   net_social:statement.social_net_amount??'',net_taxable:statement.taxable_net_amount??'',
+   net_before_tax:statement.net_before_tax??'',withholding_rate:statement.withholding_rate??'',
+   withholding_amount:statement.withholding_amount??'',net_salary:statement.net_paid??'',
+   employer_total:statement.employer_total??'',payment_date:statement.payment_date||'',
+   provider:statement.provider||'',status:({'preparing':'À préparer','to_review':'Variables à contrôler','sent_to_provider':'Transmis au prestataire','received':'Bulletin reçu','distributed':'Distribué','closed':'Clôturé'})[statement.status]||'À préparer',
+   document_ref:statement.document_reference||statement.provider_reference||'',notes:statement.notes||''
+  }});
+ }
+ const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
+ for(const request of leaveRequests.data||[]){
+  const employee=employeeById.get(request.employee_id),type=leaveTypeById.get(request.leave_type_id);
+  normalized.push({id:request.id,record_key:request.id,module_key:'leave',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+   type:type?.name||'Autre',start_date:request.start_date,end_date:request.end_date,
+   days:Number(request.requested_days),status:({pending:'À valider',approved:'Acceptée',rejected:'Refusée',cancelled:'Annulée'})[request.status]||'À valider',
+   notes:request.employee_comment||''
+  }});
+ }
+ records=normalized.sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
+ updateStats();
 }
 function primaryRowsFor(module){return records.filter(row=>row.module_key===module);}
 function rowsFor(module){return records.filter(row=>row.module_key===module||(Array.isArray(row.payload?.categories)&&row.payload.categories.includes(module)));}
@@ -287,23 +455,77 @@ function renderOverview(){
  const cards=[
   ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
   ['♙','Employés',employeeCount+' dossier(s) salarié(s)','employees'],
+  ['▤','Contrats de travail',primaryRowsFor('contracts').length+' contrat(s)','contracts'],
   ['♧','Équipes et fonctions',primaryRowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
   ['▤','Courriers et documents',primaryRowsFor('letters').length+' élément(s) suivi(s)','letters'],
   ['✉','Demandes',pending+' demande(s) à traiter','requests'],
   ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
   ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s) de paie','payroll'],
-  ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages']
+  ['§','Lexique juridique et paie','Référentiel France, Europe et international','lexicon'],
+  ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages'],
+  ['▦','Plannings et horaires',primaryRowsFor('planning').length+' planning(s)','planning'],
+  ['◷','Temps et pointage',primaryRowsFor('time').length+' relevé(s) horaire(s)','time'],
+  ['€','Frais professionnels',primaryRowsFor('expenses').length+' note(s) de frais','expenses'],
+  ['▣','Fournisseurs et achats',primaryRowsFor('suppliers').length+' fournisseur(s)','suppliers'],
+  ['▤','Budgets et dépenses',primaryRowsFor('budgets').length+' budget(s)','budgets'],
+  ['♙','Recrutement',primaryRowsFor('recruitment').length+' candidature(s)','recruitment'],
+  ['◆','Formations',primaryRowsFor('training').length+' formation(s)','training'],
+  ['★','Entretiens et évolution',primaryRowsFor('performance').length+' suivi(s)','performance'],
+  ['⌘','Projets et activités',primaryRowsFor('projects').length+' projet(s)','projects']
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
-function canEdit(){return !!user&&(user.is_anonymous||accessLevel==='admin'||accessLevel==='user');}
+function canEdit(){return !!user&&!user.is_anonymous&&(accessLevel==='admin'||accessLevel==='user');}
+
+const payrollLexicon=[
+ {term:'Bulletin de paie / Payslip',area:'France',meaning:'Document remis au salarié qui détaille la rémunération de la période, les cotisations et contributions, les retenues, les montants nets et les informations obligatoires.',point:'En France, les mentions sont encadrées notamment par les articles R.3243-1 et suivants du Code du travail. Le modèle dépend de la situation et des textes applicables.',source:'Code du travail — bulletin de paie',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
+ {term:'Salaire brut / Gross pay',area:'France & international',meaning:'Rémunération avant déduction des cotisations salariales et, selon les systèmes, des retenues fiscales.',point:'Ne pas confondre salaire brut contractuel, assiette de cotisations et coût employeur.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'Net à payer avant impôt',area:'France',meaning:'Montant net résultant des éléments de paie après les cotisations et contributions salariales, avant déduction du prélèvement à la source.',point:'Il se distingue du net effectivement versé après retenue à la source.',source:'Code du travail — bulletin de paie',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
+ {term:'Net à payer / Net pay',area:'France & international',meaning:'Somme effectivement due au salarié pour la période après les retenues applicables.',point:'La définition précise et les retenues dépendent du régime fiscal et social de la juridiction.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'Montant net social',area:'France',meaning:'Montant de référence destiné notamment à faciliter la déclaration des ressources pour certaines prestations sociales.',point:'Ce montant obéit à des règles de calcul spécifiques ; il ne correspond ni au net imposable ni nécessairement au net versé.',source:'Service-Public — bulletin de paie',url:'https://www.service-public.fr/particuliers/vosdroits/F2308'},
+ {term:'Net imposable / Taxable income',area:'France',meaning:'Montant de rémunération retenu pour le calcul de l’impôt sur le revenu selon les règles fiscales applicables.',point:'Il peut différer du net à payer et du montant net social. Le prélèvement à la source est calculé à partir du revenu imposable.',source:'Direction générale des Finances publiques',url:'https://www.impots.gouv.fr/calcul-du-prelevement-la-source-2018'},
+ {term:'Prélèvement à la source (PAS) / Withholding tax',area:'France',meaning:'Retenue de l’impôt sur le revenu opérée directement sur le revenu versé au salarié par le collecteur, selon le taux transmis par l’administration fiscale.',point:'Le taux peut être personnalisé, individualisé ou neutre selon la situation. Le collecteur applique les informations reçues.',source:'Direction générale des Finances publiques',url:'https://www.impots.gouv.fr/calcul-du-prelevement-la-source-2018'},
+ {term:'Assiette de cotisation / Contribution base',area:'France & international',meaning:'Élément ou montant servant de base au calcul d’une cotisation, contribution ou taxe.',point:'Chaque prélèvement peut avoir une assiette, des exclusions, un plafond et une période propres.',source:'Urssaf',url:'https://www.urssaf.fr/'},
+ {term:'Cotisation salariale / Employee contribution',area:'France & international',meaning:'Prélèvement social mis à la charge du salarié et déduit de sa rémunération selon les règles applicables.',point:'Les taux, assiettes et exonérations varient selon le pays, le statut et la période.',source:'Urssaf',url:'https://www.urssaf.fr/'},
+ {term:'Cotisation patronale / Employer contribution',area:'France & international',meaning:'Cotisation ou contribution due par l’employeur au titre de l’emploi et de la rémunération.',point:'Elle entre dans le coût employeur mais n’est pas une retenue sur le net du salarié.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'CSG et CRDS',area:'France',meaning:'Contributions sociales françaises portant sur une partie des revenus d’activité et de remplacement, selon des assiettes et règles spécifiques.',point:'Leur traitement dépend de la nature du revenu et des règles en vigueur à la date de paie.',source:'Urssaf',url:'https://www.urssaf.fr/'},
+ {term:'DSN — Déclaration sociale nominative',area:'France',meaning:'Déclaration sociale dématérialisée périodique produite à partir des données de paie et des événements concernant les salariés.',point:'La DSN est un flux déclaratif réglementé. Une simple exportation de tableau ne constitue pas une DSN conforme.',source:'Net-entreprises',url:'https://www.net-entreprises.fr/'},
+ {term:'Plafond de la Sécurité sociale (PASS)',area:'France',meaning:'Valeur de référence utilisée pour déterminer certaines assiettes ou limites de cotisations et prestations.',point:'Le montant évolue et doit être daté dans le paramétrage de paie.',source:'Urssaf',url:'https://www.urssaf.fr/'},
+ {term:'SMIC',area:'France',meaning:'Salaire minimum interprofessionnel de croissance, minimum légal de rémunération applicable selon les règles françaises.',point:'Le contrôle doit tenir compte de la durée du travail, des éléments retenus et des règles particulières applicables.',source:'Service-Public',url:'https://www.service-public.fr/'},
+ {term:'Heures supplémentaires / Overtime',area:'France & international',meaning:'Heures effectuées au-delà de la durée de travail de référence selon la loi, l’accord collectif ou le contrat applicable.',point:'Les seuils, majorations, contingents et repos compensateurs sont juridictionnels et peuvent dépendre d’accords collectifs.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'Heures complémentaires',area:'France',meaning:'Heures effectuées au-delà de la durée contractuelle par un salarié à temps partiel, dans les limites et conditions légales ou conventionnelles.',point:'À distinguer des heures supplémentaires d’un salarié à temps complet.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/'},
+ {term:'Convention collective / Collective agreement',area:'France & international',meaning:'Accord négocié entre organisations représentatives qui fixe des règles applicables à un secteur, une entreprise ou une catégorie de travailleurs.',point:'En France, l’identification de la convention et de la classification peut avoir des effets directs sur les minima, primes et conditions de travail.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/'},
+ {term:'Classification et coefficient',area:'France',meaning:'Positionnement du salarié dans la grille conventionnelle ou statutaire, selon les fonctions, compétences et responsabilités.',point:'Ne pas déduire automatiquement la classification du seul intitulé du poste.',source:'Code du travail — article R.3243-1',url:'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048841718/2026-01-23'},
+ {term:'Congés payés / Paid annual leave',area:'France & international',meaning:'Périodes de repos rémunérées acquises et prises selon les règles du droit applicable.',point:'Les droits, périodes d’acquisition, décompte et indemnisation varient entre pays et parfois selon les accords collectifs.',source:'Directive européenne 2003/88/CE',url:'https://eur-lex.europa.eu/eli/dir/2003/88/oj'},
+ {term:'Indemnité compensatrice de congés payés',area:'France',meaning:'Somme versée lorsque des congés acquis n’ont pas pu être pris et doivent être indemnisés, notamment à la rupture du contrat.',point:'Le calcul répond à des méthodes légales spécifiques ; il ne doit pas être estimé par un taux générique.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/'},
+ {term:'IJSS — Indemnités journalières de Sécurité sociale',area:'France',meaning:'Prestations versées par l’Assurance maladie pour compenser une partie de la perte de revenu dans certaines situations d’arrêt.',point:'Le montant, les conditions et le traitement en paie dépendent du motif, de la situation et des règles applicables.',source:'Ameli',url:'https://www.ameli.fr/assure/droits-demarches/maladie-accident-hospitalisation/arret-travail-maladie'},
+ {term:'Subrogation',area:'France',meaning:'Mécanisme par lequel l’employeur perçoit directement certaines indemnités journalières à la place du salarié et maintient tout ou partie de la rémunération.',point:'Elle suppose le respect des conditions et formalités prévues par les organismes et textes applicables.',source:'Ameli',url:'https://www.ameli.fr/'},
+ {term:'Mutuelle et prévoyance',area:'France',meaning:'Couvertures complémentaires de santé et de prévoyance pouvant intervenir en complément des régimes obligatoires.',point:'Les obligations et niveaux de garanties dépendent des textes, accords et contrats collectifs applicables.',source:'Service-Public',url:'https://www.service-public.fr/'},
+ {term:'Retraite de base et complémentaire',area:'France',meaning:'Composantes du système de retraite auxquelles peuvent être affectées des cotisations et droits selon le statut du salarié.',point:'Les régimes diffèrent selon les catégories professionnelles et situations.',source:'Info Retraite',url:'https://www.info-retraite.fr/'},
+ {term:'Coût total employeur / Total employment cost',area:'France & international',meaning:'Coût supporté par l’employeur pour l’emploi, incluant la rémunération et les charges patronales pertinentes.',point:'La définition analytique peut inclure d’autres coûts indirects ; ne pas le confondre avec le brut ou le net.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'Indemnité de rupture / Severance pay',area:'International',meaning:'Somme éventuellement due à la fin de la relation de travail, selon le motif, l’ancienneté, le contrat et la législation locale.',point:'Il n’existe pas de formule internationale unique : chaque pays et régime peut prévoir des conditions différentes.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'Salaire minimum / Minimum wage',area:'International',meaning:'Seuil minimal de rémunération fixé par la loi, une autorité compétente ou un mécanisme conventionnel selon le pays.',point:'Le périmètre, la périodicité, les catégories couvertes et les exceptions varient d’un État à l’autre.',source:'OIT — conventions sur la fixation des salaires minima',url:'https://www.ilo.org/global/standards/subjects-covered-by-international-labour-standards/minimum-wages/lang--en/index.htm'},
+ {term:'Rémunération / Remuneration',area:'International',meaning:'Ensemble des paiements et avantages liés au travail, qui peut inclure salaire, primes et avantages en nature selon la définition applicable.',point:'La notion peut être plus large que le seul salaire de base.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
+ {term:'Retenue fiscale / Payroll withholding',area:'International',meaning:'Montant retenu par l’employeur sur la rémunération et reversé à l’administration fiscale, lorsque le système local prévoit une retenue à la source.',point:'Les règles de résidence fiscale, source du revenu et conventions fiscales doivent être prises en compte.',source:'OCDE — Taxing Wages',url:'https://www.oecd.org/tax/tax-policy/taxing-wages/.'},
+ {term:'Protection sociale / Social protection',area:'International',meaning:'Ensemble des mécanismes qui protègent les personnes contre certains risques sociaux : maladie, maternité, chômage, vieillesse, invalidité ou accidents.',point:'Les régimes, financements, prestations et obligations déclaratives sont propres à chaque pays.',source:'OIT — Social protection',url:'https://www.ilo.org/topics/social-protection'},
+ {term:'Conditions de travail transparentes',area:'Union européenne',meaning:'Cadre européen qui renforce l’information écrite sur les éléments essentiels de la relation de travail et la prévisibilité des conditions de travail.',point:'La directive 2019/1152 doit être lue avec sa transposition nationale ; elle ne remplace pas les règles nationales de paie.',source:'Commission européenne',url:'https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/labour-law/working-conditions/transparent-and-predictable-working-conditions_en'},
+ {term:'Transparence des rémunérations / Pay transparency',area:'Union européenne',meaning:'Règles européennes visant à renforcer l’égalité de rémunération et l’accès à l’information sur les niveaux et critères de rémunération.',point:'La directive 2023/970 prévoit des obligations à transposer en droit national ; les échéances et modalités doivent être vérifiées par État.',source:'Directive (UE) 2023/970',url:'https://eur-lex.europa.eu/eli/dir/2023/970/oj?locale=fr'},
+ {term:'Travail détaché / Posted worker',area:'Union européenne & international',meaning:'Situation dans laquelle un employeur envoie temporairement un salarié travailler dans un autre pays, sous un cadre juridique spécifique.',point:'Vérifier les règles du pays d’accueil, les déclarations, le noyau de conditions de travail et les règles de sécurité sociale applicables.',source:'Commission européenne',url:'https://europa.eu/youreurope/business/human-resources/posted-workers/index_fr.htm'},
+ {term:'Employeur de référence / Employer of Record (EOR)',area:'International',meaning:'Prestataire local qui devient l’employeur juridique dans un pays pour gérer notamment contrat, paie et obligations locales, selon le montage contractuel.',point:'Le recours à un EOR ne neutralise pas automatiquement les risques de co-emploi, d’établissement stable ou de requalification.',source:'OIT — normes internationales du travail',url:'https://www.ilo.org/global/standards/lang--en/index.htm'},
+ {term:'Devise et conversion / Currency & FX',area:'International',meaning:'Devise dans laquelle le salaire est défini, calculé ou payé et taux utilisé pour les conversions comptables ou déclaratives.',point:'Conserver devise d’origine, devise de paiement, taux, date et source du taux ; appliquer les règles locales.',source:'OCDE',url:'https://www.oecd.org/'},
+ {term:'Durée de conservation du bulletin',area:'France',meaning:'L’employeur conserve le double du bulletin pendant cinq ans et doit garantir la disponibilité du bulletin électronique selon les durées légales prévues.',point:'La politique d’archivage doit aussi respecter le RGPD, les durées de prescription et les obligations propres aux documents concernés.',source:'Entreprendre.Service-Public.fr',url:'https://entreprendre.service-public.fr/vosdroits/F10029'}
+];
+function renderLexicon(){
+ const entries=payrollLexicon.map((item,index)=>'<article class="module-card" data-lexicon-entry><div class="eyebrow">'+esc(item.area)+'</div><h4>'+esc(item.term)+'</h4><p>'+esc(item.meaning)+'</p><div class="notice">'+esc(item.point)+'</div><p><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source)+' ↗</a></p></article>').join('');
+ $('content').innerHTML='<div class="panel-head"><div><h3>Lexique juridique et social</h3><p>Notions de paie, droit du travail et protection sociale — France, Union européenne et références internationales.</p></div><span class="tag">'+payrollLexicon.length+' notions</span></div><div class="toolbar"><input class="field" id="lexiconSearch" placeholder="Rechercher un terme, une notion ou un domaine…"><span class="tag">Référentiel documentaire</span></div><div class="cards">'+entries+'</div><div class="notice warning"><strong>Important :</strong> ce lexique est un outil d’information, pas un avis juridique ni un moteur de calcul. Les règles doivent être vérifiées selon le pays, la date d’effet, le statut, la convention collective et les accords applicables. Les sources officielles priment sur les résumés.</div>';
+}
 function renderModule(module){
  activeModule=module;
  const def=definitions[module];if(!def)return renderOverview();
  const items=rowsFor(module);
  $('content').innerHTML='<div class="panel-head"><div><h3>'+esc(def.title)+'</h3><p>'+esc(def.intro)+'</p></div>'+(canEdit()?'<span class="tag">Création depuis la colonne de gauche</span>':'<span class="tag">Lecture seule</span>')+'</div>'+(
   def.single?renderCompany(items.find(row=>row.module_key===module)):renderTable(module,items)
- )+((module==='payroll'||module==='messages')?'<div class="notice warning">'+(module==='payroll'?'Les montants et informations de rémunération sont privés et réservés aux utilisateurs autorisés.':'Cet historique est pour le moment un suivi interne du responsable. Les comptes employés et les droits de communication individuels seront raccordés séparément.')+'</div>':'');
+ )+((module==='payroll'||module==='messages')?'<div class="notice warning">'+(module==='payroll'?'Attention : ce module est un suivi préparatoire et documentaire. Il ne calcule pas encore les cotisations, le net légal ni un bulletin conforme. Les données doivent être vérifiées par le prestataire ou le moteur de paie du pays concerné. <button class="btn small" type="button" data-go="lexicon">Consulter le lexique juridique</button>':'Cet historique est pour le moment un suivi interne du responsable. Les comptes employés et les droits de communication individuels seront raccordés séparément.')+'</div>':'');
 }
 function renderCompany(row){
  const p=row?.payload||{};
@@ -394,6 +616,170 @@ function scheduleAutoSave(){
  clearTimeout(autoSaveTimer);
  autoSaveTimer=setTimeout(()=>saveDraft(),650);
 }
+async function persistRelationalRecord(module,payload,record){
+ if(module==='company'){
+  const settings={contact_name:payload.contact_name||'',notes:payload.notes||''};
+  const row={organization_id:organizationId,legal_name:payload.name||'Entreprise',trade_name:payload.name||null,
+   legal_form:payload.legal_form||null,siret:payload.siret||null,vat_number:payload.vat||null,
+   email:payload.email||null,phone:payload.phone||null,website:payload.website||null,
+   address_line1:payload.address||null,postal_code:payload.postal_code||null,city:payload.city||null,
+   country_code:(payload.country||'FR').toUpperCase().slice(0,2),settings,updated_at:new Date().toISOString()};
+  let result;
+  if(companyProfileId)result=await supabase.from('company_profiles').update(row).eq('id',companyProfileId).select('id').single();
+  else result=await supabase.from('company_profiles').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  companyProfileId=result.data.id;
+  return {id:companyProfileId,record_key:companyProfileId,module_key:'company',payload};
+ }
+ if(module==='employees'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const row={organization_id:organizationId,company_id:companyProfileId,
+   first_name:payload.first_name||'',last_name:payload.last_name||'',
+   birth_date:payload.birth_date||null,address_line1:payload.address||null,
+   postal_code:payload.postal_code||null,city:payload.city||null,country_code:(payload.country||'FR').toUpperCase().slice(0,2),
+   work_email:payload.email||null,work_phone:payload.phone||null,job_title:payload.job_title||null,
+   hire_date:payload.start_date||null,termination_date:payload.contract_end_date||null,
+   employment_status:({'Actif':'active','En congé':'on_leave','Suspendu':'suspended','Fin de contrat':'ended','Sorti':'ended'})[payload.status]||'active',
+   notes:payload.notes||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('employees').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('employees').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:'employees',payload};
+ }
+ if(module==='teams'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employees=employeeResult.data||[];
+  const manager=employees.find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.manager||'').trim().toLocaleLowerCase('fr'));
+  const row={organization_id:organizationId,company_id:companyProfileId,name:payload.name||'Équipe',
+   description:[payload.responsibilities,payload.notes].filter(Boolean).join('\n\n')||null,
+   manager_employee_id:manager?.id||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('company_teams').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('company_teams').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  const teamId=result.data.id;
+  const memberNames=(payload.members||'').split(/[\n,;]+/).map(x=>x.trim().toLocaleLowerCase('fr')).filter(Boolean);
+  const matched=employees.filter(e=>memberNames.includes((e.first_name+' '+e.last_name).toLocaleLowerCase('fr')));
+  const clear=await supabase.from('company_team_members').delete().eq('team_id',teamId).eq('organization_id',organizationId);
+  if(clear.error)throw clear.error;
+  if(matched.length){
+   const inserted=await supabase.from('company_team_members').insert(matched.map(e=>({organization_id:organizationId,team_id:teamId,employee_id:e.id})));
+   if(inserted.error)throw inserted.error;
+  }
+  return {id:teamId,record_key:teamId,module_key:'teams',payload};
+ }
+ if(module==='contracts'||module==='planning'||module==='time'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employee=(employeeResult.data||[]).find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.employee||'').trim().toLocaleLowerCase('fr'));
+  if(!employee)throw new Error('Sélectionnez un employé déjà enregistré dans les dossiers salariés.');
+  let table,row;
+  if(module==='contracts'){
+   if(!payload.start_date)throw new Error('La date de début du contrat est obligatoire.');
+   table='employment_contracts';
+   row={organization_id:organizationId,company_id:companyProfileId,employee_id:employee.id,contract_type:payload.contract_type||'autre',
+    status:payload.status||'draft',start_date:payload.start_date,end_date:payload.end_date||null,
+    trial_period_end:payload.trial_period_end||null,weekly_hours:payload.weekly_hours===''?null:Number(payload.weekly_hours),
+    work_time_type:payload.work_time_type||'other',job_title:payload.job_title||null,classification:payload.classification||null,
+    gross_monthly_salary:payload.gross_monthly_salary===''?null:Number(payload.gross_monthly_salary),
+    currency:(payload.currency||'EUR').toUpperCase().slice(0,3),signed_at:payload.signed_at||null,
+    metadata:{document_ref:payload.document_ref||'',notes:payload.notes||''},updated_at:new Date().toISOString()};
+  }else if(module==='planning'){
+   if(!payload.start_date)throw new Error('La date de début du planning est obligatoire.');
+   table='work_schedules';
+   row={organization_id:organizationId,employee_id:employee.id,valid_from:payload.start_date,valid_until:payload.end_date||null,
+    weekly_hours:payload.weekly_hours===''?null:Number(payload.weekly_hours),
+    schedule:{name:payload.name||'Planning de travail',team:payload.team||'',details:payload.schedule||'',status:payload.status||'Publié',notes:payload.notes||''},
+    updated_at:new Date().toISOString()};
+  }else{
+   if(!payload.work_date)throw new Error('La date travaillée est obligatoire.');
+   const timestamp=value=>value?new Date(payload.work_date+'T'+value+':00').toISOString():null;
+   const entryType=({'Travail':'work','Heures supplémentaires':'overtime','Absence':'absence','Déplacement':'travel','Formation':'training'})[payload.entry_type]||'work';
+   const entryStatus=({'Brouillon':'draft','Soumis':'submitted','Validé':'approved','Refusé':'rejected'})[payload.status]||'draft';
+   table='time_entries';
+   row={organization_id:organizationId,employee_id:employee.id,work_date:payload.work_date,
+    started_at:timestamp(payload.start_time),ended_at:timestamp(payload.end_time),break_minutes:Number(payload.break_minutes)||0,
+    entry_type:entryType,status:entryStatus,note:payload.notes||null,updated_at:new Date().toISOString()};
+  }
+  let result;
+  if(record?.id)result=await supabase.from(table).update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from(table).insert(row).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:module,payload};
+ }
+ if(module==='payroll'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const periodText=String(payload.period||'');
+  if(!/^\\d{4}-\\d{2}$/.test(periodText))throw new Error('La période doit être au format mois/année.');
+  const [year,month]=periodText.split('-').map(Number);
+  const periodStart=periodText+'-01';
+  const periodEnd=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10);
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employee=(employeeResult.data||[]).find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.employee||'').trim().toLocaleLowerCase('fr'));
+  if(!employee)throw new Error('Sélectionnez un employé déjà enregistré dans les dossiers salariés.');
+  let periodResult=await supabase.from('payroll_periods').select('id').eq('organization_id',organizationId).eq('company_id',companyProfileId).eq('period_start',periodStart).limit(1).maybeSingle();
+  if(periodResult.error)throw periodResult.error;
+  let payrollPeriodId=periodResult.data?.id;
+  if(!payrollPeriodId){
+   const created=await supabase.from('payroll_periods').insert({organization_id:organizationId,company_id:companyProfileId,period_start:periodStart,period_end:periodEnd,provider:payload.provider||null,status:'collecting'}).select('id').single();
+   if(created.error)throw created.error;payrollPeriodId=created.data.id;
+  }else{
+   const updatedPeriod=await supabase.from('payroll_periods').update({period_end:periodEnd,provider:payload.provider||null,updated_at:new Date().toISOString()}).eq('id',payrollPeriodId).eq('organization_id',organizationId);
+   if(updatedPeriod.error)throw updatedPeriod.error;
+  }
+  const statusMap={'À préparer':'preparing','Variables à contrôler':'to_review','Transmis au prestataire':'sent_to_provider','Bulletin reçu':'received','Distribué':'distributed','Clôturé':'closed'};
+  const row={organization_id:organizationId,payroll_period_id:payrollPeriodId,employee_id:employee.id,
+   country_code:(payload.country||'FR').toUpperCase().slice(0,2),currency:(payload.currency||'EUR').toUpperCase().slice(0,3),
+   collective_agreement:payload.convention||null,gross_amount:payload.gross_salary===''?null:Number(payload.gross_salary),
+   social_net_amount:payload.net_social===''?null:Number(payload.net_social),
+   taxable_net_amount:payload.net_taxable===''?null:Number(payload.net_taxable),
+   net_before_tax:payload.net_before_tax===''?null:Number(payload.net_before_tax),
+   withholding_rate:payload.withholding_rate===''?null:Number(payload.withholding_rate),
+   withholding_amount:payload.withholding_amount===''?null:Number(payload.withholding_amount),
+   net_paid:payload.net_salary===''?null:Number(payload.net_salary),
+   employer_total:payload.employer_total===''?null:Number(payload.employer_total),
+   payment_date:payload.payment_date||null,provider:payload.provider||null,
+   provider_reference:payload.document_ref||null,document_reference:payload.document_ref||null,
+   status:statusMap[payload.status]||'preparing',notes:payload.notes||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('payroll_statements').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('payroll_statements').upsert(row,{onConflict:'organization_id,payroll_period_id,employee_id'}).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:'payroll',payload};
+ }
+ if(module==='leave'){
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employee=(employeeResult.data||[]).find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.employee||'').trim().toLocaleLowerCase('fr'));
+  if(!employee)throw new Error('Sélectionnez un employé déjà enregistré dans les dossiers salariés.');
+  if(!payload.start_date||!payload.end_date)throw new Error('Renseignez les dates de début et de fin.');
+  const typeName=payload.type||'Congés payés';
+  const code=typeName.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'autre';
+  let typeResult=await supabase.from('leave_types').select('id').eq('organization_id',organizationId).eq('code',code).limit(1).maybeSingle();
+  if(typeResult.error)throw typeResult.error;
+  let leaveTypeId=typeResult.data?.id;
+  if(!leaveTypeId){
+   const created=await supabase.from('leave_types').insert({organization_id:organizationId,company_id:companyProfileId,code,name:typeName,paid:true}).select('id').single();
+   if(created.error)throw created.error;leaveTypeId=created.data.id;
+  }
+  const span=Math.max(1,Math.round((Date.parse(payload.end_date+'T00:00:00Z')-Date.parse(payload.start_date+'T00:00:00Z'))/86400000)+1);
+  const row={organization_id:organizationId,employee_id:employee.id,leave_type_id:leaveTypeId,
+   start_date:payload.start_date,end_date:payload.end_date,requested_days:Number(payload.days)||span,
+   status:({'À valider':'pending','Acceptée':'approved','Refusée':'rejected','Annulée':'cancelled'})[payload.status]||'pending',
+   employee_comment:payload.notes||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('leave_requests').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('leave_requests').insert(row).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:'leave',payload};
+ }
+ return null;
+}
 async function saveDraft(){
  if(!editing||!user?.id)return true;
  if(autoSavePromise){
@@ -407,6 +793,14 @@ async function saveDraft(){
  if(!hasContent){setSaveStatus('En attente de votre première information.');return true;}
  const work=(async()=>{
   setSaveStatus('● Enregistrement en cours…');
+  const relational=await persistRelationalRecord(module,payload,record);
+  if(relational){
+   if(editing)editing.record=relational;
+   records=records.filter(r=>!(r.module_key===module&&r.id===relational.id));
+   records.push(relational);
+   updateStats();
+   return;
+  }
   if(record?.id){
    const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('id',record.id);
    if(error)throw error;
@@ -426,9 +820,7 @@ async function saveDraft(){
  }catch(error){
   setSaveStatus('Erreur de sauvegarde : '+(error.message||error),true);
   return false;
- }finally{
-  autoSavePromise=null;
- }
+ }finally{autoSavePromise=null;}
 }
 async function leaveEditor(){
  clearTimeout(autoSaveTimer);
@@ -449,8 +841,16 @@ async function leaveEditor(){
 }
 async function deleteRecord(module,key){
  if(!canEdit()||!confirm('Supprimer définitivement cet élément ? Cette action est irréversible.'))return;
- const {error}=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
- if(error)throw error;await loadRecords();render();toast('Élément supprimé.');
+ if(module==='company'){toast('La fiche entreprise principale ne peut pas être supprimée depuis cette rubrique.');return;}
+ const tables={employees:'employees',teams:'company_teams',leave:'leave_requests',contracts:'employment_contracts',planning:'work_schedules',time:'time_entries',payroll:'payroll_statements'};
+ let result;
+ if(tables[module]){
+  result=await supabase.from(tables[module]).delete().eq('id',key).eq('organization_id',organizationId);
+ }else{
+  result=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
+ }
+ if(result.error)throw result.error;
+ await loadRecords();render();toast('Élément supprimé.');
 }
 function render(){
  $('app').classList.toggle('editor-mode',!!editing||choosingCreation);
@@ -460,7 +860,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.module===activeModule));
  if(choosingCreation){renderCreationChooser();return;}
  if(editing){renderEditorPage();return;}
- if(activeModule==='overview')renderOverview();else renderModule(activeModule);
+ if(activeModule==='overview')renderOverview();else if(activeModule==='lexicon')renderLexicon();else renderModule(activeModule);
 }
 $('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{choosingCreation=false;activeModule=button.dataset.module;render();});}else{choosingCreation=false;activeModule=button.dataset.module;render();}}});
 $('sidebarAdd').addEventListener('click',()=>activeModule==='overview'?openCreationChooser():openEditor(activeModule,null));
@@ -470,7 +870,7 @@ $('content').addEventListener('click',async event=>{
  const edit=event.target.closest('[data-edit]');if(edit){const row=rowsFor(edit.dataset.edit).find(r=>r.record_key===edit.dataset.key);if(!row){toast('Cette fiche est introuvable. Actualisez la rubrique puis réessayez.');return;}openEditor(edit.dataset.edit,row);return;}
  const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
 });
-$('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
+$('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}if(event.target.id==='lexiconSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('[data-lexicon-entry]').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
 async function start(){
  $('app').hidden=false;
  try{
