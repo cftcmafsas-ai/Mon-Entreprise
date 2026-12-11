@@ -289,7 +289,7 @@ function scheduleAutoSave(){
 async function saveDraft(){
  if(!editing||!user?.id)return true;
  if(autoSavePromise){
-  await autoSavePromise;
+  try{await autoSavePromise;}catch{return false;}
   if(!editing)return true;
   return saveDraft();
  }
