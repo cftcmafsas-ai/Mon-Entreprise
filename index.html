@@ -183,12 +183,13 @@ async function loadRecords(){
  const {data,error}=await supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000);
  if(error)throw error;records=data||[];updateStats();
 }
+function primaryRowsFor(module){return records.filter(row=>row.module_key===module);}
 function rowsFor(module){return records.filter(row=>row.module_key===module||(Array.isArray(row.payload?.categories)&&row.payload.categories.includes(module)));}
 function updateStats(){
- $('statEmployees').textContent=String(rowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length);
- $('statTeams').textContent=String(rowsFor('teams').length);
- $('statRequests').textContent=String(rowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length);
- $('statLeave').textContent=String(rowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length);
+ $('statEmployees').textContent=String(primaryRowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length);
+ $('statTeams').textContent=String(primaryRowsFor('teams').length);
+ $('statRequests').textContent=String(primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length);
+ $('statLeave').textContent=String(primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length);
 }
 function formatValue(value,key){
  if(value===null||value===undefined||value==='')return '—';
@@ -199,19 +200,19 @@ function emptyState(title,description,button){
  return '<div class="empty"><b>'+esc(title)+'</b>'+esc(description)+'</div>';
 }
 function renderOverview(){
- const company=rowsFor('company')[0]?.payload||{};
- const employeeCount=rowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length;
- const pending=rowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length;
- const pendingLeave=rowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
+ const company=primaryRowsFor('company')[0]?.payload||{};
+ const employeeCount=primaryRowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length;
+ const pending=primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length;
+ const pendingLeave=primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
  const cards=[
   ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
   ['♙','Employés',employeeCount+' dossier(s) salarié(s)','employees'],
-  ['♧','Équipes et fonctions',rowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
-  ['▤','Courriers et documents',rowsFor('letters').length+' élément(s) suivi(s)','letters'],
+  ['♧','Équipes et fonctions',primaryRowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
+  ['▤','Courriers et documents',primaryRowsFor('letters').length+' élément(s) suivi(s)','letters'],
   ['✉','Demandes',pending+' demande(s) à traiter','requests'],
   ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
-  ['€','Salaires et bulletins',rowsFor('payroll').length+' période(s) de paie','payroll'],
-  ['↔','Communications',rowsFor('messages').length+' échange(s) suivi(s)','messages']
+  ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s) de paie','payroll'],
+  ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages']
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers et informations salariales sont actuellement accessibles au compte administrateur autorisé dans Mon Univers. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
@@ -246,7 +247,7 @@ function openEditor(module,record){
 }
 function renderEditorPage(){
  const module=editing.module,record=editing.record,def=definitions[module],payload=record?.payload||{};
- const categoryOptions=Object.entries(definitions).filter(([key])=>key!==module);
+ const categoryOptions=Object.entries(definitions).filter(([key])=>key!==module&&key!=='company');
  const categoryMarkup=categoryOptions.map(([key,item])=>'<label class="category-pick"><input type="checkbox" name="categories" value="'+esc(key)+'" '+((payload.categories||[]).includes(key)?'checked':'')+'><span>'+esc(item.title)+'</span></label>').join('');
  $('content').innerHTML='<div class="editor-page">'+
   '<div class="editor-page-head"><div><div class="eyebrow">'+(record?'Fiche existante':'Nouvelle fiche')+'</div><h3>'+(record?'Modifier : ':'Créer : ')+esc(def.title)+'</h3><p style="margin:4px 0 0;color:var(--muted);font-size:12px">Tous les changements sont enregistrés automatiquement.</p></div><div style="display:flex;align-items:center;gap:10px"><span class="autosave" id="autosaveStatus">● Sauvegarde automatique activée</span><button class="btn" type="button" id="backToCategory">← Retour</button></div></div>'+
