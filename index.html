@@ -127,6 +127,15 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
     <button data-module="leave"><span>◷</span>Congés et absences</button>
     <button data-module="payroll"><span>€</span>Salaires et bulletins</button>
     <button data-module="messages"><span>↔</span>Communications</button>
+    <button data-module="planning"><span>▦</span>Plannings et horaires</button>
+    <button data-module="time"><span>◷</span>Temps et pointage</button>
+    <button data-module="expenses"><span>€</span>Frais professionnels</button>
+    <button data-module="suppliers"><span>▣</span>Fournisseurs et achats</button>
+    <button data-module="budgets"><span>▤</span>Budgets et dépenses</button>
+    <button data-module="recruitment"><span>♙</span>Recrutement</button>
+    <button data-module="training"><span>◆</span>Formations</button>
+    <button data-module="performance"><span>★</span>Entretiens et évolution</button>
+    <button data-module="projects"><span>⌘</span>Projets et activités</button>
    </nav>
    <div class="side-note">Les données sont enregistrées dans l’infrastructure centrale Mon Univers et cloisonnées pour Mon Entreprise.</div>
   </aside>
@@ -177,6 +186,33 @@ const definitions={
  payroll:{title:'Salaires et bulletins',intro:'Suivez les périodes de paie, montants et références des bulletins. Ces informations sont strictement privées.',fields:[
   ['employee','Employé','text',true],['period','Période de paie','month',true],['gross_salary','Salaire brut (€)','number'],['net_salary','Net à payer (€)','number'],['payment_date','Date de paiement','date'],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
  ],columns:['employee','period','gross_salary','net_salary','payment_date']},
+ planning:{title:'Plannings et horaires',intro:'Préparez les plannings de travail, affectations et horaires des équipes.',fields:[
+  ['name','Nom du planning','text',true],['team','Équipe / service','text'],['employee','Employé concerné','text'],['start_date','Date de début','date',true],['end_date','Date de fin','date'],['weekly_hours','Heures hebdomadaires','number'],['schedule','Détail des horaires par jour','textarea'],['status','État','select',false,['Brouillon','Publié','Archivé']],['notes','Consignes','textarea']
+ ],columns:['name','team','employee','start_date','end_date','status']},
+ time:{title:'Temps et pointage',intro:'Suivez les heures travaillées, pauses, heures supplémentaires et validations.',fields:[
+  ['employee','Employé','text',true],['work_date','Date travaillée','date',true],['start_time','Heure d’arrivée','time'],['end_time','Heure de départ','time'],['break_minutes','Pause (minutes)','number'],['entry_type','Type','select',false,['Travail','Heures supplémentaires','Déplacement','Formation','Absence']],['status','Validation','select',false,['Brouillon','Soumis','Validé','Refusé']],['notes','Commentaire','textarea']
+ ],columns:['employee','work_date','start_time','end_time','break_minutes','status']},
+ expenses:{title:'Frais professionnels',intro:'Enregistrez les notes de frais, justificatifs, remboursements et validations.',fields:[
+  ['employee','Employé','text',true],['date','Date de dépense','date',true],['category','Catégorie','select',false,['Déplacement','Repas','Hébergement','Matériel','Téléphone','Autre']],['description','Description','text',true],['amount','Montant TTC (€)','number',true],['vat','TVA (€)','number'],['receipt','Référence du justificatif','text'],['status','État','select',false,['À valider','Validé','Refusé','Remboursé']],['notes','Commentaire','textarea']
+ ],columns:['employee','date','category','description','amount','status']},
+ suppliers:{title:'Fournisseurs et achats',intro:'Centralisez les coordonnées fournisseurs, conditions et historique des achats.',fields:[
+  ['name','Nom du fournisseur','text',true],['category','Catégorie','text'],['contact','Interlocuteur','text'],['email','E-mail','email'],['phone','Téléphone','tel'],['siret','SIRET','text'],['vat','N° TVA','text'],['address','Adresse','text'],['payment_terms','Conditions de paiement','text'],['status','Statut','select',false,['Actif','À vérifier','Inactif']],['notes','Notes','textarea']
+ ],columns:['name','category','contact','email','phone','status']},
+ budgets:{title:'Budgets et dépenses',intro:'Définissez les enveloppes budgétaires et suivez le réalisé par service ou projet.',fields:[
+  ['name','Nom du budget','text',true],['department','Service','text'],['period_start','Début de période','date',true],['period_end','Fin de période','date'],['planned_amount','Budget prévu (€)','number',true],['committed_amount','Engagé (€)','number'],['actual_amount','Réalisé (€)','number'],['owner','Responsable','text'],['status','État','select',false,['Préparation','Actif','Clôturé']],['notes','Commentaires','textarea']
+ ],columns:['name','department','period_start','period_end','planned_amount','actual_amount','status']},
+ recruitment:{title:'Recrutement',intro:'Suivez les postes ouverts, candidatures, entretiens et décisions.',fields:[
+  ['position','Poste recherché','text',true],['department','Service','text'],['candidate','Candidat','text'],['email','E-mail du candidat','email'],['source','Origine','text'],['received_at','Date de candidature','date'],['stage','Étape','select',false,['À étudier','Préqualification','Entretien RH','Entretien manager','Proposition','Embauché','Refusé']],['interview_date','Date d’entretien','date'],['owner','Responsable du recrutement','text'],['notes','Évaluation / notes','textarea']
+ ],columns:['position','department','candidate','received_at','stage','interview_date']},
+ training:{title:'Formations et compétences',intro:'Planifiez les formations, habilitations, échéances et acquis des collaborateurs.',fields:[
+  ['title','Formation / compétence','text',true],['employee','Employé','text'],['provider','Organisme','text'],['start_date','Date de début','date'],['end_date','Date de fin','date'],['duration','Durée (heures)','number'],['cost','Coût (€)','number'],['certificate','Référence de l’attestation','text'],['status','État','select',false,['À planifier','Inscrit','En cours','Terminée','À renouveler']],['notes','Commentaires','textarea']
+ ],columns:['title','employee','provider','start_date','end_date','status']},
+ performance:{title:'Entretiens et évolution',intro:'Préparez les entretiens, objectifs, compétences et plans de progression.',fields:[
+  ['employee','Employé','text',true],['meeting_type','Type d’entretien','select',false,['Annuel','Professionnel','Période d’essai','Retour de mission','Autre']],['meeting_date','Date prévue','date'],['manager','Responsable','text'],['objectives','Objectifs','textarea'],['strengths','Points forts','textarea'],['development','Axes de progression','textarea'],['actions','Actions convenues','textarea'],['next_review','Prochaine échéance','date'],['status','État','select',false,['À préparer','Planifié','Réalisé','À suivre']]
+ ],columns:['employee','meeting_type','meeting_date','manager','next_review','status']},
+ projects:{title:'Projets et activités',intro:'Organisez les projets internes, responsables, échéances et tâches associées.',fields:[
+  ['name','Nom du projet','text',true],['client','Client / service','text'],['owner','Responsable','text'],['team','Équipe','text'],['start_date','Date de début','date'],['due_date','Échéance','date'],['budget','Budget (€)','number'],['progress','Avancement (%)','number'],['status','État','select',false,['À préparer','En cours','En attente','Terminé','Annulé']],['description','Description et tâches','textarea']
+ ],columns:['name','client','owner','team','due_date','progress','status']},
  messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des employés.',fields:[
   ['employee','Employé concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
  ],columns:['employee','subject','date','direction','status']}
@@ -190,7 +226,16 @@ const moduleCopy={
  requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des employés et conservez les réponses apportées.'],
  leave:['Temps et absences','Les congés et absences des employés.','Suivez les périodes demandées et les validations à effectuer.'],
  payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
- messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.']
+ messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.'],
+ planning:['Organisation du travail','Plannings et horaires des équipes.','Préparez les horaires, affectations et changements de planning.'],
+ time:['Temps de travail','Suivi des heures et pointage.','Enregistrez les heures, pauses et validations avant leur transmission à la paie.'],
+ expenses:['Gestion des frais','Notes de frais et remboursements.','Suivez les justificatifs, validations et remboursements des dépenses professionnelles.'],
+ suppliers:['Achats et fournisseurs','Répertoire et suivi des fournisseurs.','Conservez les coordonnées, conditions et informations des partenaires.'],
+ budgets:['Pilotage financier','Budgets prévisionnels et dépenses réalisées.','Comparez les enveloppes prévues, les engagements et les dépenses réelles.'],
+ recruitment:['Développement des équipes','Candidatures et recrutements.','Suivez les postes ouverts, candidats et étapes de sélection.'],
+ training:['Formation professionnelle','Compétences et habilitations.','Planifiez les formations et surveillez les échéances de renouvellement.'],
+ performance:['Évolution professionnelle','Entretiens et objectifs.','Préparez les entretiens et les plans de progression des collaborateurs.'],
+ projects:['Activités et projets','Suivi des projets de l’entreprise.','Centralisez les responsables, échéances, budgets et avancées.']
 };
 let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null,choosingCreation=false,creationReturnModule='overview',editorReturnToChooser=false;
 function toast(message){const node=$('toast');node.textContent=message;node.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.style.display='none',3300);}
