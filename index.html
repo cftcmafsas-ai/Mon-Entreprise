@@ -117,17 +117,6 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
   </div>
   <div class="top-actions"><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
  </header>
-  <section class="auth-gate" id="authGate" hidden>
-   <div class="eyebrow">Connexion centralisée</div>
-   <h2>Accéder à Mon Entreprise</h2>
-   <p>Connectez-vous avec les identifiants de votre compte central Mon Univers. Aucun compte séparé n’est créé ici et vos informations restent enregistrées dans l’infrastructure centrale.</p>
-   <form id="directLoginForm" autocomplete="on">
-    <label>Adresse e-mail<input id="directLoginEmail" type="email" autocomplete="username" required placeholder="vous@exemple.fr"></label>
-    <label>Mot de passe Mon Univers<input id="directLoginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"></label>
-    <button id="directLoginSubmit" type="submit">Se connecter</button>
-   </form>
-   <div class="auth-feedback" id="directLoginFeedback" role="status" aria-live="polite"></div>
-  </section>
  <div class="workspace" id="workspace">
   <aside class="sidebar">
    <div class="side-title">Espace entreprise</div>
@@ -315,9 +304,9 @@ async function getSession(){
    session=verified.data.session;
   }
  }
- // En accès direct, l'application peut demander une connexion centrale sans ouvrir Mon Univers.
- // Dans une tuile intégrée, la transmission de session Mon Univers reste prioritaire.
- if(!session?.user||session.user.is_anonymous)return null;
+ // Mode développement : session anonyme isolée, sans accès aux comptes enregistrés.
+ if(!session?.user)return null;
+ if(session.user.is_anonymous){accessLevel='admin';return session;}
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
   .eq('user_id',session.user.id)
@@ -334,6 +323,12 @@ async function getSession(){
 let organizationId=null,companyProfileId=null;
 async function loadRecords(){
  if(!user){records=[];organizationId=null;companyProfileId=null;updateStats();return;}
+ if(user.is_anonymous){
+  organizationId=null;companyProfileId=null;
+  const {data,error}=await supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000);
+  if(error)throw error;
+  records=data||[];updateStats();return;
+ }
  const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
  if(orgError)throw orgError;
  if(ownedOrg)organizationId=ownedOrg.id;
@@ -503,7 +498,7 @@ function renderOverview(){
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
-function canEdit(){return !!user&&!user.is_anonymous&&(accessLevel==='admin'||accessLevel==='user');}
+function canEdit(){return !!user&&(user.is_anonymous||accessLevel==='admin'||accessLevel==='user');}
 
 const payrollLexicon=[
  {term:'Bulletin de paie / Payslip',area:'France',meaning:'Document remis au salarié qui détaille la rémunération de la période, les cotisations et contributions, les retenues, les montants nets et les informations obligatoires.',point:'En France, les mentions sont encadrées notamment par les articles R.3243-1 et suivants du Code du travail. Le modèle dépend de la situation et des textes applicables.',source:'Code du travail — bulletin de paie',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
@@ -661,6 +656,8 @@ function scheduleAutoSave(){
  autoSaveTimer=setTimeout(()=>saveDraft(),650);
 }
 async function persistRelationalRecord(module,payload,record){
+ // En mode développement, toutes les fiches vont dans app_records centralisé.
+ if(user?.is_anonymous)return null;
  if(module==='company'){
   const settings={contact_name:payload.contact_name||'',notes:payload.notes||''};
   const row={organization_id:organizationId,legal_name:payload.name||'Entreprise',trade_name:payload.name||null,
@@ -888,7 +885,7 @@ async function deleteRecord(module,key){
  if(module==='company'){toast('La fiche entreprise principale ne peut pas être supprimée depuis cette rubrique.');return;}
  const tables={employees:'employees',teams:'company_teams',leave:'leave_requests',contracts:'employment_contracts',planning:'work_schedules',time:'time_entries',payroll:'payroll_statements'};
  let result;
- if(tables[module]){
+ if(!user.is_anonymous&&tables[module]){
   result=await supabase.from(tables[module]).delete().eq('id',key).eq('organization_id',organizationId);
  }else{
   result=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
@@ -916,50 +913,30 @@ $('content').addEventListener('click',async event=>{
 });
 $('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}if(event.target.id==='lexiconSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('[data-lexicon-entry]').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
 async function activateSession(session){
- user=session?.user||null;
- if(!user)throw new Error('La connexion centrale n’a pas fourni de session valide.');
- await loadRecords();
- $('authGate').hidden=true;
- $('workspace').hidden=false;
- render();
-}
-$('directLoginForm').addEventListener('submit',async event=>{
- event.preventDefault();
- const button=$('directLoginSubmit'),feedback=$('directLoginFeedback');
- button.disabled=true;feedback.classList.remove('error');feedback.textContent='Vérification de votre compte central…';
- try{
-  const {data,error}=await supabase.auth.signInWithPassword({
-   email:$('directLoginEmail').value.trim(),
-   password:$('directLoginPassword').value
-  });
-  if(error)throw error;
-  const session=await getSession();
-  await activateSession(session||data.session);
- }catch(error){
-  user=null;records=[];accessLevel='viewer';updateStats();
-  feedback.classList.add('error');
-  feedback.textContent=error.message||'Connexion impossible. Vérifiez vos identifiants et vos autorisations.';
- }finally{button.disabled=false;}
-});
-async function start(){
- $('app').hidden=false;
- $('workspace').hidden=true;
- $('authGate').hidden=true;
- try{
-  const session=await getSession();
-  if(!session){
-   $('authGate').hidden=false;
-   return;
-  }
-  await activateSession(session);
- }catch(error){
-  user=null;records=[];accessLevel='viewer';updateStats();
-  $('authGate').hidden=false;
-  $('directLoginFeedback').classList.add('error');
-  $('directLoginFeedback').textContent=error.message||'Connexion centrale indisponible.';
-  console.warn('Initialisation de Mon Entreprise :',error);
+  user=session?.user||null;
+  if(!user)throw new Error('La session de travail centrale n’a pas pu être initialisée.');
+  await loadRecords();
+  $('workspace').hidden=false;
+  render();
  }
-}
+ async function start(){
+  $('app').hidden=false;
+  $('workspace').hidden=true;
+  try{
+   let session=await getSession();
+   if(!session){
+    const anonymous=await supabase.auth.signInAnonymously();
+    if(anonymous.error)throw anonymous.error;
+    session=anonymous.data.session;
+   }
+   await activateSession(session);
+  }catch(error){
+   user=null;records=[];accessLevel='viewer';updateStats();
+   $('workspace').hidden=true;
+   console.error('Initialisation de Mon Entreprise :',error);
+   toast('Ouverture impossible : '+(error.message||'service central indisponible'));
+  }
+ }
 start();
 </script>
 </body>
