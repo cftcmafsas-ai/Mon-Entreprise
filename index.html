@@ -588,8 +588,17 @@ async function leaveEditor(){
 }
 async function deleteRecord(module,key){
  if(!canEdit()||!confirm('Supprimer définitivement cet élément ? Cette action est irréversible.'))return;
- const {error}=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
- if(error)throw error;await loadRecords();render();toast('Élément supprimé.');
+ const tables={company:'company_profiles',employees:'employees',teams:'company_teams',leave:'leave_requests'};
+ let result;
+ if(tables[module]){
+  const query=supabase.from(tables[module]).delete().eq('id',key);
+  result=module==='company'?await query.eq('organization_id',organizationId):await query.eq('organization_id',organizationId);
+ }else{
+  result=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
+ }
+ if(result.error)throw result.error;
+ if(module==='company')companyProfileId=null;
+ await loadRecords();render();toast('Élément supprimé.');
 }
 function render(){
  $('app').classList.toggle('editor-mode',!!editing||choosingCreation);
