@@ -221,7 +221,7 @@ function renderModule(module){
  const def=definitions[module];if(!def)return renderOverview();
  const items=rowsFor(module);
  $('content').innerHTML='<div class="panel-head"><div><h3>'+esc(def.title)+'</h3><p>'+esc(def.intro)+'</p></div>'+(canEdit()?'<span class="tag">Création depuis la colonne de gauche</span>':'<span class="tag">Lecture seule</span>')+'</div>'+(
-  def.single?renderCompany(items[0]):renderTable(module,items)
+  def.single?renderCompany(items.find(row=>row.module_key===module)):renderTable(module,items)
  )+((module==='payroll'||module==='messages')?'<div class="notice warning">'+(module==='payroll'?'Les montants et informations de rémunération sont privés et réservés aux utilisateurs autorisés.':'Cet historique est pour le moment un suivi interne du responsable. Les comptes employés et les droits de communication individuels seront raccordés séparément.')+'</div>':'');
 }
 function renderCompany(row){
@@ -264,7 +264,7 @@ function renderEditorPage(){
  form.addEventListener('change',scheduleAutoSave);
  $('backToCategory').addEventListener('click',leaveEditor);
 }
-let autoSaveTimer=null,autoSaveRunning=false,autoSaveAgain=false;
+let autoSaveTimer=null,autoSavePromise=null;
 function setSaveStatus(message,isError=false){
  const status=$('autosaveStatus'),feedback=$('saveFeedback');
  if(status){status.textContent=message;status.style.color=isError?'#ffb4c3':'#a8ffe0';}
@@ -286,36 +286,45 @@ function scheduleAutoSave(){
  autoSaveTimer=setTimeout(()=>saveDraft(),650);
 }
 async function saveDraft(){
- if(!editing||!user?.id)return;
- if(autoSaveRunning){autoSaveAgain=true;return;}
- const form=$('pageRecordForm');if(!form)return;
+ if(!editing||!user?.id)return true;
+ if(autoSavePromise){
+  await autoSavePromise;
+  if(!editing)return true;
+  return saveDraft();
+ }
+ const form=$('pageRecordForm');if(!form)return true;
  const payload=collectEditorPayload(),module=editing.module,record=editing.record;
  const hasContent=definitions[module].fields.some(f=>String(payload[f[0]]??'').trim()!=='')||payload.categories.length>0;
- if(!hasContent){setSaveStatus('En attente de votre première information.');return;}
- autoSaveRunning=true;
- setSaveStatus('● Enregistrement en cours…');
- try{
+ if(!hasContent){setSaveStatus('En attente de votre première information.');return true;}
+ const work=(async()=>{
+  setSaveStatus('● Enregistrement en cours…');
   if(record?.id){
    const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('id',record.id);
    if(error)throw error;
-   editing.record={...record,payload};
+   if(editing)editing.record={...record,payload};
   }else{
    const recordKey=module==='company'?'profile':crypto.randomUUID();
    const {data,error}=await supabase.from('app_records').insert({owner_id:user.id,app_slug:APP,module_key:module,record_key:recordKey,payload}).select('id,record_key,module_key,payload,created_at,updated_at').single();
    if(error)throw error;
-   editing.record=data;
+   if(editing)editing.record=data;
   }
+ })();
+ autoSavePromise=work;
+ try{
+  await work;
   setSaveStatus('✓ Enregistré automatiquement');
+  return true;
  }catch(error){
   setSaveStatus('Erreur de sauvegarde : '+(error.message||error),true);
+  return false;
  }finally{
-  autoSaveRunning=false;
-  if(autoSaveAgain){autoSaveAgain=false;await saveDraft();}
+  autoSavePromise=null;
  }
 }
 async function leaveEditor(){
  clearTimeout(autoSaveTimer);
- await saveDraft();
+ const saved=await saveDraft();
+ if(!saved)return;
  editing=null;
  await loadRecords();
  render();
@@ -333,7 +342,7 @@ function render(){
  if(editing){renderEditorPage();return;}
  if(activeModule==='overview')renderOverview();else renderModule(activeModule);
 }
-$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(editing){clearTimeout(autoSaveTimer);saveDraft().then(()=>{editing=null;activeModule=button.dataset.module;render();});}else{activeModule=button.dataset.module;render();}}});
+$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{activeModule=button.dataset.module;render();});}else{activeModule=button.dataset.module;render();}}});
 $('sidebarAdd').addEventListener('click',()=>openEditor(activeModule,null));
 $('content').addEventListener('click',async event=>{
  const go=event.target.closest('[data-go]');if(go){activeModule=go.dataset.go;render();return;}
