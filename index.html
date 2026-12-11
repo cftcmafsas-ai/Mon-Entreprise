@@ -37,7 +37,7 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
    <img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado">
    <div><div class="eyebrow">Votre espace professionnel centralisé</div><h1>Mon Entreprise</h1><p>L’entreprise, ses employés et toute son organisation au même endroit.</p></div>
   </div>
-  <div class="top-actions"><span class="secure">● Session Mon Univers</span><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
+  <div class="top-actions"><span class="secure" id="authStatus">● Accès indépendant</span><button class="btn ghost" id="logoutButton" type="button" hidden>Déconnexion</button><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
  </header>
  <div class="workspace">
   <aside class="sidebar">
@@ -308,6 +308,34 @@ $('content').addEventListener('click',async event=>{
  const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
 });
 $('recordForm').addEventListener('submit',async event=>{try{await saveRecord(event);}catch(error){toast('Enregistrement impossible : '+(error.message||error));}});
+$('directLoginForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),feedback=$('loginFeedback');
+ button.disabled=true;feedback.textContent='Connexion en cours…';
+ try{
+  const {error}=await supabase.auth.signInWithPassword({email:$('directLoginEmail').value.trim(),password:$('directLoginPassword').value});
+  if(error)throw error;
+  const session=await getSession();
+  if(!session?.user)throw new Error('La connexion n’a pas ouvert de session valide.');
+  user=session.user;
+  await loadRecords();
+  $('authPanel').hidden=true;$('authStatus').textContent='● Connecté';$('logoutButton').hidden=false;
+  render();toast('Connexion réussie. Vous pouvez maintenant utiliser Mon Entreprise.');
+ }catch(error){feedback.textContent='Connexion impossible : '+(error.message||'vérifiez vos identifiants et vos autorisations Mon Univers.');}
+ finally{button.disabled=false;}
+});
+$('resetPasswordButton').addEventListener('click',async()=>{
+ const email=$('directLoginEmail').value.trim(),feedback=$('loginFeedback');
+ if(!email){feedback.textContent='Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.';return;}
+ feedback.textContent='Envoi du lien de réinitialisation…';
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ feedback.textContent=error?'Envoi impossible : '+error.message:'Si cette adresse correspond à un compte, un lien de réinitialisation vient de lui être envoyé.';
+});
+$('logoutButton').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signOut({scope:'local'});
+ if(error){toast('Déconnexion impossible : '+error.message);return;}
+ user=null;accessLevel='viewer';records=[];updateStats();$('logoutButton').hidden=true;$('authStatus').textContent='● Accès indépendant';$('authPanel').hidden=false;render();
+});
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$('editor').close()));
 $('editor').addEventListener('click',event=>{if(event.target===$('editor'))$('editor').close();});
 $('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
