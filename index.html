@@ -80,6 +80,28 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
  color:#35414b!important;opacity:1;font-weight:550!important;
 }
 #app select option{color:#101820!important;text-shadow:none!important}
+
+/* Encadrements bleu électrique : contours nets et halo lumineux discret. */
+:root{--electric-blue:#009dff;--electric-blue-glow:rgba(0,157,255,.42)}
+#app .top,#app .sidebar,#app .hero,#app .stat,#app .panel,
+#app .module-card,#app .notice,#app .editor-section,#app .category-pick,
+#app .table-wrap,#app dialog,#app .empty{
+ border:1.5px solid var(--electric-blue)!important;
+ box-shadow:0 0 0 1px rgba(0,157,255,.12),0 0 10px var(--electric-blue-glow)!important;
+}
+#app .nav button,#app .btn,#app .field,#app input,#app textarea,#app select,
+#app .tag{
+ border:1.5px solid var(--electric-blue)!important;
+ box-shadow:0 0 7px rgba(0,157,255,.24)!important;
+}
+#app th,#app td{border-color:rgba(0,157,255,.72)!important}
+#app .nav button:hover,#app .nav button.active,
+#app .btn:hover,#app .field:focus,#app input:focus,
+#app textarea:focus,#app select:focus{
+ border-color:#007bff!important;
+ box-shadow:0 0 0 2px rgba(0,157,255,.18),0 0 13px rgba(0,157,255,.55)!important;
+}
+#app .modal-head,#app .modal-foot{border-color:rgba(0,157,255,.65)!important}
 </style>
 </head>
 <body>
