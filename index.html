@@ -309,15 +309,16 @@ async function loadRecords(){
   organizationId=membership?.organization_id||null;
  }
  if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Mon Univers.');
- const [legacy,profile,employees,teams,leaveRequests,leaveTypes]=await Promise.all([
+ const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes]=await Promise.all([
   supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
   supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle(),
   supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name'),
   supabase.from('company_teams').select('*').eq('organization_id',organizationId).order('name'),
+  supabase.from('company_team_members').select('*').eq('organization_id',organizationId).is('ended_at',null),
   supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false}),
   supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true)
  ]);
- for(const result of [legacy,profile,employees,teams,leaveRequests,leaveTypes])if(result.error)throw result.error;
+ for(const result of [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes])if(result.error)throw result.error;
  companyProfileId=profile.data?.id||null;
  const normalized=[...(legacy.data||[])];
  if(profile.data){
@@ -339,12 +340,19 @@ async function loadRecords(){
    notes:e.notes||''
   }});
  }
+ const employeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ const membersByTeam=new Map();
+ for(const membership of teamMembers.data||[]){
+  const employee=employeeById.get(membership.employee_id);
+  if(employee){const names=membersByTeam.get(membership.team_id)||[];names.push(employee.first_name+' '+employee.last_name);membersByTeam.set(membership.team_id,names);}
+ }
  for(const t of teams.data||[]){
+  const manager=employeeById.get(t.manager_employee_id);
   normalized.push({id:t.id,record_key:t.id,module_key:'teams',payload:{
-   name:t.name,manager:'',members:'',responsibilities:t.description||'',notes:''
+   name:t.name,manager:manager?[manager.first_name,manager.last_name].join(' '):'',
+   members:(membersByTeam.get(t.id)||[]).join(', '),responsibilities:t.description||'',notes:''
   }});
  }
- const employeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
  const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
  for(const request of leaveRequests.data||[]){
   const employee=employeeById.get(request.employee_id),type=leaveTypeById.get(request.leave_type_id);
@@ -387,7 +395,16 @@ function renderOverview(){
   ['✉','Demandes',pending+' demande(s) à traiter','requests'],
   ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
   ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s) de paie','payroll'],
-  ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages']
+  ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages'],
+  ['▦','Plannings et horaires',primaryRowsFor('planning').length+' planning(s)','planning'],
+  ['◷','Temps et pointage',primaryRowsFor('time').length+' relevé(s) horaire(s)','time'],
+  ['€','Frais professionnels',primaryRowsFor('expenses').length+' note(s) de frais','expenses'],
+  ['▣','Fournisseurs et achats',primaryRowsFor('suppliers').length+' fournisseur(s)','suppliers'],
+  ['▤','Budgets et dépenses',primaryRowsFor('budgets').length+' budget(s)','budgets'],
+  ['♙','Recrutement',primaryRowsFor('recruitment').length+' candidature(s)','recruitment'],
+  ['◆','Formations',primaryRowsFor('training').length+' formation(s)','training'],
+  ['★','Entretiens et évolution',primaryRowsFor('performance').length+' suivi(s)','performance'],
+  ['⌘','Projets et activités',primaryRowsFor('projects').length+' projet(s)','projects']
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
@@ -633,16 +650,15 @@ async function leaveEditor(){
 }
 async function deleteRecord(module,key){
  if(!canEdit()||!confirm('Supprimer définitivement cet élément ? Cette action est irréversible.'))return;
- const tables={company:'company_profiles',employees:'employees',teams:'company_teams',leave:'leave_requests'};
+ if(module==='company'){toast('La fiche entreprise principale ne peut pas être supprimée depuis cette rubrique.');return;}
+ const tables={employees:'employees',teams:'company_teams',leave:'leave_requests'};
  let result;
  if(tables[module]){
-  const query=supabase.from(tables[module]).delete().eq('id',key);
-  result=module==='company'?await query.eq('organization_id',organizationId):await query.eq('organization_id',organizationId);
+  result=await supabase.from(tables[module]).delete().eq('id',key).eq('organization_id',organizationId);
  }else{
   result=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
  }
  if(result.error)throw result.error;
- if(module==='company')companyProfileId=null;
  await loadRecords();render();toast('Élément supprimé.');
 }
 function render(){
