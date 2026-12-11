@@ -108,13 +108,7 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 .auth-gate h2{margin:0 0 8px;color:#10243a}.auth-gate p{color:#263b50}.auth-gate form{display:grid;gap:12px;margin-top:18px}.auth-gate label{display:grid;gap:5px;color:#18324a;font-weight:750;font-size:13px}.auth-gate input{width:100%;padding:12px;border:1.5px solid #009dff;border-radius:10px;background:rgba(255,255,255,.9);color:#10243a}.auth-gate button{padding:12px 16px;border:1px solid #007bdb;border-radius:11px;background:linear-gradient(110deg,#009dff,#416cff);color:#fff;font-weight:800}.auth-gate button:disabled{opacity:.6;cursor:wait}.auth-feedback{min-height:20px;margin-top:10px;color:#173b59;font-size:13px}.auth-feedback.error{color:#a3223c}
 
 
-/* Typographie affinée et surlignage bleu appliqué au texte, sans créer de blocs opaques. */
-#app{
-  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
-  letter-spacing:.01em;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
+/* Le cadre d’accueil reste transparent : seul le texte reçoit un surlignage bleu permanent. */
 #app .hero-copy-frame{
   display:inline-block;
   max-width:100%;
@@ -128,18 +122,16 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 #app .hero-copy-frame p{
   color:#fff!important;
   background:#009dff!important;
-  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
-  font-weight:650!important;
-  line-height:1.45;
-  padding:1px 4px;
-  border-radius:2px;
+  font-weight:800!important;
   box-decoration-break:clone;
   -webkit-box-decoration-break:clone;
+  padding:2px 5px;
+  border-radius:3px;
 }
-#app .hero-copy-frame h2{display:inline;max-width:100%;font-size:clamp(1.25rem,2.2vw,1.8rem);letter-spacing:-.02em}
-#app .hero-copy-frame p{display:inline;max-width:100%;font-size:.98rem}
-#app .hero-copy-frame .eyebrow{font-size:.78rem;font-weight:700!important;letter-spacing:.07em;text-transform:uppercase}
-/* Bleu posé au plus près des glyphes : aucune recoloration des cartes, panneaux ou fonds. */
+#app .hero-copy-frame h2{display:table;margin-top:5px;max-width:100%}
+#app .hero-copy-frame p{display:table;max-width:100%;line-height:1.55}
+/* Surlignage bleu électrique permanent derrière les écritures uniquement.
+   Les cartes, panneaux, champs, bordures et fonds généraux ne sont pas recolorés. */
 #app h1,#app h2,#app h3,#app h4,#app h5,
 #app .brand strong,#app .hero strong,#app .panel-head h3,
 #app .eyebrow,#app .side-title,#app .stat strong,
@@ -147,27 +139,22 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 #app .panel-head p,#app .stat small,
 #app .form-row label,#app .autosave,#app footer,
 #app .nav button span{
-  display:inline;
+  display:table;
   max-width:100%;
   color:#fff!important;
   background:#009dff!important;
-  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
-  font-weight:600;
-  line-height:1.5;
-  letter-spacing:.01em;
-  padding:1px 4px;
-  border-radius:2px;
+  padding:2px 5px;
+  border-radius:3px;
   box-decoration-break:clone;
   -webkit-box-decoration-break:clone;
 }
-#app h1,#app h2,#app h3,#app h4,#app h5,
-#app .stat strong,#app .brand strong{font-weight:700;letter-spacing:-.015em}
 #app input,#app textarea,#app select,#app .field{
   color:#fff!important;
-  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
 }
-#app input::placeholder,#app textarea::placeholder{color:#fff!important;opacity:1}
-#app .btn,#app button{color:#fff!important;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+#app input::placeholder,#app textarea::placeholder{
+  color:#fff!important;opacity:1;
+}
+#app .btn,#app button{color:#fff!important}
 #app .btn.primary{color:#fff!important}
 
 </style>
