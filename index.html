@@ -319,7 +319,7 @@ function formatEmployeeNameInput(event){
  const input=event.target;
  if(!input.matches('[data-name-format]'))return;
  const start=input.selectionStart,end=input.selectionEnd,raw=input.value;
- const formatted=input.dataset.nameFormat==='last'?raw.toLocaleUpperCase('fr-FR'):raw.toLocaleLowerCase('fr-FR').replace(/^\\p{L}/u,char=>char.toLocaleUpperCase('fr-FR'));
+ const formatted=input.dataset.nameFormat==='last'?raw.toLocaleUpperCase('fr-FR'):raw.toLocaleLowerCase('fr-FR').replace(/^[\p{L}]/u,char=>char.toLocaleUpperCase('fr-FR'));
  if(formatted!==raw){input.value=formatted;try{input.setSelectionRange(start,end);}catch{}}
 }
 function scheduleAutoSave(){
