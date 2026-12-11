@@ -311,16 +311,18 @@ async function loadRecords(){
   organizationId=membership?.organization_id||null;
  }
  if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Mon Univers.');
- const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes]=await Promise.all([
+ const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements]=await Promise.all([
   supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
   supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle(),
   supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name'),
   supabase.from('company_teams').select('*').eq('organization_id',organizationId).order('name'),
   supabase.from('company_team_members').select('*').eq('organization_id',organizationId).is('ended_at',null),
   supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false}),
-  supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true)
+  supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true),
+  supabase.from('payroll_periods').select('*').eq('organization_id',organizationId).order('period_start',{ascending:false}),
+  supabase.from('payroll_statements').select('*').eq('organization_id',organizationId).order('payment_date',{ascending:false})
  ]);
- for(const result of [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes])if(result.error)throw result.error;
+ for(const result of [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements])if(result.error)throw result.error;
  companyProfileId=profile.data?.id||null;
  const normalized=[...(legacy.data||[])];
  if(profile.data){
@@ -359,6 +361,24 @@ async function loadRecords(){
   const employeeId=employeeRecord.id;
   const teamNames=(teams.data||[]).filter(team=>(teamMembers.data||[]).some(link=>link.team_id===team.id&&link.employee_id===employeeId)).map(team=>team.name);
   employeeRecord.payload.team=teamNames.join(', ');
+ }
+ const payrollEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+ const payrollPeriodById=new Map((payrollPeriods.data||[]).map(p=>[p.id,p]));
+ for(const statement of payrollStatements.data||[]){
+  const employee=payrollEmployeeById.get(statement.employee_id);
+  const period=payrollPeriodById.get(statement.payroll_period_id);
+  normalized.push({id:statement.id,record_key:statement.id,module_key:'payroll',payload:{
+   employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+   period:period?.period_start?.slice(0,7)||'',
+   country:statement.country_code||'FR',currency:statement.currency||'EUR',
+   convention:statement.collective_agreement||'',gross_salary:statement.gross_amount??'',
+   net_social:statement.social_net_amount??'',net_taxable:statement.taxable_net_amount??'',
+   net_before_tax:statement.net_before_tax??'',withholding_rate:statement.withholding_rate??'',
+   withholding_amount:statement.withholding_amount??'',net_salary:statement.net_paid??'',
+   employer_total:statement.employer_total??'',payment_date:statement.payment_date||'',
+   provider:statement.provider||'',status:({'preparing':'À préparer','to_review':'Variables à contrôler','sent_to_provider':'Transmis au prestataire','received':'Bulletin reçu','distributed':'Distribué','closed':'Clôturé'})[statement.status]||'À préparer',
+   document_ref:statement.document_reference||statement.provider_reference||'',notes:statement.notes||''
+  }});
  }
  const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
  for(const request of leaveRequests.data||[]){
@@ -611,6 +631,47 @@ async function persistRelationalRecord(module,payload,record){
    if(inserted.error)throw inserted.error;
   }
   return {id:teamId,record_key:teamId,module_key:'teams',payload};
+ }
+ if(module==='payroll'){
+  if(!companyProfileId)throw new Error('Enregistrez d’abord l’identité de l’entreprise.');
+  const periodText=String(payload.period||'');
+  if(!/^\\d{4}-\\d{2}$/.test(periodText))throw new Error('La période doit être au format mois/année.');
+  const [year,month]=periodText.split('-').map(Number);
+  const periodStart=periodText+'-01';
+  const periodEnd=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10);
+  const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
+  if(employeeResult.error)throw employeeResult.error;
+  const employee=(employeeResult.data||[]).find(e=>(e.first_name+' '+e.last_name).toLocaleLowerCase('fr')===(payload.employee||'').trim().toLocaleLowerCase('fr'));
+  if(!employee)throw new Error('Sélectionnez un employé déjà enregistré dans les dossiers salariés.');
+  let periodResult=await supabase.from('payroll_periods').select('id').eq('organization_id',organizationId).eq('company_id',companyProfileId).eq('period_start',periodStart).limit(1).maybeSingle();
+  if(periodResult.error)throw periodResult.error;
+  let payrollPeriodId=periodResult.data?.id;
+  if(!payrollPeriodId){
+   const created=await supabase.from('payroll_periods').insert({organization_id:organizationId,company_id:companyProfileId,period_start:periodStart,period_end:periodEnd,provider:payload.provider||null,status:'collecting'}).select('id').single();
+   if(created.error)throw created.error;payrollPeriodId=created.data.id;
+  }else{
+   const updatedPeriod=await supabase.from('payroll_periods').update({period_end:periodEnd,provider:payload.provider||null,updated_at:new Date().toISOString()}).eq('id',payrollPeriodId).eq('organization_id',organizationId);
+   if(updatedPeriod.error)throw updatedPeriod.error;
+  }
+  const statusMap={'À préparer':'preparing','Variables à contrôler':'to_review','Transmis au prestataire':'sent_to_provider','Bulletin reçu':'received','Distribué':'distributed','Clôturé':'closed'};
+  const row={organization_id:organizationId,payroll_period_id:payrollPeriodId,employee_id:employee.id,
+   country_code:(payload.country||'FR').toUpperCase().slice(0,2),currency:(payload.currency||'EUR').toUpperCase().slice(0,3),
+   collective_agreement:payload.convention||null,gross_amount:payload.gross_salary===''?null:Number(payload.gross_salary),
+   social_net_amount:payload.net_social===''?null:Number(payload.net_social),
+   taxable_net_amount:payload.net_taxable===''?null:Number(payload.net_taxable),
+   net_before_tax:payload.net_before_tax===''?null:Number(payload.net_before_tax),
+   withholding_rate:payload.withholding_rate===''?null:Number(payload.withholding_rate),
+   withholding_amount:payload.withholding_amount===''?null:Number(payload.withholding_amount),
+   net_paid:payload.net_salary===''?null:Number(payload.net_salary),
+   employer_total:payload.employer_total===''?null:Number(payload.employer_total),
+   payment_date:payload.payment_date||null,provider:payload.provider||null,
+   provider_reference:payload.document_ref||null,document_reference:payload.document_ref||null,
+   status:statusMap[payload.status]||'preparing',notes:payload.notes||null,updated_at:new Date().toISOString()};
+  let result;
+  if(record?.id)result=await supabase.from('payroll_statements').update(row).eq('id',record.id).eq('organization_id',organizationId).select('id').single();
+  else result=await supabase.from('payroll_statements').upsert(row,{onConflict:'organization_id,payroll_period_id,employee_id'}).select('id').single();
+  if(result.error)throw result.error;
+  return {id:result.data.id,record_key:result.data.id,module_key:'payroll',payload};
  }
  if(module==='leave'){
   const employeeResult=await supabase.from('employees').select('id,first_name,last_name').eq('organization_id',organizationId);
