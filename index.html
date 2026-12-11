@@ -35,7 +35,7 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
  <header class="top">
   <div class="brand">
    <img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado">
-   <div><div class="eyebrow">Votre espace professionnel centralisé</div><h1>Mon Entreprise</h1><p>L’entreprise, ses collaborateurs et toute son organisation au même endroit.</p></div>
+   <div><div class="eyebrow">Votre espace professionnel centralisé</div><h1>Mon Entreprise</h1><p>L’entreprise, ses employés et toute son organisation au même endroit.</p></div>
   </div>
   <div class="top-actions"><span class="secure">● Session Mon Univers</span><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
  </header>
@@ -45,7 +45,7 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
    <nav class="nav" id="nav">
     <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
     <button data-module="company"><span>▣</span>Identité de l’entreprise</button>
-    <button data-module="employees"><span>♙</span>Collaborateurs</button>
+    <button data-module="employees"><span>♙</span>Employés</button>
     <button data-module="teams"><span>♧</span>Équipes et fonctions</button>
     <button data-module="letters"><span>▤</span>Courriers et documents</button>
     <button data-module="requests"><span>✉</span>Demandes</button>
@@ -57,10 +57,10 @@ footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
   </aside>
   <main class="main">
    <section class="hero">
-    <div class="hero-top"><div><div class="eyebrow" id="heroEyebrow">Pilotage professionnel</div><h2 id="heroTitle">Votre entreprise, réunie dans un seul espace.</h2><p id="heroText">Retrouvez l’identité de l’entreprise, les collaborateurs, les équipes, les demandes, les congés, les courriers et le suivi salarial.</p></div><span class="secure">Données privées</span></div>
+    <div class="hero-top"><div><div class="eyebrow" id="heroEyebrow">Pilotage professionnel</div><h2 id="heroTitle">Votre entreprise, réunie dans un seul espace.</h2><p id="heroText">Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.</p></div><span class="secure">Données privées</span></div>
    </section>
    <section class="stats" id="stats">
-    <article class="stat"><small>Collaborateurs</small><strong id="statEmployees">0</strong></article>
+    <article class="stat"><small>Employés</small><strong id="statEmployees">0</strong></article>
     <article class="stat"><small>Équipes</small><strong id="statTeams">0</strong></article>
     <article class="stat"><small>Demandes à traiter</small><strong id="statRequests">0</strong></article>
     <article class="stat"><small>Congés en attente</small><strong id="statLeave">0</strong></article>
@@ -90,36 +90,36 @@ const definitions={
  company:{title:'Identité de l’entreprise',intro:'Centralisez les coordonnées et les informations administratives de votre structure.',single:true,fields:[
   ['name','Nom de l’entreprise','text',true],['legal_form','Forme juridique','text'],['siret','SIRET','text'],['vat','N° TVA intracommunautaire','text'],['email','Adresse e-mail professionnelle','email'],['phone','Téléphone','tel'],['website','Site internet','url'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['contact_name','Responsable / dirigeant','text'],['notes','Informations complémentaires','textarea']
  ],columns:['name','legal_form','siret']},
- employees:{title:'Collaborateurs',intro:'Conservez les fiches professionnelles, les fonctions et les informations utiles de chaque salarié.',fields:[
+ employees:{title:'Employés',intro:'Conservez les fiches professionnelles, les fonctions et les informations utiles de chaque salarié.',fields:[
   ['first_name','Prénom','text',true],['last_name','Nom','text',true],['email','E-mail professionnel','email'],['phone','Téléphone','tel'],['job_title','Fonction','text'],['team','Équipe / service','text'],['contract_type','Type de contrat','select',false,['CDI','CDD','Alternance','Stage','Intérim','Autre']],['start_date','Date d’arrivée','date'],['status','Statut','select',false,['Actif','En congé','Suspendu','Sorti']],['notes','Notes du dossier','textarea']
  ],columns:['first_name','last_name','job_title','team','status']},
  teams:{title:'Équipes et fonctions',intro:'Organisez les services, les responsables, les missions et les responsabilités.',fields:[
-  ['name','Nom de l’équipe / service','text',true],['manager','Responsable','text'],['members','Collaborateurs','textarea'],['responsibilities','Missions et responsabilités','textarea'],['notes','Notes','textarea']
+  ['name','Nom de l’équipe / service','text',true],['manager','Responsable','text'],['members','Employés','textarea'],['responsibilities','Missions et responsabilités','textarea'],['notes','Notes','textarea']
  ],columns:['name','manager','responsibilities']},
  letters:{title:'Courriers et documents',intro:'Suivez les courriers, contrats, attestations et documents administratifs de l’entreprise.',fields:[
-  ['title','Titre du document','text',true],['type','Type de document','select',false,['Courrier reçu','Courrier envoyé','Contrat','Attestation','Document RH','Document administratif','Autre']],['employee','Collaborateur concerné','text'],['date','Date','date'],['status','État','select',false,['À traiter','En cours','Envoyé','Reçu','Classé']],['reference','Référence','text'],['notes','Résumé / observations','textarea']
+  ['title','Titre du document','text',true],['type','Type de document','select',false,['Courrier reçu','Courrier envoyé','Contrat','Attestation','Document RH','Document administratif','Autre']],['employee','Employé concerné','text'],['date','Date','date'],['status','État','select',false,['À traiter','En cours','Envoyé','Reçu','Classé']],['reference','Référence','text'],['notes','Résumé / observations','textarea']
  ],columns:['title','type','employee','date','status']},
  requests:{title:'Demandes',intro:'Centralisez les demandes et suivez leur traitement.',fields:[
-  ['title','Objet de la demande','text',true],['employee','Collaborateur','text'],['type','Catégorie','select',false,['Administratif','RH','Matériel','Organisation','Salaire','Autre']],['date','Date de réception','date'],['status','État','select',false,['Nouvelle','En cours','En attente','Acceptée','Refusée','Terminée']],['message','Détail de la demande','textarea'],['response','Réponse / suivi','textarea']
+  ['title','Objet de la demande','text',true],['employee','Employé','text'],['type','Catégorie','select',false,['Administratif','RH','Matériel','Organisation','Salaire','Autre']],['date','Date de réception','date'],['status','État','select',false,['Nouvelle','En cours','En attente','Acceptée','Refusée','Terminée']],['message','Détail de la demande','textarea'],['response','Réponse / suivi','textarea']
  ],columns:['title','employee','type','date','status']},
  leave:{title:'Congés et absences',intro:'Enregistrez les demandes, périodes d’absence et décisions de validation.',fields:[
-  ['employee','Collaborateur','text',true],['type','Type d’absence','select',false,['Congés payés','RTT','Maladie','Événement familial','Sans solde','Autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date',true],['days','Nombre de jours','number'],['status','Décision','select',false,['À valider','Acceptée','Refusée','Annulée']],['notes','Commentaire','textarea']
+  ['employee','Employé','text',true],['type','Type d’absence','select',false,['Congés payés','RTT','Maladie','Événement familial','Sans solde','Autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date',true],['days','Nombre de jours','number'],['status','Décision','select',false,['À valider','Acceptée','Refusée','Annulée']],['notes','Commentaire','textarea']
  ],columns:['employee','type','start_date','end_date','days','status']},
  payroll:{title:'Salaires et bulletins',intro:'Suivez les périodes de paie, montants et références des bulletins. Ces informations sont strictement privées.',fields:[
-  ['employee','Collaborateur','text',true],['period','Période de paie','month',true],['gross_salary','Salaire brut (€)','number'],['net_salary','Net à payer (€)','number'],['payment_date','Date de paiement','date'],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
+  ['employee','Employé','text',true],['period','Période de paie','month',true],['gross_salary','Salaire brut (€)','number'],['net_salary','Net à payer (€)','number'],['payment_date','Date de paiement','date'],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
  ],columns:['employee','period','gross_salary','net_salary','payment_date']},
- messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des collaborateurs.',fields:[
-  ['employee','Collaborateur concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
+ messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des employés.',fields:[
+  ['employee','Employé concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
  ],columns:['employee','subject','date','direction','status']}
 };
 const moduleCopy={
- overview:['Pilotage professionnel','Votre entreprise, réunie dans un seul espace.','Retrouvez l’identité de l’entreprise, les collaborateurs, les équipes, les demandes, les congés, les courriers et le suivi salarial.'],
+ overview:['Pilotage professionnel','Votre entreprise, réunie dans un seul espace.','Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.'],
  company:['Votre structure','Les informations officielles et les coordonnées de l’entreprise.','Renseignez une seule fiche centrale pour retrouver rapidement les coordonnées et les informations administratives.'],
- employees:['Ressources humaines','Les dossiers de vos collaborateurs.','Centralisez les fonctions, coordonnées professionnelles, contrats et informations de suivi.'],
+ employees:['Ressources humaines','Les dossiers de vos employés.','Centralisez les fonctions, coordonnées professionnelles, contrats et informations de suivi.'],
  teams:['Organisation','Les équipes, les services et leurs responsabilités.','Définissez qui fait quoi et identifiez les responsables de chaque service.'],
  letters:['Gestion documentaire','Les courriers et documents administratifs.','Suivez les documents reçus, envoyés et classés, ainsi que les dossiers RH.'],
- requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des collaborateurs et conservez les réponses apportées.'],
- leave:['Temps et absences','Les congés et absences des collaborateurs.','Suivez les périodes demandées et les validations à effectuer.'],
+ requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des employés et conservez les réponses apportées.'],
+ leave:['Temps et absences','Les congés et absences des employés.','Suivez les périodes demandées et les validations à effectuer.'],
  payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
  messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.']
 };
@@ -210,7 +210,7 @@ function renderOverview(){
  const pendingLeave=rowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
  const cards=[
   ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
-  ['♙','Collaborateurs',employeeCount+' dossier(s) salarié(s)','employees'],
+  ['♙','Employés',employeeCount+' dossier(s) salarié(s)','employees'],
   ['♧','Équipes et fonctions',rowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
   ['▤','Courriers et documents',rowsFor('letters').length+' élément(s) suivi(s)','letters'],
   ['✉','Demandes',pending+' demande(s) à traiter','requests'],
@@ -218,7 +218,7 @@ function renderOverview(){
   ['€','Salaires et bulletins',rowsFor('payroll').length+' période(s) de paie','payroll'],
   ['↔','Communications',rowsFor('messages').length+' échange(s) suivi(s)','messages']
  ];
- $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers et informations salariales sont actuellement accessibles au compte administrateur autorisé dans Mon Univers. L’ouverture des accès individuels aux collaborateurs et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
+ $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers et informations salariales sont actuellement accessibles au compte administrateur autorisé dans Mon Univers. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
 function canEdit(){return !!user&&(accessLevel==='admin'||accessLevel==='user');}
 function renderModule(module){
@@ -227,7 +227,7 @@ function renderModule(module){
  const items=rowsFor(module);
  $('content').innerHTML='<div class="panel-head"><div><h3>'+esc(def.title)+'</h3><p>'+esc(def.intro)+'</p></div>'+(canEdit()?'<button class="btn primary" data-add="'+module+'">＋ Ajouter</button>':'<span class="tag">Lecture seule</span>')+'</div>'+(
   def.single?renderCompany(items[0]):renderTable(module,items)
- )+((module==='payroll'||module==='messages')?'<div class="notice warning">'+(module==='payroll'?'Les montants et informations de rémunération sont privés et réservés aux utilisateurs autorisés.':'Cet historique est pour le moment un suivi interne du responsable. Les comptes collaborateurs et les droits de communication individuels seront raccordés séparément.')+'</div>':'');
+ )+((module==='payroll'||module==='messages')?'<div class="notice warning">'+(module==='payroll'?'Les montants et informations de rémunération sont privés et réservés aux utilisateurs autorisés.':'Cet historique est pour le moment un suivi interne du responsable. Les comptes employés et les droits de communication individuels seront raccordés séparément.')+'</div>':'');
 }
 function renderCompany(row){
  const p=row?.payload||{};
