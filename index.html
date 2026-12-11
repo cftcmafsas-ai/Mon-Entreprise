@@ -154,11 +154,33 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 #app .btn.primary{color:#fff!important}
 
 
-/* Sélection du texte : surlignage bleu pastel, sans fond permanent. */
-#app ::selection{
+
+/* Surlignage bleu pastel permanent derrière les écritures uniquement. */
+#app h1,#app h2,#app h3,#app h4,#app h5,
+#app .brand strong,#app .hero strong,#app .panel-head h3,
+#app .eyebrow,#app .side-title,#app .stat strong,
+#app label,#app p,#app small,#app .side-note,
+#app .panel-head p,#app .stat small,
+#app .form-row label,#app .autosave,#app footer,
+#app .nav button span{
+  display:inline;
   color:#ffffff!important;
   background:#a9d8ff!important;
-  text-shadow:none!important;
+  padding:2px 5px;
+  border-radius:3px;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+#app .hero-copy-frame .eyebrow,
+#app .hero-copy-frame h2,
+#app .hero-copy-frame p{
+  color:#ffffff!important;
+  background:#a9d8ff!important;
+  padding:2px 5px;
+  border-radius:3px;
+}
+#app input,#app textarea,#app select,#app .field{
+  color:#ffffff!important;
 }
 </style>
 </head>
