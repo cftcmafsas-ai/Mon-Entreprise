@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152d">
+<title>Mon Entreprise — Espace professionnel</title>
+<style>
+:root{color-scheme:dark;--bg:#061126;--panel:rgba(9,24,52,.28);--line:rgba(104,207,255,.42);--text:#f4f9ff;--muted:#c0d2e8;--cyan:#4ce5ff;--blue:#6c9dff;--violet:#b28cff;--pink:#ff8ad8;--green:#73e8c1;--danger:#ff9baf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(35,128,205,.36),transparent 38%),radial-gradient(ellipse at 95% 16%,rgba(119,65,205,.3),transparent 35%),radial-gradient(ellipse at 55% 100%,rgba(14,183,190,.18),transparent 42%),linear-gradient(145deg,#030a1c,#09172e 58%,#0b1028);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none}
+body:before{background:radial-gradient(circle at 8% 18%,rgba(95,227,255,.25) 0 2px,transparent 4px),radial-gradient(circle at 28% 78%,rgba(166,135,255,.3) 0 3px,transparent 6px),radial-gradient(circle at 67% 24%,rgba(255,136,221,.23) 0 2px,transparent 5px),radial-gradient(circle at 89% 72%,rgba(83,222,255,.22) 0 3px,transparent 6px);animation:drift 26s ease-in-out infinite alternate}
+body:after{background:radial-gradient(ellipse at 15% 50%,rgba(0,193,255,.11),transparent 38%),radial-gradient(ellipse at 84% 48%,rgba(160,84,255,.12),transparent 42%);filter:blur(32px)}
+@keyframes drift{to{transform:translate3d(1.5%,-1%,0) scale(1.03)}}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px 26px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;margin-bottom:20px;border:1px solid var(--line);border-radius:20px;background:rgba(4,15,37,.22);box-shadow:0 0 28px rgba(34,192,255,.1),inset 0 1px rgba(255,255,255,.16);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}.brand-logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:16px;padding:3px;box-shadow:0 0 22px rgba(65,205,255,.22)}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}.brand h1{font-size:clamp(20px,2.4vw,27px);line-height:1.1;margin:2px 0 3px}.brand p{margin:0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid rgba(111,207,255,.44);border-radius:12px;padding:9px 13px;color:var(--text);background:rgba(9,28,57,.28);font-weight:700;transition:.18s}.btn:hover{border-color:var(--cyan);box-shadow:0 0 17px rgba(57,214,255,.2);transform:translateY(-1px)}.btn.primary{border-color:rgba(255,255,255,.45);background:linear-gradient(110deg,rgba(0,211,255,.82),rgba(67,110,255,.82) 48%,rgba(151,83,255,.84));box-shadow:0 0 20px rgba(39,193,255,.2)}.btn.ghost{background:transparent}.btn.small{padding:6px 9px;font-size:12px}.btn.danger{border-color:rgba(255,133,164,.55);color:#ffd7e2}
+.workspace{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.hero,.stat,.panel,.module-card{border:1px solid rgba(105,194,255,.28);border-radius:19px;background:rgba(5,18,42,.22);box-shadow:0 14px 42px rgba(0,0,20,.14),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(16px)}
+.sidebar{position:sticky;top:16px;padding:14px}.side-title{padding:7px 9px 12px;color:#8eeaff;font-size:10px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#e8f4ff;text-align:left;font-weight:650}.nav button span{display:grid;place-items:center;width:29px;height:29px;flex:none;border:1px solid rgba(94,206,255,.32);border-radius:9px;background:rgba(35,129,195,.13);color:var(--cyan);font-size:15px}.nav button:hover,.nav button.active{border-color:rgba(99,222,255,.56);background:linear-gradient(100deg,rgba(21,156,211,.18),rgba(119,83,217,.16));box-shadow:0 0 16px rgba(0,202,255,.1)}.side-note{margin:15px 5px 3px;padding:11px;border-top:1px solid rgba(103,201,255,.2);color:var(--muted);font-size:11px}
+.main{min-width:0}.hero{padding:22px 24px;margin-bottom:15px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;right:-90px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(80,225,255,.2),rgba(145,88,255,.08) 48%,transparent 72%);pointer-events:none}.hero h2{margin:5px 0 7px;font-size:clamp(24px,3vw,34px);line-height:1.12;text-shadow:0 0 20px rgba(77,211,255,.22)}.hero p{max-width:820px;margin:0;color:var(--muted)}.hero-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.secure{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(113,233,193,.42);border-radius:99px;padding:6px 10px;color:#b8ffe5;background:rgba(35,180,132,.09);font-size:11px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:16px}.stat{padding:15px 16px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:4px;font-size:27px;line-height:1.2}.stat:nth-child(1) strong{color:var(--cyan)}.stat:nth-child(2) strong{color:var(--violet)}.stat:nth-child(3) strong{color:var(--pink)}.stat:nth-child(4) strong{color:var(--green)}
+.panel{padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{margin:0;font-size:18px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:13px}.field{width:100%;min-width:0;padding:10px 12px;border:1px solid rgba(105,201,255,.32);border-radius:11px;background:rgba(2,12,31,.32);color:var(--text);outline:none}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(76,229,255,.1)}.field::placeholder{color:#8fa9c5}
+.table-wrap{overflow:auto;border:1px solid rgba(103,194,255,.2);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:11px 12px;border-bottom:1px solid rgba(102,186,255,.15);text-align:left;vertical-align:middle}th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9beaff;background:rgba(18,57,91,.18)}td{font-size:13px;color:#edf6ff}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(65,185,235,.055)}.row-actions{display:flex;gap:6px;justify-content:flex-end}.tag{display:inline-flex;padding:3px 8px;border:1px solid rgba(119,204,255,.3);border-radius:99px;color:#c5edff;background:rgba(30,128,180,.12);font-size:10px;white-space:nowrap}.empty{padding:35px 20px;text-align:center;border:1px dashed rgba(106,197,255,.3);border-radius:14px;color:var(--muted)}.empty b{display:block;color:#eaf8ff;font-size:15px;margin-bottom:5px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.module-card{padding:15px}.module-card h4{margin:0 0 4px}.module-card p{margin:0;color:var(--muted);font-size:12px}.notice{margin-top:13px;padding:11px 13px;border:1px solid rgba(111,201,255,.22);border-radius:12px;color:var(--muted);font-size:11px;background:rgba(6,23,48,.15)}.notice.warning{border-color:rgba(255,190,110,.3);color:#ffe0b7}
+dialog{width:min(720px,calc(100% - 24px));max-height:88vh;padding:0;border:1px solid rgba(113,220,255,.55);border-radius:19px;background:rgba(5,14,36,.94);color:var(--text);box-shadow:0 25px 90px #000b;backdrop-filter:blur(22px)}dialog::backdrop{background:rgba(0,5,20,.72);backdrop-filter:blur(5px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid rgba(111,201,255,.2)}.modal-head h3{margin:0}.modal-body{padding:18px 20px;max-height:65vh;overflow:auto}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-row{display:grid;gap:5px}.form-row.full{grid-column:1/-1}.form-row label{color:#bdd8f2;font-size:11px;font-weight:700}.form-row textarea{min-height:90px;resize:vertical}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid rgba(111,201,255,.2)}.toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);display:none;max-width:min(90vw,600px);padding:11px 16px;border:1px solid rgba(92,222,255,.5);border-radius:12px;background:#0a1a36;color:#fff;box-shadow:0 8px 35px #0008}
+.locked{max-width:700px;margin:12vh auto;padding:32px;text-align:center;border:1px solid rgba(105,207,255,.4);border-radius:22px;background:rgba(5,18,42,.5);box-shadow:0 20px 70px #0006}.locked h2{font-size:28px;margin:0 0 8px}.locked p{color:var(--muted)}.locked .btn{margin-top:12px}
+footer{text-align:center;color:#8ca8c6;font-size:11px;padding:24px 0 3px}
+@media(max-width:980px){.workspace{grid-template-columns:1fr}.sidebar{position:static;padding:10px}.side-title{padding:3px 8px 8px}.nav{display:flex;overflow:auto;padding-bottom:3px}.nav button{width:auto;min-width:max-content;padding:8px 10px}.side-note{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shell{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:11px}.top-actions{width:100%}.top-actions .btn{flex:1;text-align:center}.brand-logo{width:48px;height:48px}.hero{padding:17px}.hero-top{display:block}.secure{margin-top:12px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:23px}.panel{padding:13px}.panel-head{align-items:flex-start;flex-direction:column}.toolbar{flex-direction:column;align-items:stretch}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-row.full{grid-column:auto}.modal-body{padding:14px}.modal-head,.modal-foot{padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="locked" class="locked" hidden>
+ <div class="eyebrow">Accès centralisé</div><h2>Mon Entreprise</h2>
+ <p>Pour protéger les dossiers de l’entreprise et les informations salariales, ouvrez cet espace depuis votre Centre de pilotage Mon Univers. Aucun compte indépendant n’est créé ici.</p>
+ <a class="btn primary" href="https://mon-univers.rodolphetorrestirado.com/">← Retour à Mon Univers</a>
+ <p id="lockMessage" aria-live="polite"></p>
+</div>
+<div class="shell" id="app" hidden>
+ <header class="top">
+  <div class="brand">
+   <img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado">
+   <div><div class="eyebrow">Votre espace professionnel centralisé</div><h1>Mon Entreprise</h1><p>L’entreprise, ses collaborateurs et toute son organisation au même endroit.</p></div>
+  </div>
+  <div class="top-actions"><span class="secure">● Session Mon Univers</span><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
+ </header>
+ <div class="workspace">
+  <aside class="sidebar">
+   <div class="side-title">Espace entreprise</div>
+   <nav class="nav" id="nav">
+    <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
+    <button data-module="company"><span>▣</span>Identité de l’entreprise</button>
+    <button data-module="employees"><span>♙</span>Collaborateurs</button>
+    <button data-module="teams"><span>♧</span>Équipes et fonctions</button>
+    <button data-module="letters"><span>▤</span>Courriers et documents</button>
+    <button data-module="requests"><span>✉</span>Demandes</button>
+    <button data-module="leave"><span>◷</span>Congés et absences</button>
+    <button data-module="payroll"><span>€</span>Salaires et bulletins</button>
+    <button data-module="messages"><span>↔</span>Communications</button>
+   </nav>
+   <div class="side-note">Les données sont enregistrées dans l’infrastructure centrale Mon Univers et cloisonnées pour Mon Entreprise.</div>
+  </aside>
+  <main class="main">
+   <section class="hero">
+    <div class="hero-top"><div><div class="eyebrow" id="heroEyebrow">Pilotage professionnel</div><h2 id="heroTitle">Votre entreprise, réunie dans un seul espace.</h2><p id="heroText">Retrouvez l’identité de l’entreprise, les collaborateurs, les équipes, les demandes, les congés, les courriers et le suivi salarial.</p></div><span class="secure">Données privées</span></div>
+   </section>
+   <section class="stats" id="stats">
+    <article class="stat"><small>Collaborateurs</small><strong id="statEmployees">0</strong></article>
+    <article class="stat"><small>Équipes</small><strong id="statTeams">0</strong></article>
+    <article class="stat"><small>Demandes à traiter</small><strong id="statRequests">0</strong></article>
+    <article class="stat"><small>Congés en attente</small><strong id="statLeave">0</strong></article>
+   </section>
+   <section class="panel" id="content"></section>
+   <footer>Mon Entreprise · Un espace professionnel de Mon Univers</footer>
+  </main>
+ </div>
+</div>
+<dialog id="editor">
+ <form id="recordForm">
+  <div class="modal-head"><h3 id="editorTitle">Nouvel élément</h3><button class="btn small ghost" type="button" data-close>Fermer</button></div>
+  <div class="modal-body"><div class="form-grid" id="formFields"></div></div>
+  <div class="modal-foot"><button class="btn ghost" type="button" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div>
+ </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://lsvfgknxxbhpsgptfxwt.supabase.co';
+const SUPABASE_KEY='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';
+const APP='mon-entreprise';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const definitions={
+ company:{title:'Identité de l’entreprise',intro:'Centralisez les coordonnées et les informations administratives de votre structure.',single:true,fields:[
+  ['name','Nom de l’entreprise','text',true],['legal_form','Forme juridique','text'],['siret','SIRET','text'],['vat','N° TVA intracommunautaire','text'],['email','Adresse e-mail professionnelle','email'],['phone','Téléphone','tel'],['website','Site internet','url'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['contact_name','Responsable / dirigeant','text'],['notes','Informations complémentaires','textarea']
+ ],columns:['name','legal_form','siret']},
+ employees:{title:'Collaborateurs',intro:'Conservez les fiches professionnelles, les fonctions et les informations utiles de chaque salarié.',fields:[
+  ['first_name','Prénom','text',true],['last_name','Nom','text',true],['email','E-mail professionnel','email'],['phone','Téléphone','tel'],['job_title','Fonction','text'],['team','Équipe / service','text'],['contract_type','Type de contrat','select',false,['CDI','CDD','Alternance','Stage','Intérim','Autre']],['start_date','Date d’arrivée','date'],['status','Statut','select',false,['Actif','En congé','Suspendu','Sorti']],['notes','Notes du dossier','textarea']
+ ],columns:['first_name','last_name','job_title','team','status']},
+ teams:{title:'Équipes et fonctions',intro:'Organisez les services, les responsables, les missions et les responsabilités.',fields:[
+  ['name','Nom de l’équipe / service','text',true],['manager','Responsable','text'],['members','Collaborateurs','textarea'],['responsibilities','Missions et responsabilités','textarea'],['notes','Notes','textarea']
+ ],columns:['name','manager','responsibilities']},
+ letters:{title:'Courriers et documents',intro:'Suivez les courriers, contrats, attestations et documents administratifs de l’entreprise.',fields:[
+  ['title','Titre du document','text',true],['type','Type de document','select',false,['Courrier reçu','Courrier envoyé','Contrat','Attestation','Document RH','Document administratif','Autre']],['employee','Collaborateur concerné','text'],['date','Date','date'],['status','État','select',false,['À traiter','En cours','Envoyé','Reçu','Classé']],['reference','Référence','text'],['notes','Résumé / observations','textarea']
+ ],columns:['title','type','employee','date','status']},
+ requests:{title:'Demandes',intro:'Centralisez les demandes et suivez leur traitement.',fields:[
+  ['title','Objet de la demande','text',true],['employee','Collaborateur','text'],['type','Catégorie','select',false,['Administratif','RH','Matériel','Organisation','Salaire','Autre']],['date','Date de réception','date'],['status','État','select',false,['Nouvelle','En cours','En attente','Acceptée','Refusée','Terminée']],['message','Détail de la demande','textarea'],['response','Réponse / suivi','textarea']
+ ],columns:['title','employee','type','date','status']},
+ leave:{title:'Congés et absences',intro:'Enregistrez les demandes, périodes d’absence et décisions de validation.',fields:[
+  ['employee','Collaborateur','text',true],['type','Type d’absence','select',false,['Congés payés','RTT','Maladie','Événement familial','Sans solde','Autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date',true],['days','Nombre de jours','number'],['status','Décision','select',false,['À valider','Acceptée','Refusée','Annulée']],['notes','Commentaire','textarea']
+ ],columns:['employee','type','start_date','end_date','days','status']},
+ payroll:{title:'Salaires et bulletins',intro:'Suivez les périodes de paie, montants et références des bulletins. Ces informations sont strictement privées.',fields:[
+  ['employee','Collaborateur','text',true],['period','Période de paie','month',true],['gross_salary','Salaire brut (€)','number'],['net_salary','Net à payer (€)','number'],['payment_date','Date de paiement','date'],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
+ ],columns:['employee','period','gross_salary','net_salary','payment_date']},
+ messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des collaborateurs.',fields:[
+  ['employee','Collaborateur concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
+ ],columns:['employee','subject','date','direction','status']}
+};
+const moduleCopy={
+ overview:['Pilotage professionnel','Votre entreprise, réunie dans un seul espace.','Retrouvez l’identité de l’entreprise, les collaborateurs, les équipes, les demandes, les congés, les courriers et le suivi salarial.'],
+ company:['Votre structure','Les informations officielles et les coordonnées de l’entreprise.','Renseignez une seule fiche centrale pour retrouver rapidement les coordonnées et les informations administratives.'],
+ employees:['Ressources humaines','Les dossiers de vos collaborateurs.','Centralisez les fonctions, coordonnées professionnelles, contrats et informations de suivi.'],
+ teams:['Organisation','Les équipes, les services et leurs responsabilités.','Définissez qui fait quoi et identifiez les responsables de chaque service.'],
+ letters:['Gestion documentaire','Les courriers et documents administratifs.','Suivez les documents reçus, envoyés et classés, ainsi que les dossiers RH.'],
+ requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des collaborateurs et conservez les réponses apportées.'],
+ leave:['Temps et absences','Les congés et absences des collaborateurs.','Suivez les périodes demandées et les validations à effectuer.'],
+ payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
+ messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.']
+};
+let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null;
+function toast(message){const node=$('toast');node.textContent=message;node.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.style.display='none',3300);}
+async function requestParentSession(){
+ if(window.parent===window)return null;
+ let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
+ if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+ return await new Promise((resolve,reject)=>{
+  const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
+  const timer=setTimeout(()=>{window.removeEventListener('message',receive);reject(new Error('Mon Univers ne répond pas à la demande de connexion.'));},10000);
+  function receive(event){
+   if(event.source!==window.parent||event.origin!==parentOrigin)return;
+   const data=event.data||{};if(data.nonce!==nonce||data.app!==APP)return;
+   if(data.type==='MU_CENTRAL_APP_SESSION_ERROR'){clearTimeout(timer);window.removeEventListener('message',receive);reject(new Error(data.error||'Connexion centrale impossible.'));return;}
+   if(data.type!=='MU_CENTRAL_APP_SESSION_RESPONSE'||!data.token_hash||data.otp_type!=='magiclink')return;
+   clearTimeout(timer);window.removeEventListener('message',receive);resolve({token_hash:data.token_hash,type:data.otp_type});
+  }
+  window.addEventListener('message',receive);
+  window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:APP},parentOrigin);
+ });
+}
+async function getSession(){
+ const params=new URLSearchParams(location.hash.slice(1));const tokenHash=params.get('token_hash'),tokenType=params.get('type');let session=null;
+ if(tokenHash&&tokenType==='magiclink'){
+  history.replaceState(null,'',location.pathname+location.search);
+  const verified=await supabase.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});if(verified.error)throw verified.error;session=verified.data.session;
+ }else{const current=await supabase.auth.getSession();if(current.error)throw current.error;session=current.data.session;}
+ if(!session?.user&&window.parent!==window){const handoff=await requestParentSession();if(handoff){const verified=await supabase.auth.verifyOtp({token_hash:handoff.token_hash,type:handoff.type});if(verified.error)throw verified.error;session=verified.data.session;}}
+ if(!session?.user)return null;
+ const {data:access,error}=await supabase.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',session.user.id).eq('managed_apps.slug',APP).maybeSingle();
+ if(error)throw error;if(!access||!['admin','user','viewer'].includes(access.access_level)){await supabase.auth.signOut();throw new Error('Cette application ne fait pas partie de vos autorisations Mon Univers.');}
+ accessLevel=access.access_level;return session;
+}
+async function loadRecords(){
+ const {data,error}=await supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000);
+ if(error)throw error;records=data||[];updateStats();
+}
+function rowsFor(module){return records.filter(row=>row.module_key===module);}
+function updateStats(){
+ $('statEmployees').textContent=String(rowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length);
+ $('statTeams').textContent=String(rowsFor('teams').length);
+ $('statRequests').textContent=String(rowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length);
+ $('statLeave').textContent=String(rowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length);
+}
+function formatValue(value,key){
+ if(value===null||value===undefined||value==='')return '—';
+ if(key==='gross_salary'||key==='net_salary')return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(value)||0);
+ return String(value);
+}
+function emptyState(title,description,button){
+ return '<div class="empty"><b>'+esc(title)+'</b>'+esc(description)+(button&&canEdit()?'<div style="margin-top:14px"><button class="btn primary" data-add="'+esc(activeModule)+'">＋ Ajouter</button></div>':'')+'</div>';
+}
+function renderOverview(){
+ const company=rowsFor('company')[0]?.payload||{};
+ const employeeCount=rowsFor('employees').filter(r=>(r.payload.status||'Actif')!=='Sorti').length;
+ const pending=rowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length;
+ const pendingLeave=rowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
+ const cards=[
+  ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
+  ['♙','Collaborateurs',employeeCount+' dossier(s) salarié(s)','employees'],
+  ['♧','Équipes et fonctions',rowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
+  ['▤','Courriers et documents',rowsFor('letters').length+' élément(s) suivi(s)','letters'],
+  ['✉','Demandes',pending+' demande(s) à traiter','requests'],
+  ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
+  ['€','Salaires et bulletins',rowsFor('payroll').length+' période(s) de paie','payroll'],
+  ['↔','Communications',rowsFor('messages').length+' échange(s) suivi(s)','messages']
+ ];
+ $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers et informations salariales sont actuellement accessibles au compte administrateur autorisé dans Mon Univers. L’ouverture des accès individuels aux collaborateurs et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
+}
+function canEdit(){return accessLevel==='admin'||accessLevel==='user';}
+function renderModule(module){
+ activeModule=module;
+ const def=definitions[module];if(!def)return renderOverview();
+ const items=rowsFor(module);
+ $('content').innerHTML='<div class="panel-head"><div><h3>'+esc(def.title)+'</h3><p>'+esc(def.intro)+'</p></div>'+(canEdit()?'<button class="btn primary" data-add="'+module+'">＋ Ajouter</button>':'<span class="tag">Lecture seule</span>')+'</div>'+(
+  def.single?renderCompany(items[0]):renderTable(module,items)
+ )+((module==='payroll'||module==='messages')?'<div class="notice warning">'+(module==='payroll'?'Les montants et informations de rémunération sont privés et réservés aux utilisateurs autorisés.':'Cet historique est pour le moment un suivi interne du responsable. Les comptes collaborateurs et les droits de communication individuels seront raccordés séparément.')+'</div>':'');
+}
+function renderCompany(row){
+ const p=row?.payload||{};
+ if(!row)return emptyState('Votre fiche entreprise n’est pas encore renseignée.','Ajoutez les informations principales de votre structure.',true);
+ const fields=definitions.company.fields;
+ return '<div class="cards">'+fields.filter(f=>p[f[0]]).map(f=>'<article class="module-card"><p>'+esc(f[1])+'</p><h4>'+esc(p[f[0]])+'</h4></article>').join('')+'</div><div class="notice">'+esc(p.notes||'Fiche entreprise enregistrée dans Mon Univers.')+'</div><div style="margin-top:14px">'+(canEdit()?'<button class="btn primary" data-edit="company" data-key="profile">Modifier la fiche</button>':'')+'</div>';
+}
+function renderTable(module,items){
+ const def=definitions[module],cols=def.columns;
+ if(!items.length)return emptyState('Aucun élément enregistré.','Ajoutez votre premier élément pour commencer à organiser cette rubrique.',true);
+ const headings=cols.map(key=>'<th>'+esc(def.fields.find(f=>f[0]===key)?.[1]||key)+'</th>').join('');
+ const rows=items.map(row=>'<tr>'+cols.map(key=>'<td>'+esc(formatValue(row.payload[key],key))+'</td>').join('')+'<td><div class="row-actions"><button class="btn small" data-edit="'+module+'" data-key="'+esc(row.record_key)+'">Ouvrir</button>'+(accessLevel==='admin'?'<button class="btn small danger" data-delete="'+module+'" data-key="'+esc(row.record_key)+'" aria-label="Supprimer">×</button>':'')+'</div></td></tr>').join('');
+ return '<div class="toolbar"><input class="field" id="tableSearch" placeholder="Rechercher dans cette rubrique…"><span class="tag">'+items.length+' élément(s)</span></div><div class="table-wrap"><table><thead><tr>'+headings+'<th style="text-align:right">Actions</th></tr></thead><tbody id="tableRows">'+rows+'</tbody></table></div>';
+}
+function openEditor(module,record){
+ if(!canEdit()){toast('Votre niveau d’accès ne permet pas de modifier ces informations.');return;}
+ const def=definitions[module];editing={module,record};
+ $('editorTitle').textContent=(record?'Modifier : ':'Ajouter : ')+def.title;
+ $('formFields').innerHTML=def.fields.map(f=>{
+  const key=f[0],value=record?.payload?.[key]??'',type=f[2],required=f[3]===true,options=f[4];
+  let control='';
+  if(type==='textarea')control='<textarea class="field" name="'+key+'" '+(required?'required':'')+'>'+esc(value)+'</textarea>';
+  else if(type==='select')control='<select class="field" name="'+key+'" '+(required?'required':'')+'><option value="">— Sélectionner —</option>'+options.map(v=>'<option '+(value===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>';
+  else control='<input class="field" name="'+key+'" type="'+type+'" value="'+esc(value)+'" '+(required?'required':'')+(type==='number'?' step="0.01" min="0"':'')+'>';
+  return '<div class="form-row '+(type==='textarea'?'full':'')+'"><label for="field-'+key+'">'+esc(f[1])+(required?' *':'')+'</label>'+control+'</div>';
+ }).join('');
+ $('editor').showModal();
+}
+async function saveRecord(event){
+ event.preventDefault();if(!editing||!canEdit())return;
+ const module=editing.module,record=editing.record,form=new FormData(event.currentTarget),payload={};
+ definitions[module].fields.forEach(f=>{const value=form.get(f[0]);payload[f[0]]=value===null?'':(f[2]==='number'&&value!==''?Number(value):String(value??'').trim());});
+ if(module==='company'){
+  const existing=rowsFor('company')[0];
+  if(existing){const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('module_key','company').eq('record_key','profile');if(error)throw error;}
+  else{const {error}=await supabase.from('app_records').insert({owner_id:user.id,app_slug:APP,module_key:'company',record_key:'profile',payload});if(error)throw error;}
+ }else if(record){
+  const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',record.record_key);if(error)throw error;
+ }else{
+  const {error}=await supabase.from('app_records').insert({owner_id:user.id,app_slug:APP,module_key:module,payload});if(error)throw error;
+ }
+ $('editor').close();editing=null;await loadRecords();render();toast('Enregistrement confirmé dans Mon Univers.');
+}
+async function deleteRecord(module,key){
+ if(accessLevel!=='admin'||!confirm('Supprimer définitivement cet élément ?'))return;
+ const {error}=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
+ if(error)throw error;await loadRecords();render();toast('Élément supprimé.');
+}
+function render(){
+ const copy=moduleCopy[activeModule]||moduleCopy.overview;
+ $('heroEyebrow').textContent=copy[0];$('heroTitle').textContent=copy[1];$('heroText').textContent=copy[2];
+ $('stats').hidden=activeModule!=='overview';
+ document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.module===activeModule));
+ if(activeModule==='overview')renderOverview();else renderModule(activeModule);
+}
+$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){activeModule=button.dataset.module;render();}});
+$('content').addEventListener('click',async event=>{
+ const go=event.target.closest('[data-go]');if(go){activeModule=go.dataset.go;render();return;}
+ const add=event.target.closest('[data-add]');if(add){openEditor(add.dataset.add,null);return;}
+ const edit=event.target.closest('[data-edit]');if(edit){const row=rowsFor(edit.dataset.edit).find(r=>r.record_key===edit.dataset.key);openEditor(edit.dataset.edit,row||null);return;}
+ const del=event.target.closest('[data-delete]');if(del){try{await deleteRecord(del.dataset.delete,del.dataset.key);}catch(error){toast('Suppression impossible : '+error.message);}}
+});
+$('recordForm').addEventListener('submit',async event=>{try{await saveRecord(event);}catch(error){toast('Enregistrement impossible : '+(error.message||error));}});
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$('editor').close()));
+$('editor').addEventListener('click',event=>{if(event.target===$('editor'))$('editor').close();});
+$('content').addEventListener('input',event=>{if(event.target.id==='tableSearch'){const q=event.target.value.toLocaleLowerCase('fr');document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));}});
+async function start(){
+ try{
+  const session=await getSession();
+  if(!session){$('locked').hidden=false;$('app').hidden=true;$('lockMessage').textContent=window.parent===window?'Connectez-vous à Mon Univers puis ouvrez Mon Entreprise depuis le Centre de pilotage.':'La session centrale n’a pas pu être transférée. Revenez au pilotage puis réessayez.';return;}
+  user=session.user;await loadRecords();$('locked').hidden=true;$('app').hidden=false;render();
+ }catch(error){$('locked').hidden=false;$('app').hidden=true;$('lockMessage').textContent=error.message||'La connexion centrale est indisponible.';}
+}
+start();
+</script>
+</body>
+</html>
