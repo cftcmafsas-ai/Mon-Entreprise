@@ -53,10 +53,33 @@ body:before,body:after{display:none!important}
 dialog::backdrop{background:transparent!important;backdrop-filter:none!important}
 .brand-logo{background:transparent!important;box-shadow:none!important}
 
-/* Lisibilité : toutes les écritures de l’interface en noir sur le fond transparent. */
-#app,#app *{color:#000!important}
-#app input::placeholder,#app textarea::placeholder{color:#000!important;opacity:1}
-#app select option{color:#000!important}
+/* Typographie harmonisée avec l’architecture lumineuse : nette, élégante et contrastée. */
+#app,#app *{
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+ color:#17212b!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.92)!important;
+}
+#app{font-weight:550}
+#app h1,#app h2,#app h3,#app .title,#app .brand-name,#app .stat strong{
+ color:#101820!important;
+ font-weight:800!important;
+ letter-spacing:-.025em;
+}
+#app p,#app label,#app small,#app .muted,#app .side-note{
+ font-weight:600!important;
+}
+#app button,#app .btn,#app .nav button,#app th{
+ font-weight:750!important;
+}
+#app input,#app textarea,#app select{
+ color:#101820!important;
+ font-weight:600!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.98),0 0 4px rgba(255,255,255,.95)!important;
+}
+#app input::placeholder,#app textarea::placeholder{
+ color:#35414b!important;opacity:1;font-weight:550!important;
+}
+#app select option{color:#101820!important;text-shadow:none!important}
 </style>
 </head>
 <body>
