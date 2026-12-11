@@ -80,7 +80,7 @@ create table if not exists public.company_departments (
   updated_at timestamptz not null default now(),
   unique (organization_id,id),
   foreign key (organization_id,company_id) references public.company_profiles(organization_id,id) on delete cascade,
-  foreign key (organization_id,parent_id) references public.company_departments(organization_id,id) on delete set null
+  foreign key (organization_id,parent_id) references public.company_departments(organization_id,id)
 );
 
 create table if not exists public.employees (
@@ -115,15 +115,15 @@ create table if not exists public.employees (
   unique (organization_id,id),
   unique (organization_id,employee_number),
   foreign key (organization_id,company_id) references public.company_profiles(organization_id,id) on delete cascade,
-  foreign key (organization_id,site_id) references public.company_sites(organization_id,id) on delete set null,
-  foreign key (organization_id,department_id) references public.company_departments(organization_id,id) on delete set null
+  foreign key (organization_id,site_id) references public.company_sites(organization_id,id),
+  foreign key (organization_id,department_id) references public.company_departments(organization_id,id)
 );
 
 alter table public.company_departments
   drop constraint if exists company_departments_manager_employee_fk;
 alter table public.company_departments
   add constraint company_departments_manager_employee_fk
-  foreign key (organization_id,manager_employee_id) references public.employees(organization_id,id) on delete set null;
+  foreign key (organization_id,manager_employee_id) references public.employees(organization_id,id);
 
 create table if not exists public.company_teams (
   id uuid primary key default gen_random_uuid(),
@@ -434,6 +434,26 @@ drop policy if exists employees_manage on public.employees;
 create policy employees_manage on public.employees for all to authenticated
 using (private.has_company_access(organization_id,array['admin','hr']))
 with check (private.has_company_access(organization_id,array['admin','hr']));
+
+-- Les soldes et pointages sont limités au salarié concerné et aux rôles RH/encadrement.
+drop policy if exists leave_balances_read on public.leave_balances;
+create policy leave_balances_read on public.leave_balances for select to authenticated
+using (private.has_company_access(organization_id,array['admin','hr','manager']) or private.is_company_employee(organization_id,employee_id));
+drop policy if exists time_entries_read on public.time_entries;
+create policy time_entries_read on public.time_entries for select to authenticated
+using (private.has_company_access(organization_id,array['admin','hr','manager']) or private.is_company_employee(organization_id,employee_id));
+drop policy if exists work_schedules_read on public.work_schedules;
+create policy work_schedules_read on public.work_schedules for select to authenticated
+using (private.has_company_access(organization_id,array['admin','hr','manager']) or private.is_company_employee(organization_id,employee_id));
+
+-- Journal d'audit consultable par la direction/RH et non modifiable depuis le client.
+drop policy if exists company_audit_log_read on public.company_audit_log;
+create policy company_audit_log_read on public.company_audit_log for select to authenticated
+using (private.has_company_access(organization_id,array['admin','hr']));
+drop policy if exists company_audit_log_insert on public.company_audit_log;
+create policy company_audit_log_insert on public.company_audit_log for insert to authenticated
+with check (private.has_company_access(organization_id,array['admin','hr']));
+
 
 -- Congés : un salarié peut déposer et consulter ses demandes; RH/manager les traite.
 drop policy if exists leave_requests_read on public.leave_requests;
