@@ -127,7 +127,7 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
     <button data-module="requests"><span>✉</span>Demandes</button>
     <button data-module="leave"><span>◷</span>Congés et absences</button>
     <button data-module="payroll"><span>€</span>Salaires et bulletins</button>
-    <button data-module="lexicon"><span>§</span>Lexique juridique et paie</button>
+    <button data-module="legislation"><span>§</span>LEGISLATION</button>
     <button data-module="messages"><span>↔</span>Communications</button>
     <button data-module="planning"><span>▦</span>Plannings et horaires</button>
     <button data-module="time"><span>◷</span>Temps et pointage</button>
@@ -218,6 +218,18 @@ const definitions={
  projects:{title:'Projets et activités',intro:'Organisez les projets internes, responsables, échéances et tâches associées.',fields:[
   ['name','Nom du projet','text',true],['client','Client / service','text'],['owner','Responsable','text'],['team','Équipe','text'],['start_date','Date de début','date'],['due_date','Échéance','date'],['budget','Budget (€)','number'],['progress','Avancement (%)','number'],['status','État','select',false,['À préparer','En cours','En attente','Terminé','Annulé']],['description','Description et tâches','textarea']
  ],columns:['name','client','owner','team','due_date','progress','status']},
+ legislation:{title:'LEGISLATION',intro:'Référentiel du droit applicable, des conventions collectives et des accords conclus dans l’entreprise.',fields:[
+  ['record_type','Nature du texte','select',true,['Droit / texte légal','Accord d’entreprise','Accord d’établissement','Accord de groupe','Convention collective','Avenant à une convention collective','Accord de branche','Décision / jurisprudence','Autre référence']],
+  ['title','Intitulé du texte ou de l’accord','text',true],['jurisdiction','Pays / juridiction','text'],['idcc','IDCC de la convention collective','text'],
+  ['subject','Thème concerné','text'],['legal_reference','Référence juridique / article','text'],
+  ['scope','Champ d’application (entreprise, établissement, salariés concernés)','textarea'],
+  ['effective_date','Date d’entrée en vigueur','date'],['end_date','Date de fin / échéance','date'],
+  ['signature_date','Date de signature','date'],['filing_date','Date de dépôt / publication','date'],
+  ['status','Statut','select',false,['Projet','Signé','En vigueur','Suspendu','Dénoncé','Remplacé','Abrogé','Expiré']],
+  ['priority_rule','Règle d’articulation / priorité identifiée','select',false,['Ordre public légal','Bloc 1 — primauté de la branche','Bloc 2 — branche si clause de verrouillage','Bloc 3 — primauté de l’accord d’entreprise','Disposition plus favorable','À vérifier selon le texte']],
+  ['source_url','Lien officiel vers le texte','url'],['document_ref','Référence du document signé / fichier','text'],
+  ['summary','Résumé des dispositions applicables','textarea'],['notes','Observations et points de vigilance','textarea']
+ ],columns:['record_type','title','idcc','subject','effective_date','status']},
  messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des employés.',fields:[
   ['employee','Employé concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
  ],columns:['employee','subject','date','direction','status']}
@@ -232,6 +244,7 @@ const moduleCopy={
  requests:['Suivi des demandes','Les demandes à traiter et leur avancement.','Retrouvez les demandes des employés et conservez les réponses apportées.'],
  leave:['Temps et absences','Les congés et absences des employés.','Suivez les périodes demandées et les validations à effectuer.'],
  payroll:['Espace de rémunération','Le suivi des salaires et bulletins.','Consultez les périodes de paie, les montants et les références des bulletins.'],
+ legislation:['Droit social et conformité','LEGISLATION','Droit du travail, accords d’entreprise, conventions collectives et suivi des règles réellement applicables.'],
  lexicon:['Référentiel juridique','Les notions qui encadrent la rémunération et le travail.','Un lexique documenté en droit français, européen et international, à lire selon la juridiction applicable.'],
  messages:['Communication interne','Les échanges et leur suivi.','Conservez l’historique des communications liées à la vie de l’entreprise.'],
  planning:['Organisation du travail','Plannings et horaires des équipes.','Préparez les horaires, affectations et changements de planning.'],
@@ -461,6 +474,7 @@ function renderOverview(){
   ['✉','Demandes',pending+' demande(s) à traiter','requests'],
   ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
   ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s) de paie','payroll'],
+  ['§','LEGISLATION','Droit, accords d’entreprise et conventions collectives','legislation'],
   ['§','Lexique juridique et paie','Référentiel France, Europe et international','lexicon'],
   ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages'],
   ['▦','Plannings et horaires',primaryRowsFor('planning').length+' planning(s)','planning'],
@@ -515,6 +529,22 @@ const payrollLexicon=[
  {term:'Devise et conversion / Currency & FX',area:'International',meaning:'Devise dans laquelle le salaire est défini, calculé ou payé et taux utilisé pour les conversions comptables ou déclaratives.',point:'Conserver devise d’origine, devise de paiement, taux, date et source du taux ; appliquer les règles locales.',source:'OCDE',url:'https://www.oecd.org/'},
  {term:'Durée de conservation du bulletin',area:'France',meaning:'L’employeur conserve le double du bulletin pendant cinq ans et doit garantir la disponibilité du bulletin électronique selon les durées légales prévues.',point:'La politique d’archivage doit aussi respecter le RGPD, les durées de prescription et les obligations propres aux documents concernés.',source:'Entreprendre.Service-Public.fr',url:'https://entreprendre.service-public.fr/vosdroits/F10029'}
 ];
+function renderLegislation(){
+ const items=rowsFor('legislation');
+ const cards=[
+  {title:'Ordre public légal',text:'Un accord collectif ne peut pas écarter les règles auxquelles la loi confère un caractère d’ordre public. Les dispositions plus favorables peuvent être prévues lorsque le texte le permet.',ref:'Code du travail — L.2251-1',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006160735/'},
+  {title:'Bloc 1 — matières réservées à la branche',text:'Dans les matières énumérées par l’article L.2253-1, la branche prévaut en principe. Un accord d’entreprise peut toutefois prévoir des garanties au moins équivalentes dans les conditions légales.',ref:'Code du travail — L.2253-1',url:'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036761771'},
+  {title:'Bloc 2 — verrouillage conventionnel',text:'Dans les matières de l’article L.2253-2, la branche peut empêcher une dérogation par accord d’entreprise si elle le stipule expressément ; l’accord d’entreprise peut prévoir des garanties au moins équivalentes.',ref:'Code du travail — L.2253-2',url:'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036262246'},
+  {title:'Bloc 3 — primauté de l’accord d’entreprise',text:'Dans les autres matières, l’accord d’entreprise prévaut sur l’accord de branche ayant le même objet. En l’absence d’accord d’entreprise, la branche s’applique.',ref:'Code du travail — L.2253-3',url:'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036262236'}
+ ];
+ const hierarchy=cards.map(x=>'<article class="module-card"><div class="eyebrow">'+esc(x.ref)+'</div><h4>'+esc(x.title)+'</h4><p>'+esc(x.text)+'</p><p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Consulter Légifrance ↗</a></p></article>').join('');
+ const rows=items.length?renderTable('legislation',items):emptyState('Aucun texte ou accord enregistré.','Ajoutez la convention collective applicable et les accords d’entreprise pour constituer votre référentiel.',true);
+ $('content').innerHTML='<div class="panel-head"><div><h3>LEGISLATION</h3><p>Le référentiel central des règles qui encadrent l’entreprise et ses salariés.</p></div><span class="tag">'+items.length+' texte(s) enregistré(s)</span></div>'+
+ '<div class="notice"><strong>Objectif :</strong> identifier, conserver et comparer les textes applicables à chaque sujet RH et paie : loi, convention collective, accord de branche et accord d’entreprise.</div>'+
+ '<h3 style="margin:22px 0 12px">Articulation des règles en droit du travail français</h3><div class="cards">'+hierarchy+'</div>'+
+ '<div class="notice warning"><strong>Attention :</strong> un accord d’entreprise ne prime pas sur toute la loi. L’ordre public légal reste applicable et la priorité entre branche et entreprise dépend des blocs des articles L.2253-1 à L.2253-3, du contenu des textes, de leur date, de leur champ et des éventuelles clauses de verrouillage. Une comparaison juridique est nécessaire avant toute application à la paie ou aux contrats.</div>'+
+ '<div class="toolbar"><div><h3>Textes et accords de l’entreprise</h3><p>Enregistrez les accords signés, avenants, convention collective et références légales.</p></div><button class="btn small" type="button" data-go="lexicon">Ouvrir le lexique juridique</button></div>'+rows;
+}
 function renderLexicon(){
  const entries=payrollLexicon.map((item,index)=>'<article class="module-card" data-lexicon-entry><div class="eyebrow">'+esc(item.area)+'</div><h4>'+esc(item.term)+'</h4><p>'+esc(item.meaning)+'</p><div class="notice">'+esc(item.point)+'</div><p><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source)+' ↗</a></p></article>').join('');
  $('content').innerHTML='<div class="panel-head"><div><h3>Lexique juridique et social</h3><p>Notions de paie, droit du travail et protection sociale — France, Union européenne et références internationales.</p></div><span class="tag">'+payrollLexicon.length+' notions</span></div><div class="toolbar"><input class="field" id="lexiconSearch" placeholder="Rechercher un terme, une notion ou un domaine…"><span class="tag">Référentiel documentaire</span></div><div class="cards">'+entries+'</div><div class="notice warning"><strong>Important :</strong> ce lexique est un outil d’information, pas un avis juridique ni un moteur de calcul. Les règles doivent être vérifiées selon le pays, la date d’effet, le statut, la convention collective et les accords applicables. Les sources officielles priment sur les résumés.</div>';
@@ -860,7 +890,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.module===activeModule));
  if(choosingCreation){renderCreationChooser();return;}
  if(editing){renderEditorPage();return;}
- if(activeModule==='overview')renderOverview();else if(activeModule==='lexicon')renderLexicon();else renderModule(activeModule);
+ if(activeModule==='overview')renderOverview();else if(activeModule==='lexicon')renderLexicon();else if(activeModule==='legislation')renderLegislation();else renderModule(activeModule);
 }
 $('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{choosingCreation=false;activeModule=button.dataset.module;render();});}else{choosingCreation=false;activeModule=button.dataset.module;render();}}});
 $('sidebarAdd').addEventListener('click',()=>activeModule==='overview'?openCreationChooser():openEditor(activeModule,null));
