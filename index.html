@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#07152d">
 <title>Mon Entreprise — Espace professionnel</title>
 <style>
-<style>
 :root{color-scheme:dark;--bg:#061126;--panel:rgba(9,24,52,.28);--line:rgba(104,207,255,.42);--text:#f4f9ff;--muted:#c0d2e8;--cyan:#4ce5ff;--blue:#6c9dff;--violet:#b28cff;--pink:#ff8ad8;--green:#73e8c1;--danger:#ff9baf}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),url("./APP%20Entreprise.jpg") center center / cover no-repeat fixed;background-color:transparent}
 body:before,body:after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none}
@@ -73,7 +72,6 @@ th,td{color:#000!important;border-color:rgba(0,157,255,.55)!important}
 @media(max-width:760px){#app.shell{padding:12px 12px 18px 60px!important}#app .sidebar{left:6px!important;width:50px!important;transform:translateX(calc(-100% + 9px)) translateY(-50%)!important}#app .sidebar:hover,#app .sidebar:focus-within,#app .sidebar.dock-expanded{width:min(258px,calc(100vw - 18px))!important;transform:translateX(0) translateY(-50%)!important}#app .dock-toggle,#app .nav button{width:38px}#app .nav button{min-height:40px}#app .sidebar:hover .nav button,#app .sidebar:focus-within .nav button,#app .sidebar.dock-expanded .nav button{width:100%}}
 @media(max-width:600px){.shell{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:11px}.top-actions{width:100%}.top-actions .btn{flex:1;text-align:center}.brand-logo{width:48px;height:48px}.hero{padding:17px}.hero-top{display:block}.secure{margin-top:12px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:23px}.panel{padding:13px}.panel-head{align-items:flex-start;flex-direction:column}.toolbar{flex-direction:column;align-items:stretch}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-row.full{grid-column:auto}.modal-body{padding:14px}.modal-head,.modal-foot{padding:13px 14px}.category-picks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-
 </style>
 </head>
 <body>
@@ -275,7 +273,7 @@ async function getSession(){
  }
  // Mode développement : session anonyme isolée, sans accès aux comptes enregistrés.
  if(!session?.user)return null;
- if(session.user.is_anonymous){accessLevel='admin';return session;}
+ if(session.user.is_anonymous)throw new Error('Les sessions anonymes ne sont pas autorisées. Ouvrez Mon Entreprise depuis votre session Mon Univers.');
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
   .eq('user_id',session.user.id)
@@ -468,7 +466,7 @@ function renderOverview(){
  ];
  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" style="text-align:left;color:inherit;cursor:pointer" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning">Les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
 }
-function canEdit(){return !!user&&(user.is_anonymous||accessLevel==='admin'||accessLevel==='user');}
+function canEdit(){return !!user&&!user.is_anonymous&&(accessLevel==='admin'||accessLevel==='user');}
 
 const payrollLexicon=[
  {term:'Bulletin de paie / Payslip',area:'France',meaning:'Document remis au salarié qui détaille la rémunération de la période, les cotisations et contributions, les retenues, les montants nets et les informations obligatoires.',point:'En France, les mentions sont encadrées notamment par les articles R.3243-1 et suivants du Code du travail. Le modèle dépend de la situation et des textes applicables.',source:'Code du travail — bulletin de paie',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
