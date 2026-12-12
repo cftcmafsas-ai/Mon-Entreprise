@@ -1171,6 +1171,7 @@ start();
  toggle.addEventListener('click',()=>{
   const expanded=dock.classList.toggle('dock-expanded');
   toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.blur();
  });
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'){
