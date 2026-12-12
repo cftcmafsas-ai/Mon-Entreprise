@@ -163,7 +163,7 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
  z-index:50!important;
  left:12px!important;
  top:50%!important;
- transform:translateY(-50%);
+ transform:translateX(calc(-100% + 2px)) translateY(-50%);
  display:flex!important;
  flex-direction:column;
  gap:8px;
@@ -173,21 +173,39 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
  max-height:calc(100vh - 24px);
  overflow:hidden auto;
  padding:9px 6px!important;
- border:1px solid rgba(255,255,255,.82)!important;
- border-radius:20px!important;
- background:rgba(255,255,255,.24)!important;
- box-shadow:0 10px 32px rgba(30,75,110,.12)!important;
- backdrop-filter:blur(14px)!important;
- -webkit-backdrop-filter:blur(14px)!important;
- transition:width .24s ease,padding .24s ease,box-shadow .24s ease;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),width .24s ease,padding .24s ease;
  scrollbar-width:thin;
 }
+#app .sidebar::after{
+ content:"";
+ position:absolute;
+ top:8%;
+ right:0;
+ bottom:8%;
+ width:1px;
+ background:rgba(255,255,255,.16);
+ pointer-events:none;
+ transition:opacity .18s ease;
+}
+#app .sidebar>*{opacity:0;transition:opacity .18s ease}
+#app .sidebar:hover>*,
+#app .sidebar:focus-within>*,
+#app .sidebar.dock-expanded>*{opacity:1}
+#app .sidebar:hover::after,
+#app .sidebar:focus-within::after,
+#app .sidebar.dock-expanded::after{opacity:0}
 #app .sidebar:hover,
 #app .sidebar:focus-within,
 #app .sidebar.dock-expanded{
  width:258px!important;
  padding:12px!important;
- box-shadow:0 14px 38px rgba(30,75,110,.2)!important;
+ transform:translateX(0) translateY(-50%)!important;
 }
 #app .dock-toggle{
  display:grid;
@@ -315,10 +333,11 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
   left:7px!important;
   width:52px!important;
   max-height:calc(100vh - 14px);
-  border-radius:17px!important;
+  transform:translateX(calc(-100% + 8px)) translateY(-50%)!important;
  }
  #app .sidebar:hover,#app .sidebar:focus-within,#app .sidebar.dock-expanded{
   width:min(258px,calc(100vw - 22px))!important;
+  transform:translateX(0) translateY(-50%)!important;
  }
  #app .dock-toggle,#app .nav button{width:38px}
  #app .nav button{min-height:40px}
