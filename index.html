@@ -109,102 +109,35 @@ dialog::backdrop{background:transparent!important;backdrop-filter:none!important
 .auth-gate h2{margin:0 0 8px;color:#10243a}.auth-gate p{color:#263b50}.auth-gate form{display:grid;gap:12px;margin-top:18px}.auth-gate label{display:grid;gap:5px;color:#18324a;font-weight:750;font-size:13px}.auth-gate input{width:100%;padding:12px;border:1.5px solid #009dff;border-radius:10px;background:rgba(255,255,255,.9);color:#10243a}.auth-gate button{padding:12px 16px;border:1px solid #007bdb;border-radius:11px;background:linear-gradient(110deg,#009dff,#416cff);color:#fff;font-weight:800}.auth-gate button:disabled{opacity:.6;cursor:wait}.auth-feedback{min-height:20px;margin-top:10px;color:#173b59;font-size:13px}.auth-feedback.error{color:#a3223c}
 
 
-/* Le cadre d’accueil reste transparent ; toutes les écritures sont blanches. */
-#app .hero-copy-frame{
-  display:inline-block;
-  max-width:100%;
-  padding:15px 19px;
-  border:1.5px solid var(--electric-blue,#009dff);
-  border-radius:14px;
-  background:transparent!important;
-}
-#app .hero-copy-frame .eyebrow,
-#app .hero-copy-frame h2,
-#app .hero-copy-frame p{
-  color:#ffffff!important;
-  background:transparent!important;
-  font-weight:800!important;
-  padding:0;
-  border-radius:0;
-}
-#app .hero-copy-frame h2{display:table;margin-top:5px;max-width:100%}
-#app .hero-copy-frame p{display:table;max-width:100%;line-height:1.55}
-/* Couleur des textes uniquement : toutes les surfaces restent transparentes. */
-#app h1,#app h2,#app h3,#app h4,#app h5,
-#app .brand strong,#app .hero strong,#app .panel-head h3,
-#app .eyebrow,#app .side-title,#app .stat strong,
-#app label,#app p,#app small,#app .side-note,
-#app .panel-head p,#app .stat small,
-#app .form-row label,#app .autosave,#app footer,
-#app .nav button span{
-  display:initial;
-  max-width:100%;
-  color:#ffffff!important;
-  background:transparent!important;
-  padding:0;
-  border-radius:0;
+
+/* Demande utilisateur : textes noirs partout, sans surlignage ni cadre bleu autour des textes. */
+#app,#app *{
+ color:#000000!important;
+ text-shadow:none!important;
 }
 #app input,#app textarea,#app select,#app .field{
-  color:#ffffff!important;
+ color:#000000!important;
+ caret-color:#000000!important;
+ text-shadow:none!important;
 }
 #app input::placeholder,#app textarea::placeholder{
-  color:#ffffff!important;opacity:1;
+ color:#000000!important;
+ opacity:1!important;
 }
-#app .btn,#app button{color:#fff!important}
-#app .btn.primary{color:#fff!important}
-
-
-
-/* Surlignage bleu pastel permanent derrière les écritures uniquement. */
-#app h1,#app h2,#app h3,#app h4,#app h5,
-#app .brand strong,#app .hero strong,#app .panel-head h3,
-#app .eyebrow,#app .side-title,#app .stat strong,
-#app label,#app p,#app small,#app .side-note,
-#app .panel-head p,#app .stat small,
-#app .form-row label,#app .autosave,#app footer,
-#app .nav button span{
-  display:inline;
-  color:#ffffff!important;
-  background:#a9d8ff!important;
-  padding:2px 5px;
-  border-radius:3px;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
+#app select option{color:#000000!important}
+#app .hero-copy-frame{
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ padding:0!important;
 }
-#app .hero-copy-frame .eyebrow,
-#app .hero-copy-frame h2,
-#app .hero-copy-frame p{
-  color:#ffffff!important;
-  background:#a9d8ff!important;
-  padding:2px 5px;
-  border-radius:3px;
-}
-#app input,#app textarea,#app select,#app .field{
-  color:#ffffff!important;
-}
-
-/* Surlignage ajusté au texte : aucun grand cadre derrière les blocs. */
 #app .text-highlight{
-  display:inline!important;
-  width:auto!important;
-  max-width:100%;
-  color:#fff!important;
-  background:#a9d8ff!important;
-  padding:2px 5px;
-  border:0!important;
-  border-radius:3px;
-  box-shadow:none!important;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:0!important;
+ border-radius:0!important;
 }
-/* Les champs gardent leur contour propre et leur fond transparent. */
-#app input,#app textarea,#app select{
-  color:#fff!important;
-  background:transparent!important;
-  caret-color:#fff!important;
-  text-shadow:none!important;
-}
-#app input::placeholder,#app textarea::placeholder{color:#fff!important;opacity:1}
 </style>
 </head>
 <body>
@@ -1036,36 +969,6 @@ async function activateSession(session){
    toast('Ouverture impossible : '+(error.message||'service central indisponible'));
   }
  }
-/* Applique le surlignage à chaque fragment de texte, y compris au contenu rendu dynamiquement. */
-function highlightVisibleText(root){
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
-  acceptNode(node){
-   if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-   const parent=node.parentElement;
-   if(!parent||parent.closest('script,style,textarea,input,select,option,.text-highlight,[contenteditable="true"]'))return NodeFilter.FILTER_REJECT;
-   return NodeFilter.FILTER_ACCEPT;
-  }
- });
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- for(const node of nodes){
-  const span=document.createElement('span');
-  span.className='text-highlight';
-  node.parentNode.replaceChild(span,node);
-  span.appendChild(node);
- }
-}
-const textHighlightObserver=new MutationObserver(()=>{
- if(!highlightVisibleText.busy){
-  highlightVisibleText.busy=true;
-  highlightVisibleText(document.getElementById('app'));
-  highlightVisibleText.busy=false;
- }
-});
-const appRoot=document.getElementById('app');
-if(appRoot){
- highlightVisibleText(appRoot);
- textHighlightObserver.observe(appRoot,{childList:true,subtree:true});
-}
 
 start();
 </script>
