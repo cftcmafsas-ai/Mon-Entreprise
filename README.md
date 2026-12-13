@@ -1,6 +1,6 @@
-# Mon Entreprise
+# Univers entreprise
 
-Mon Entreprise est l'espace professionnel de l'écosystème Mon Univers.
+Univers entreprise est l'espace professionnel de l'écosystème Univers.
 
 ## Rubriques
 
@@ -15,7 +15,7 @@ Mon Entreprise est l'espace professionnel de l'écosystème Mon Univers.
 
 ## Architecture et sécurité
 
-- Authentification et autorisations centralisées par Mon Univers.
+- Authentification et autorisations centralisées par Univers.
 - Projet Supabase central : `lsvfgknxxbhpsgptfxwt`.
 - Données métier enregistrées dans `public.app_records`, cloisonnées par propriétaire et par `app_slug = mon-entreprise`.
 - Aucune base Supabase, aucun compte ni aucun stockage autonome.
@@ -24,6 +24,6 @@ Mon Entreprise est l'espace professionnel de l'écosystème Mon Univers.
 
 ## Développement
 
-Application HTML/CSS/JavaScript sans serveur autonome. Le transfert de session depuis Mon Univers utilise le mécanisme central `create-app-session` et un jeton temporaire Supabase.
+Application HTML/CSS/JavaScript sans serveur autonome. Le transfert de session depuis Univers utilise le mécanisme central `create-app-session` et un jeton temporaire Supabase.
 
 Le dépôt est destiné à être publié avec Cloudflare Pages via GitHub. Aucun déploiement Vercel ou Netlify.
