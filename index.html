@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07152d">
-<title>Mon Entreprise — Espace professionnel</title>
+<title>Univers entreprise — Espace professionnel</title>
 <style>
 :root{color-scheme:light;--bg:transparent;--panel:transparent;--line:rgba(0,157,255,.72);--text:#000;--muted:#25313b;--cyan:#009dff;--blue:#007bff;--violet:#7554c8;--pink:#c34d9b;--green:#167d55;--danger:#a52a4a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(rgba(112,118,128,.10),rgba(112,118,128,.10)),url("./APP%20Entreprise.jpg") center center / cover no-repeat fixed;background-color:transparent}
@@ -80,14 +80,14 @@ th,td{color:#000!important;border-color:rgba(0,157,255,.55)!important}
  <header class="top">
   <div class="brand">
    <img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado">
-   <div><h1>Mon Entreprise</h1></div>
+   <div><h1>Univers entreprise</h1></div>
   </div>
-  <div class="top-actions"><a class="btn ghost" href="https://mon-univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
+  <div class="top-actions"><a class="btn ghost" href="https://univers.rodolphetorrestirado.com/">Retour au pilotage</a></div>
  </header>
  <div class="workspace" id="workspace">
-  <aside class="sidebar" id="enterpriseDock" aria-label="Navigation Mon Entreprise">
+  <aside class="sidebar" id="enterpriseDock" aria-label="Navigation Univers entreprise">
    <button class="dock-toggle" id="sidebarToggle" type="button" aria-label="Ouvrir ou réduire le dock" aria-expanded="false">☰</button>
-   <div class="side-brand"><img class="side-brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><strong>Mon Entreprise</strong></div>
+   <div class="side-brand"><img class="side-brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Contact-Intelligent/main/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><strong>Univers entreprise</strong></div>
    <button class="btn primary sidebar-add" id="sidebarAdd" type="button">＋ Ajouter</button>
    <nav class="nav" id="nav">
     <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
@@ -111,7 +111,7 @@ th,td{color:#000!important;border-color:rgba(0,157,255,.55)!important}
     <button data-module="performance"><span>★</span>Entretiens et évolution</button>
     <button data-module="projects"><span>⌘</span>Projets et activités</button>
    </nav>
-   <div class="side-note">Les données sont enregistrées dans l’infrastructure centrale Mon Univers et cloisonnées pour Mon Entreprise.</div>
+   <div class="side-note">Les données sont enregistrées dans l’infrastructure centrale Univers et cloisonnées pour Univers entreprise.</div>
   </aside>
   <main class="main">
    <section class="hero">
@@ -123,8 +123,8 @@ th,td{color:#000!important;border-color:rgba(0,157,255,.55)!important}
     <article class="stat"><small>Demandes à traiter</small><strong id="statRequests">0</strong></article>
     <article class="stat"><small>Congés en attente</small><strong id="statLeave">0</strong></article>
    </section>
-   <section class="panel" id="content"><div class="auth-gate" role="status"><h3>Mon Entreprise</h3><p>Connexion sécurisée à Mon Univers en cours…</p></div></section>
-   <footer>Mon Entreprise · Un espace professionnel de Mon Univers</footer>
+   <section class="panel" id="content"><div class="auth-gate" role="status"><h3>Univers entreprise</h3><p>Connexion sécurisée à Univers en cours…</p></div></section>
+   <footer>Univers entreprise · Un espace professionnel de Univers</footer>
   </main>
  </div>
 </div>
@@ -236,10 +236,10 @@ function toast(message){const node=$('toast');node.textContent=message;node.styl
 async function requestParentSession(){
  if(window.parent===window)return null;
  let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
- if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+ if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
  return await new Promise((resolve,reject)=>{
   const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
-  const timer=setTimeout(()=>{window.removeEventListener('message',receive);reject(new Error('Mon Univers ne répond pas à la demande de connexion.'));},10000);
+  const timer=setTimeout(()=>{window.removeEventListener('message',receive);reject(new Error('Univers ne répond pas à la demande de connexion.'));},10000);
   function receive(event){
    if(event.source!==window.parent||event.origin!==parentOrigin)return;
    const data=event.data||{};if(data.nonce!==nonce||data.app!==APP)return;
@@ -265,7 +265,7 @@ async function getSession(){
   if(current.error)throw current.error;
   session=current.data.session;
  }
- // Si l'application est ouverte dans Mon Univers, conserver la session centrale.
+ // Si l'application est ouverte dans Univers, conserver la session centrale.
  if(!session?.user&&window.parent!==window){
   const handoff=await requestParentSession();
   if(handoff){
@@ -276,7 +276,7 @@ async function getSession(){
  }
  // Mode développement : session anonyme isolée, sans accès aux comptes enregistrés.
  if(!session?.user)return null;
- if(session.user.is_anonymous)throw new Error('Les sessions anonymes ne sont pas autorisées. Ouvrez Mon Entreprise depuis votre session Mon Univers.');
+ if(session.user.is_anonymous)throw new Error('Les sessions anonymes ne sont pas autorisées. Ouvrez Univers entreprise depuis votre session Univers.');
  const {data:access,error:accessError}=await supabase.from('app_access')
   .select('access_level,managed_apps!inner(slug)')
   .eq('user_id',session.user.id)
@@ -285,14 +285,14 @@ async function getSession(){
  if(accessError)throw accessError;
  if(!access||!['admin','user','viewer'].includes(access.access_level)){
   await supabase.auth.signOut({scope:'local'});
-  throw new Error('Ce compte ne dispose pas des autorisations nécessaires pour Mon Entreprise.');
+  throw new Error('Ce compte ne dispose pas des autorisations nécessaires pour Univers entreprise.');
  }
  accessLevel=access.access_level;
  return session;
 }
 let organizationId=null,companyProfileId=null;
 async function loadRecords(){
- if(!user||user.is_anonymous)throw new Error('Une session personnelle Mon Univers est obligatoire.');
+ if(!user||user.is_anonymous)throw new Error('Une session personnelle Univers est obligatoire.');
  const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
  if(orgError)throw orgError;
  if(ownedOrg)organizationId=ownedOrg.id;
@@ -301,7 +301,7 @@ async function loadRecords(){
   if(membershipError)throw membershipError;
   organizationId=membership?.organization_id||null;
  }
- if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Mon Univers.');
+ if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Univers.');
  const loadWarnings=[];
  const optionalRead=async(label,query)=>{
   const result=await query;
@@ -602,7 +602,7 @@ let autoSaveTimer=null,autoSavePromise=null;
 function setSaveStatus(message,isError=false){
  const status=$('autosaveStatus'),feedback=$('saveFeedback');
  if(status){status.textContent=message;status.style.color=isError?'#ffb4c3':'#a8ffe0';}
- if(feedback)feedback.textContent=isError?message:'Les informations sont sauvegardées automatiquement dans Mon Entreprise.';
+ if(feedback)feedback.textContent=isError?message:'Les informations sont sauvegardées automatiquement dans Univers entreprise.';
 }
 function collectEditorPayload(){
  const form=$('pageRecordForm'),payload={};
@@ -627,7 +627,7 @@ function scheduleAutoSave(){
  autoSaveTimer=setTimeout(()=>saveDraft(),650);
 }
 async function persistRelationalRecord(module,payload,record){
- // Les tables métier restent hébergées dans la base centrale Mon Univers.
+ // Les tables métier restent hébergées dans la base centrale Univers.
  if(!user||user.is_anonymous)return null;
  if(module==='company'){
   const settings={contact_name:payload.contact_name||'',notes:payload.notes||''};
@@ -874,8 +874,8 @@ function render(){
  if(editing){renderEditorPage();return;}
  if(activeModule==='overview')renderOverview();else if(activeModule==='lexicon')renderLexicon();else if(activeModule==='legislation')renderLegislation();else renderModule(activeModule);
 }
-$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(!user){toast('Connectez-vous depuis Mon Univers pour ouvrir les rubriques.');return;}if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{choosingCreation=false;activeModule=button.dataset.module;render();});}else{choosingCreation=false;activeModule=button.dataset.module;render();}}});
-$('sidebarAdd').addEventListener('click',()=>{if(!user){toast('Connectez-vous depuis Mon Univers pour créer une fiche.');return;}activeModule==='overview'?openCreationChooser():openEditor(activeModule,null);});
+$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-module]');if(button){if(!user){toast('Connectez-vous depuis Univers pour ouvrir les rubriques.');return;}if(editing){clearTimeout(autoSaveTimer);leaveEditor().then(()=>{choosingCreation=false;activeModule=button.dataset.module;render();});}else{choosingCreation=false;activeModule=button.dataset.module;render();}}});
+$('sidebarAdd').addEventListener('click',()=>{if(!user){toast('Connectez-vous depuis Univers pour créer une fiche.');return;}activeModule==='overview'?openCreationChooser():openEditor(activeModule,null);});
 $('content').addEventListener('click',async event=>{
  const create=event.target.closest('[data-create-module]');if(create){openEditor(create.dataset.createModule,null);return;}
  const go=event.target.closest('[data-go]');if(go){choosingCreation=false;activeModule=go.dataset.go;render();return;}
@@ -893,19 +893,19 @@ async function activateSession(session){
  function renderStartupError(error){
   $('workspace').hidden=false;$('stats').hidden=true;
   $('heroEyebrow').textContent='Connexion centrale';
-  $('heroTitle').textContent='Votre espace Mon Entreprise';
-  $('heroText').textContent='Les données de cette application restent dans l’infrastructure centrale Mon Univers.';
-  $('content').innerHTML='<div class="auth-gate" role="alert"><h3>Connexion Mon Univers nécessaire</h3><p>'+esc(error?.message||'La connexion centrale est indisponible.')+'</p><p>Ouvrez Mon Entreprise depuis le centre de pilotage Mon Univers après vous être connecté.</p><p><a href="https://mon-univers.rodolphetorrestirado.com/">Retourner à Mon Univers</a></p></div>';
+  $('heroTitle').textContent='Votre espace Univers entreprise';
+  $('heroText').textContent='Les données de cette application restent dans l’infrastructure centrale Univers.';
+  $('content').innerHTML='<div class="auth-gate" role="alert"><h3>Connexion Univers nécessaire</h3><p>'+esc(error?.message||'La connexion centrale est indisponible.')+'</p><p>Ouvrez Univers entreprise depuis le centre de pilotage Univers après vous être connecté.</p><p><a href="https://univers.rodolphetorrestirado.com/">Retourner à Univers</a></p></div>';
  }
  async function start(){
   $('app').hidden=false;$('workspace').hidden=false;
   try{
    const session=await getSession();
-   if(!session)throw new Error('Aucune session Mon Univers active. Ouvrez cette application depuis le centre de pilotage.');
+   if(!session)throw new Error('Aucune session Univers active. Ouvrez cette application depuis le centre de pilotage.');
    await activateSession(session);
   }catch(error){
    user=null;records=[];accessLevel='viewer';updateStats();
-   console.error('Initialisation de Mon Entreprise :',error);
+   console.error('Initialisation de Univers entreprise :',error);
    renderStartupError(error);
   }
  }
