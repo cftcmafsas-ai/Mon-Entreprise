@@ -280,6 +280,10 @@ async function getSession(){
  return session;
 }
 let organizationId=null,companyProfileId=null;
+window.addEventListener('message',event=>{
+ if(event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
+ supabase.auth.signOut({scope:'local'}).catch(error=>console.warn('Déconnexion de la session centrale Univers entreprise',error)).finally(()=>{user=null;records=[];location.reload();});
+});
 async function loadRecords(){
  if(!user||user.is_anonymous)throw new Error('Une session personnelle Univers est obligatoire.');
  const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
