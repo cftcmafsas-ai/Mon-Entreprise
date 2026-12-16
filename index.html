@@ -88,23 +88,26 @@ body{background-image:linear-gradient(rgba(3,7,18,.80),rgba(3,7,18,.80)),url("./
 #app .field,#app .category-pick,#app .editor-section,#app .table-wrap{background:rgba(3,9,24,.18)!important}
 #app .btn.primary{color:#fff!important}
 
-/* Correctif final de lisibilité : neutralise les anciennes couleurs noires,
-   y compris les éléments du dock et les contenus créés dynamiquement. */
+/* Correctif de lisibilité avec une spécificité supérieure ou égale aux anciennes règles */
 :root{color-scheme:dark;--text:#fff!important;--muted:#fff!important}
-html,body,#app{color:#fff!important}
-#app :where(*):not(svg):not(path):not(i):not(img){color:#fff!important}
-#app :where(a,a:visited,a:hover,a:active){color:#fff!important}
-#app :where(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,legend,th,td,li,summary,em){color:#fff!important}
-#app :where(button,button *,input,textarea,select,option){color:#fff!important;-webkit-text-fill-color:#fff!important}
-#app :where(input,textarea,select){caret-color:#fff!important}
-#app :where(input,textarea)::placeholder{color:rgba(255,255,255,.78)!important;-webkit-text-fill-color:rgba(255,255,255,.78)!important;opacity:1!important}
-#app :where(.sidebar,.sidebar *,#enterpriseDock,#enterpriseDock *,#nav,#nav *,#sidebarToggle,#sidebarAdd,.dock-toggle,.side-brand,.side-brand *, .side-title,.side-note,.nav button,.nav button *){color:#fff!important;-webkit-text-fill-color:#fff!important}
-#app :where(.sidebar-add,.sidebar-add *,#sidebarToggle,.dock-toggle){color:#fff!important;-webkit-text-fill-color:#fff!important}
-#app :where(.sidebar,.sidebar *,#enterpriseDock,#enterpriseDock *){text-shadow:none!important}
-#app :where(.stat strong,.tag,.secure,.autosave){color:#fff!important}
-#app :where(th,td){color:#fff!important}
-#app :where(.auth-gate,.auth-gate *){color:#fff!important;-webkit-text-fill-color:#fff!important}
-#app :where(input,textarea,select,option){background-color:rgba(3,9,23,.55)!important}
+#app,#app *{color:#fff!important;text-shadow:none!important}
+#app a,#app a:visited,#app a:hover,#app a:active,
+#app h1,#app h2,#app h3,#app h4,#app h5,#app h6,
+#app p,#app span,#app strong,#app b,#app small,#app label,#app legend,
+#app th,#app td,#app li,#app summary,#app em{color:#fff!important}
+#app button,#app button *,
+#app input,#app textarea,#app select,#app option{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app input,#app textarea,#app select{caret-color:#fff!important;background-color:rgba(3,9,23,.55)!important}
+#app input::placeholder,#app textarea::placeholder{color:rgba(255,255,255,.78)!important;-webkit-text-fill-color:rgba(255,255,255,.78)!important;opacity:1!important}
+#app .sidebar,#app .sidebar *,
+#app #enterpriseDock,#app #enterpriseDock *,
+#app #nav,#app #nav *,
+#app .dock-toggle,#app .dock-toggle *,
+#app .side-brand,#app .side-brand *,
+#app .sidebar-add,#app .sidebar-add *,
+#app .side-title,#app .side-note,
+#app .nav button,#app .nav button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app .auth-gate,#app .auth-gate *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
 <link rel="stylesheet" href="https://univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
 </head>
