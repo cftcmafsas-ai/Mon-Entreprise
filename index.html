@@ -47,11 +47,7 @@ input,textarea,select{font-family:inherit}
 a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
 
-/* ============ APPLICATION ============ */
 .app{min-height:100vh;position:relative;z-index:1}
-.app[hidden]{display:none!important}
-
-/* ============ TOPBAR ============ */
 .top{
   display:flex;align-items:center;gap:14px;
   padding:16px 28px;position:sticky;top:0;z-index:40;
@@ -101,7 +97,6 @@ a:hover{text-decoration:underline}
 }
 @keyframes pulse{50%{opacity:.4}}
 
-/* ============ BOUTONS ============ */
 .btn{
   padding:9px 16px;background:var(--glass);
   border:1px solid var(--border-gold);border-radius:9px;
@@ -123,13 +118,8 @@ a:hover{text-decoration:underline}
 .btn.small{padding:6px 11px;font-size:11.5px}
 .btn.danger{border-color:var(--rose);color:var(--rose)}
 .btn.danger:hover{background:rgba(251,113,133,.12);box-shadow:0 0 20px rgba(251,113,133,.3)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
 
-/* ============ WORKSPACE ============ */
-.workspace{
-  max-width:1400px;margin:0 auto;
-  padding:36px 28px 60px 60px;
-}
+.workspace{max-width:1400px;margin:0 auto;padding:36px 28px 60px 60px}
 .main{min-width:0}
 
 .hero{
@@ -159,10 +149,7 @@ a:hover{text-decoration:underline}
   letter-spacing:.02em;line-height:1.15;margin-bottom:12px;
   text-shadow:0 0 32px rgba(230,184,92,.18);
 }
-.hero p{
-  font-size:14px;color:var(--text-muted);
-  line-height:1.6;max-width:760px;
-}
+.hero p{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:760px}
 .secure{
   display:inline-flex;align-items:center;gap:7px;
   padding:6px 12px;border-radius:16px;
@@ -170,13 +157,9 @@ a:hover{text-decoration:underline}
   color:var(--emerald);font-size:11px;font-weight:600;
   white-space:nowrap;flex-shrink:0;
 }
-.secure::before{content:"●";font-size:8px;color:var(--emerald);animation:pulse 2s ease-in-out infinite}
+.secure::before{content:"●";font-size:8px;animation:pulse 2s ease-in-out infinite}
 
-/* ============ STATS ============ */
-.stats{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;margin-bottom:24px;
-}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
 .stats[hidden]{display:none!important}
 .stat{
   padding:20px;border-radius:14px;
@@ -199,7 +182,6 @@ a:hover{text-decoration:underline}
 .stat:nth-child(3) strong{color:var(--gold-light)}
 .stat:nth-child(4) strong{color:var(--emerald)}
 
-/* ============ PANEL / CONTENT ============ */
 .panel{
   padding:24px;border-radius:16px;
   background:linear-gradient(145deg,rgba(9,22,43,.75),rgba(6,16,33,.85));
@@ -211,17 +193,10 @@ a:hover{text-decoration:underline}
   gap:16px;margin-bottom:18px;padding-bottom:14px;
   border-bottom:1px solid var(--border-soft);
 }
-.panel-head h3{
-  font-family:'Cinzel',serif;font-size:18px;
-  color:var(--gold-light);margin-bottom:4px;
-}
+.panel-head h3{font-family:'Cinzel',serif;font-size:18px;color:var(--gold-light);margin-bottom:4px}
 .panel-head p{font-size:12.5px;color:var(--text-muted);line-height:1.5}
 
-/* ============ CARDS ============ */
-.cards{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:14px;margin-top:14px;
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
 .module-card{
   text-align:left;padding:18px;border-radius:14px;
   background:linear-gradient(145deg,rgba(15,32,56,.85),rgba(6,16,33,.85));
@@ -233,17 +208,10 @@ a:hover{text-decoration:underline}
   border-color:var(--cyan);transform:translateY(-2px);
   box-shadow:0 8px 32px rgba(0,0,0,.4),0 0 28px rgba(63,216,255,.22);
 }
-.module-card h4{
-  font-family:'Cinzel',serif;font-size:14px;
-  color:var(--gold-light);margin-bottom:6px;font-weight:600;
-}
-.module-card p{
-  font-size:12px;color:var(--text-muted);
-  line-height:1.5;margin:0;
-}
+.module-card h4{font-family:'Cinzel',serif;font-size:14px;color:var(--gold-light);margin-bottom:6px;font-weight:600}
+.module-card p{font-size:12px;color:var(--text-muted);line-height:1.5;margin:0}
 .module-card .eyebrow{margin-bottom:8px;font-size:9.5px}
 
-/* ============ TAG / NOTICE / EMPTY ============ */
 .tag{
   display:inline-flex;padding:4px 10px;border-radius:10px;
   background:rgba(63,216,255,.12);border:1px solid rgba(63,216,255,.3);
@@ -262,128 +230,58 @@ a:hover{text-decoration:underline}
   color:var(--gold-light);
 }
 .notice strong{color:var(--gold-light)}
-.notice a{color:var(--cyan)}
-.empty{
-  padding:36px 20px;text-align:center;
-  border:1px dashed var(--border-soft);border-radius:14px;
-  color:var(--text-muted);
-}
-.empty b{
-  display:block;font-family:'Cinzel',serif;
-  font-size:15px;color:var(--gold-light);margin-bottom:8px;
-}
+.empty{padding:36px 20px;text-align:center;border:1px dashed var(--border-soft);border-radius:14px;color:var(--text-muted)}
+.empty b{display:block;font-family:'Cinzel',serif;font-size:15px;color:var(--gold-light);margin-bottom:8px}
 .empty p{font-size:12.5px;line-height:1.5}
 
-/* ============ TABLE ============ */
-.toolbar{
-  display:flex;gap:10px;align-items:center;
-  margin-bottom:14px;flex-wrap:wrap;
-}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .field{
-  width:100%;padding:11px 14px;
-  background:rgba(4,11,24,.6);
+  width:100%;padding:11px 14px;background:rgba(4,11,24,.6);
   border:1px solid var(--border-soft);border-radius:10px;
-  color:var(--text);font-size:13px;outline:none;
-  transition:all .22s;
+  color:var(--text);font-size:13px;outline:none;transition:all .22s;
 }
-.field:focus{
-  border-color:var(--cyan);
-  box-shadow:0 0 0 3px rgba(63,216,255,.1);
-}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(63,216,255,.1)}
 .field::placeholder{color:var(--text-muted)}
 .toolbar .field{flex:1;min-width:200px}
 
-.table-wrap{
-  overflow:auto;border-radius:12px;
-  border:1px solid var(--border-soft);
-  margin-top:14px;
-}
+.table-wrap{overflow:auto;border-radius:12px;border:1px solid var(--border-soft);margin-top:14px}
 table{width:100%;border-collapse:collapse;min-width:640px}
-th,td{
-  padding:11px 14px;
-  border-bottom:1px solid var(--border-soft);
-  text-align:left;vertical-align:middle;
-  font-size:12.5px;
-}
-th{
-  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--gold);font-weight:600;
-  background:rgba(4,11,24,.6);
-}
+th,td{padding:11px 14px;border-bottom:1px solid var(--border-soft);text-align:left;vertical-align:middle;font-size:12.5px}
+th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;background:rgba(4,11,24,.6)}
 td{color:var(--text)}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:rgba(63,216,255,.04)}
 .row-actions{display:flex;gap:6px;justify-content:flex-end}
 
-/* ============ EDITOR ============ */
 .editor-page{display:flex;flex-direction:column;gap:16px}
-.editor-page-head{
-  display:flex;align-items:flex-start;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;
-}
-.editor-page-head h3{
-  font-family:'Cinzel',serif;font-size:20px;
-  color:var(--gold-light);margin-bottom:4px;
-}
+.editor-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.editor-page-head h3{font-family:'Cinzel',serif;font-size:20px;color:var(--gold-light);margin-bottom:4px}
 .editor-page-head p{font-size:12.5px;color:var(--text-muted)}
 .autosave{font-size:11.5px;color:var(--emerald);font-weight:600}
-.editor-section{
-  padding:20px;border-radius:14px;
-  background:rgba(4,11,24,.4);
-  border:1px solid var(--border-soft);
-}
-.editor-section h4{
-  font-family:'Cinzel',serif;font-size:13px;
-  color:var(--gold-light);margin-bottom:12px;
-  letter-spacing:.03em;
-}
-.form-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;
-}
+.editor-section{padding:20px;border-radius:14px;background:rgba(4,11,24,.4);border:1px solid var(--border-soft)}
+.editor-section h4{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-light);margin-bottom:12px;letter-spacing:.03em}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-row{display:flex;flex-direction:column;gap:6px}
 .form-row.full{grid-column:1/-1}
-.form-row label{
-  font-size:11px;color:var(--gold);
-  letter-spacing:.05em;font-weight:600;
-}
+.form-row label{font-size:11px;color:var(--gold);letter-spacing:.05em;font-weight:600}
 .form-row textarea{resize:vertical;min-height:80px}
-.category-picks{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
+.category-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .category-pick{
   display:flex;align-items:center;gap:8px;
   padding:9px 12px;border-radius:10px;
-  border:1px solid var(--border-soft);
-  background:rgba(4,11,24,.4);
-  font-size:12px;color:var(--text);cursor:pointer;
-  transition:all .2s;
+  border:1px solid var(--border-soft);background:rgba(4,11,24,.4);
+  font-size:12px;color:var(--text);cursor:pointer;transition:all .2s;
 }
 .category-pick:hover{border-color:var(--cyan)}
 .category-pick input{accent-color:var(--gold)}
 
-/* ============ AUTH GATE ============ */
-.auth-gate{
-  padding:24px;border-radius:14px;
-  background:rgba(4,11,24,.6);
-  border:1px solid var(--border-gold);
-  color:var(--text);
-}
-.auth-gate h3{
-  font-family:'Cinzel',serif;font-size:16px;
-  color:var(--gold-light);margin-bottom:10px;
-}
-.auth-gate p{
-  font-size:13px;color:var(--text-muted);
-  line-height:1.6;margin-bottom:10px;
-}
+.auth-gate{padding:24px;border-radius:14px;background:rgba(4,11,24,.6);border:1px solid var(--border-gold);color:var(--text)}
+.auth-gate h3{font-family:'Cinzel',serif;font-size:16px;color:var(--gold-light);margin-bottom:10px}
+.auth-gate p{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:10px}
 .auth-gate a{color:var(--cyan);font-weight:600}
 
-/* ============ DRAWER (menu tiroir à GAUCHE) ============ */
 .drawer{
-  position:fixed;left:0;top:0;bottom:0;z-index:100;
-  width:340px;
+  position:fixed;left:0;top:0;bottom:0;z-index:100;width:340px;
   background:linear-gradient(180deg,rgba(4,11,24,.98),rgba(8,21,43,.98));
   border-right:1px solid var(--border-gold);
   box-shadow:24px 0 60px rgba(0,0,0,.55);
@@ -393,10 +291,8 @@ tbody tr:hover{background:rgba(63,216,255,.04)}
   backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
 }
 .drawer.open,.drawer:hover,.drawer.dock-expanded{transform:translateX(0)}
-
 .drawer-trigger{
-  position:fixed;left:8px;top:50%;z-index:101;
-  transform:translateY(-50%);
+  position:fixed;left:8px;top:50%;z-index:101;transform:translateY(-50%);
   width:22px;height:140px;cursor:pointer;
   background:linear-gradient(180deg,var(--gold-light),var(--gold),var(--gold-dark));
   border-radius:0 11px 11px 0;
@@ -405,37 +301,20 @@ tbody tr:hover{background:rgba(63,216,255,.04)}
   color:#040b18;font-size:9px;font-weight:700;
   letter-spacing:.15em;writing-mode:vertical-rl;
   padding:10px 0;opacity:.85;transition:opacity .22s;
-  border:none;
 }
 .drawer-trigger:hover{opacity:1}
-
-.drawer-head{
-  padding:22px 20px 16px;
-  border-bottom:1px solid var(--border-soft);
-  display:flex;align-items:center;gap:12px;
-}
-.drawer-head-title{
-  font-family:'Cinzel',serif;font-size:14px;
-  color:var(--gold-light);letter-spacing:.1em;font-weight:600;
-}
-.drawer-nav{
-  flex:1;overflow-y:auto;padding:14px 12px;
-  display:flex;flex-direction:column;gap:6px;
-}
+.drawer-head{padding:22px 20px 16px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:12px}
+.drawer-head-title{font-family:'Cinzel',serif;font-size:14px;color:var(--gold-light);letter-spacing:.1em;font-weight:600}
+.drawer-nav{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px}
 .drawer-nav::-webkit-scrollbar{width:4px}
 .drawer-nav::-webkit-scrollbar-thumb{background:var(--border-gold);border-radius:2px}
-.drawer-section{
-  font-size:9.5px;letter-spacing:.18em;
-  color:var(--text-muted);text-transform:uppercase;
-  padding:14px 10px 6px;font-weight:600;
-}
+.drawer-section{font-size:9.5px;letter-spacing:.18em;color:var(--text-muted);text-transform:uppercase;padding:14px 10px 6px;font-weight:600}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{
   position:relative;display:flex;align-items:center;gap:12px;
   padding:10px 12px;border-radius:10px;
   color:var(--text);font-size:13px;font-weight:500;
   transition:all .22s;width:100%;text-align:left;
-  background:none;border:none;cursor:pointer;
 }
 .nav button:hover{background:rgba(230,184,92,.08);color:var(--gold-light)}
 .nav button.active{
@@ -451,59 +330,46 @@ tbody tr:hover{background:rgba(63,216,255,.04)}
 }
 .nav button span{
   width:22px;height:22px;display:grid;place-items:center;
-  font-size:16px;color:var(--cyan);flex-shrink:0;
-  transition:color .22s;
+  font-size:16px;color:var(--cyan);flex-shrink:0;transition:color .22s;
 }
 .nav button.active span,.nav button:hover span{color:var(--gold-light)}
-
 .sidebar-add{
   margin:8px 12px;padding:10px 14px;
   background:linear-gradient(135deg,var(--gold-light),var(--gold));
   border:1px solid transparent;border-radius:10px;
   color:#040b18;font-size:12.5px;font-weight:600;
-  cursor:pointer;transition:all .22s;
-  box-shadow:var(--shadow-gold);
+  transition:all .22s;box-shadow:var(--shadow-gold);
 }
 .sidebar-add:hover{box-shadow:0 0 24px rgba(230,184,92,.45)}
-
-.side-note{
-  padding:14px 20px;border-top:1px solid var(--border-soft);
-  font-size:10.5px;color:var(--text-muted);line-height:1.6;
-}
-
-.drawer-footer{
-  padding:14px 20px;border-top:1px solid var(--border-soft);
-  font-size:10.5px;color:var(--text-muted);line-height:1.6;
-}
+.drawer-footer{padding:14px 20px;border-top:1px solid var(--border-soft);font-size:10.5px;color:var(--text-muted);line-height:1.6}
 .drawer-footer .dot{
-  display:inline-block;width:7px;height:7px;
-  border-radius:50%;background:var(--emerald);
-  margin-right:6px;box-shadow:0 0 10px var(--emerald);
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--emerald);margin-right:6px;
+  box-shadow:0 0 10px var(--emerald);
 }
+.drawer-nav a{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border-radius:10px;color:var(--text);font-size:13px;font-weight:500;
+  text-decoration:none;
+}
+.drawer-nav a:hover{background:rgba(230,184,92,.08);color:var(--gold-light);text-decoration:none}
 
-/* ============ TOAST ============ */
 .toast{
-  position:fixed;bottom:24px;left:50%;
-  transform:translateX(-50%) translateY(20px);
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
   padding:14px 22px;border-radius:12px;
   background:linear-gradient(135deg,rgba(15,32,56,.96),rgba(6,16,33,.96));
   border:1px solid var(--gold);color:var(--gold-light);
   font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,.5),var(--shadow-gold);
-  opacity:0;pointer-events:none;
-  transition:all .3s;z-index:200;
-  backdrop-filter:blur(20px);
-  max-width:calc(100vw - 40px);text-align:center;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+  backdrop-filter:blur(20px);max-width:calc(100vw - 40px);text-align:center;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ============ FOOTER ============ */
 footer{
-  text-align:center;color:var(--text-muted);
-  font-size:11px;padding:24px 0 3px;
-  border-top:1px solid var(--border-soft);margin-top:32px;
+  text-align:center;color:var(--text-muted);font-size:11px;
+  padding:24px 0 3px;border-top:1px solid var(--border-soft);margin-top:32px;
 }
 
-/* ============ ÉDITEUR PLEINE PAGE ============ */
 #app.editor-mode .top,
 #app.editor-mode .drawer,
 #app.editor-mode .drawer-trigger,
@@ -511,15 +377,10 @@ footer{
 #app.editor-mode .stats,
 #app.editor-mode .panel,
 #app.editor-mode footer{display:none!important}
-#app.editor-mode .workspace{
-  padding:24px;max-width:1120px;margin:0 auto;
-}
+#app.editor-mode .workspace{padding:24px;max-width:1120px;margin:0 auto}
 #app.editor-mode .main{min-height:100vh}
-#app.editor-mode .content{
-  background:transparent;border:0;padding:0;
-}
+#app.editor-mode .content{background:transparent;border:0;padding:0}
 
-/* ============ RESPONSIVE ============ */
 @media(max-width:980px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .workspace{padding:24px 18px 60px 50px}
@@ -551,21 +412,16 @@ footer{
 </head>
 <body>
 
-<!-- ============ DRAWER TRIGGER (bord gauche) ============ -->
 <button class="drawer-trigger" id="sidebarToggle" aria-label="Ouvrir le menu" aria-expanded="false">MENU</button>
 
-<!-- ============ APP ============ -->
-<div class="app" id="app" hidden>
+<div class="app" id="app">
 
-  <!-- DRAWER -->
   <aside class="drawer" id="enterpriseDock" aria-label="Navigation Univers entreprise">
     <div class="drawer-head">
       <div class="logo-r"></div>
       <div class="drawer-head-title">UNIVERS ENTREPRISE</div>
     </div>
-
     <button class="sidebar-add" id="sidebarAdd" type="button">＋ Ajouter</button>
-
     <nav class="nav drawer-nav" id="nav">
       <div class="drawer-section">Pilotage</div>
       <button class="active" data-module="overview"><span>⌂</span>Vue d’ensemble</button>
@@ -573,45 +429,38 @@ footer{
       <button data-module="employees"><span>♙</span>Employés</button>
       <button data-module="teams"><span>♧</span>Équipes et fonctions</button>
       <button data-module="contracts"><span>▤</span>Contrats de travail</button>
-
       <div class="drawer-section">Administration</div>
       <button data-module="letters"><span>▤</span>Courriers et documents</button>
       <button data-module="requests"><span>✉</span>Demandes</button>
       <button data-module="leave"><span>◷</span>Congés et absences</button>
       <button data-module="payroll"><span>€</span>Salaires et bulletins</button>
       <button data-module="messages"><span>↔</span>Communications</button>
-
       <div class="drawer-section">Temps & Finances</div>
       <button data-module="planning"><span>▦</span>Plannings et horaires</button>
       <button data-module="time"><span>◷</span>Temps et pointage</button>
       <button data-module="expenses"><span>€</span>Frais professionnels</button>
       <button data-module="suppliers"><span>▣</span>Fournisseurs et achats</button>
       <button data-module="budgets"><span>▤</span>Budgets et dépenses</button>
-
       <div class="drawer-section">Développement</div>
       <button data-module="recruitment"><span>♙</span>Recrutement</button>
       <button data-module="training"><span>◆</span>Formations</button>
       <button data-module="performance"><span>★</span>Entretiens et évolution</button>
       <button data-module="projects"><span>⌘</span>Projets et activités</button>
-
       <div class="drawer-section">Conformité</div>
       <button data-module="legislation"><span>§</span>LEGISLATION</button>
       <button data-module="lexicon"><span>§</span>Lexique juridique</button>
-
       <div class="drawer-section">Univers</div>
-      <a class="nav button" href="https://univers.rodolphetorrestirado.com/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--text);font-size:13px;font-weight:500;text-decoration:none">
+      <a href="https://univers.rodolphetorrestirado.com/" target="_blank" rel="noopener">
         <span style="width:22px;height:22px;display:grid;place-items:center;font-size:16px;color:var(--cyan)">✦</span>
         Retour à UNIVERS
       </a>
     </nav>
-
     <div class="drawer-footer">
       <div><span class="dot"></span>Connecté à UNIVERS</div>
       <div style="margin-top:5px;opacity:.7">Données centralisées · cloisonnées</div>
     </div>
   </aside>
 
-  <!-- TOPBAR -->
   <header class="top">
     <div class="brand">
       <div class="logo-r"></div>
@@ -621,18 +470,13 @@ footer{
       </div>
     </div>
     <div class="top-actions">
-      <div class="sync-pill">
-        <span class="sync-dot"></span>
-        <span>Connecté à UNIVERS</span>
-      </div>
+      <div class="sync-pill"><span class="sync-dot"></span><span>Connecté à UNIVERS</span></div>
       <a class="btn ghost" href="https://univers.rodolphetorrestirado.com/">Retour au pilotage</a>
     </div>
   </header>
 
-  <!-- WORKSPACE -->
   <div class="workspace" id="workspace">
     <main class="main">
-
       <section class="hero">
         <div class="hero-top">
           <div class="hero-copy-frame">
@@ -643,30 +487,25 @@ footer{
           <span class="secure">Données privées</span>
         </div>
       </section>
-
       <section class="stats" id="stats">
         <article class="stat"><small>Employés</small><strong id="statEmployees">0</strong></article>
         <article class="stat"><small>Équipes</small><strong id="statTeams">0</strong></article>
         <article class="stat"><small>Demandes à traiter</small><strong id="statRequests">0</strong></article>
         <article class="stat"><small>Congés en attente</small><strong id="statLeave">0</strong></article>
       </section>
-
       <section class="panel" id="content">
         <div class="auth-gate" role="status">
           <h3>Univers entreprise</h3>
           <p>Connexion sécurisée à Univers en cours…</p>
         </div>
       </section>
-
       <footer>Univers entreprise · Un espace professionnel de Univers</footer>
-
     </main>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ============ JS MÉTIER (préservé) ============ -->
 <script type="module">
 let createClient;
 try{({createClient}=await import('https://esm.sh/@supabase/supabase-js@2'));}
@@ -677,6 +516,7 @@ const APP='mon-entreprise';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
 const definitions={
  company:{title:'Identité de l’entreprise',intro:'Centralisez les coordonnées et les informations administratives de votre structure.',single:true,fields:[
   ['name','Nom de l’entreprise','text',true],['legal_form','Forme juridique','text'],['siret','SIRET','text'],['vat','N° TVA intracommunautaire','text'],['email','Adresse e-mail professionnelle','email'],['phone','Téléphone','tel'],['website','Site internet','url'],['address','Adresse','text'],['postal_code','Code postal','text'],['city','Ville','text'],['country','Pays','text'],['contact_name','Responsable / dirigeant','text'],['notes','Informations complémentaires','textarea']
@@ -699,8 +539,8 @@ const definitions={
  leave:{title:'Congés et absences',intro:'Enregistrez les demandes, périodes d’absence et décisions de validation.',fields:[
   ['employee','Employé','text',true],['type','Type d’absence','select',false,['Congés payés','RTT','Maladie','Événement familial','Sans solde','Autre']],['start_date','Date de début','date',true],['end_date','Date de fin','date',true],['days','Nombre de jours','number'],['status','Décision','select',false,['À valider','Acceptée','Refusée','Annulée']],['notes','Commentaire','textarea']
  ],columns:['employee','type','start_date','end_date','days','status']},
- payroll:{title:'Salaires et bulletins',intro:'Préparez les périodes de paie, rassemblez les variables et suivez les bulletins reçus de votre prestataire. Les calculs légaux doivent être validés par un moteur de paie conforme au pays concerné.',fields:[
-  ['employee','Employé','text',true],['period','Période de paie','month',true],['country','Pays / juridiction','text'],['currency','Devise (code ISO)','text'],['convention','Convention collective / accord applicable','text'],['gross_salary','Rémunération brute','number'],['net_social','Montant net social','number'],['net_taxable','Net imposable','number'],['net_before_tax','Net à payer avant impôt','number'],['withholding_rate','Taux de prélèvement (%)','number'],['withholding_amount','Prélèvement à la source','number'],['net_salary','Net effectivement payé','number'],['employer_total','Coût total employeur','number'],['payment_date','Date de paiement','date'],['provider','Prestataire / moteur de paie','text'],['status','État du dossier','select',false,['À préparer','Variables à contrôler','Transmis au prestataire','Bulletin reçu','Distribué','Clôturé']],['document_ref','Référence du bulletin / document','text'],['notes','Notes de paie','textarea']
+ payroll:{title:'Salaires et bulletins',intro:'Préparez les périodes de paie, rassemblez les variables et suivez les bulletins reçus de votre prestataire.',fields:[
+  ['employee','Employé','text',true],['period','Période de paie','month',true],['country','Pays / juridiction','text'],['currency','Devise (code ISO)','text'],['convention','Convention collective','text'],['gross_salary','Rémunération brute','number'],['net_social','Montant net social','number'],['net_taxable','Net imposable','number'],['net_before_tax','Net à payer avant impôt','number'],['withholding_rate','Taux de prélèvement (%)','number'],['withholding_amount','Prélèvement à la source','number'],['net_salary','Net effectivement payé','number'],['employer_total','Coût total employeur','number'],['payment_date','Date de paiement','date'],['provider','Prestataire / moteur de paie','text'],['status','État du dossier','select',false,['À préparer','Variables à contrôler','Transmis au prestataire','Bulletin reçu','Distribué','Clôturé']],['document_ref','Référence du bulletin','text'],['notes','Notes de paie','textarea']
  ],columns:['employee','period','country','gross_salary','net_salary','payment_date','status']},
  planning:{title:'Plannings et horaires',intro:'Préparez les plannings de travail, affectations et horaires des équipes.',fields:[
   ['name','Nom du planning','text',true],['team','Équipe / service','text'],['employee','Employé concerné','text'],['start_date','Date de début','date',true],['end_date','Date de fin','date'],['weekly_hours','Heures hebdomadaires','number'],['schedule','Détail des horaires par jour','textarea'],['status','État','select',false,['Brouillon','Publié','Archivé']],['notes','Consignes','textarea']
@@ -733,18 +573,18 @@ const definitions={
   ['record_type','Nature du texte','select',true,['Droit / texte légal','Accord d’entreprise','Accord d’établissement','Accord de groupe','Convention collective','Avenant à une convention collective','Accord de branche','Décision / jurisprudence','Autre référence']],
   ['title','Intitulé du texte ou de l’accord','text',true],['jurisdiction','Pays / juridiction','text'],['idcc','IDCC de la convention collective','text'],
   ['subject','Thème concerné','text'],['legal_reference','Référence juridique / article','text'],
-  ['scope','Champ d’application (entreprise, établissement, salariés concernés)','textarea'],
-  ['effective_date','Date d’entrée en vigueur','date'],['end_date','Date de fin / échéance','date'],
+  ['scope','Champ d’application','textarea'],['effective_date','Date d’entrée en vigueur','date'],['end_date','Date de fin / échéance','date'],
   ['signature_date','Date de signature','date'],['filing_date','Date de dépôt / publication','date'],
   ['status','Statut','select',false,['Projet','Signé','En vigueur','Suspendu','Dénoncé','Remplacé','Abrogé','Expiré']],
   ['priority_rule','Règle d’articulation / priorité identifiée','select',false,['Ordre public légal','Bloc 1 — primauté de la branche','Bloc 2 — branche si clause de verrouillage','Bloc 3 — primauté de l’accord d’entreprise','Disposition plus favorable','À vérifier selon le texte']],
-  ['source_url','Lien officiel vers le texte','url'],['document_ref','Référence du document signé / fichier','text'],
+  ['source_url','Lien officiel vers le texte','url'],['document_ref','Référence du document signé','text'],
   ['summary','Résumé des dispositions applicables','textarea'],['notes','Observations et points de vigilance','textarea']
  ],columns:['record_type','title','idcc','subject','effective_date','status']},
  messages:{title:'Communications',intro:'Gardez une trace des échanges et des informations communiquées au sujet des employés.',fields:[
   ['employee','Employé concerné','text'],['subject','Objet','text',true],['date','Date de l’échange','date'],['direction','Sens','select',false,['Reçu','Envoyé','Interne']],['status','Suivi','select',false,['À suivre','En cours','Terminé']],['body','Contenu / compte rendu','textarea']
  ],columns:['employee','subject','date','direction','status']}
 };
+
 const moduleCopy={
  overview:['Pilotage professionnel','Votre entreprise, réunie dans un seul espace.','Retrouvez l’identité de l’entreprise, les employés, les équipes, les demandes, les congés, les courriers et le suivi salarial.'],
  company:['Votre structure','Les informations officielles et les coordonnées de l’entreprise.','Renseignez une seule fiche centrale pour retrouver rapidement les coordonnées et les informations administratives.'],
@@ -768,254 +608,570 @@ const moduleCopy={
  performance:['Évolution professionnelle','Entretiens et objectifs.','Préparez les entretiens et les plans de progression des collaborateurs.'],
  projects:['Activités et projets','Suivi des projets de l’entreprise.','Centralisez les responsables, échéances, budgets et avancées.']
 };
+
 let user=null,accessLevel='viewer',records=[],activeModule='overview',editing=null,choosingCreation=false,creationReturnModule='overview',editorReturnToChooser=false;
-function toast(message){const node=$('toast');node.textContent=message;node.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('show'),3300);}
+
+function toast(message){
+  const node=$('toast');
+  node.textContent=message;
+  node.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>node.classList.remove('show'),3300);
+}
+
 async function requestParentSession(){
- if(window.parent===window)return null;
- let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
- if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
- return await new Promise((resolve,reject)=>{
-  const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
-  function receive(event){
-   if(event.source!==window.parent||event.origin!==parentOrigin)return;
-   const data=event.data||{};if(data.nonce!==nonce||data.app!==APP)return;
-   if(data.type==='MU_CENTRAL_APP_SESSION_ERROR'){window.removeEventListener('message',receive);reject(new Error(data.error||'Connexion centrale impossible.'));return;}
-   if(data.type!=='MU_CENTRAL_APP_SESSION_RESPONSE'||!data.session?.access_token||!data.session?.refresh_token)return;
-   window.removeEventListener('message',receive);resolve(data.session);
-  }
-  window.addEventListener('message',receive);
-  window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:APP},parentOrigin);
- });
+  if(window.parent===window)return null;
+  let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
+  if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+  return await new Promise((resolve,reject)=>{
+    const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
+    function receive(event){
+      if(event.source!==window.parent||event.origin!==parentOrigin)return;
+      const data=event.data||{};
+      if(data.nonce!==nonce||data.app!==APP)return;
+      if(data.type==='MU_CENTRAL_APP_SESSION_ERROR'){window.removeEventListener('message',receive);reject(new Error(data.error||'Connexion centrale impossible.'));return;}
+      if(data.type!=='MU_CENTRAL_APP_SESSION_RESPONSE'||!data.session?.access_token||!data.session?.refresh_token)return;
+      window.removeEventListener('message',receive);resolve(data.session);
+    }
+    window.addEventListener('message',receive);
+    window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:APP},parentOrigin);
+  });
 }
+
 async function getSession(){
- const params=new URLSearchParams(location.hash.slice(1));
- const tokenHash=params.get('token_hash'),tokenType=params.get('type');
- let session=null;
- if(tokenHash&&tokenType==='magiclink'){
-  history.replaceState(null,'',location.pathname+location.search);
-  const verified=await supabase.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
-  if(verified.error)throw verified.error;
-  session=verified.data.session;
- }else{
-  const current=await supabase.auth.getSession();
-  if(current.error)throw current.error;
-  session=current.data.session;
- }
- if(!session?.user&&window.parent!==window){
-  const handoff=await requestParentSession();
-  if(handoff?.access_token&&handoff?.refresh_token){
-   const transferred=await supabase.auth.setSession({access_token:handoff.access_token,refresh_token:handoff.refresh_token});
-   if(transferred.error)throw transferred.error;
-   session=transferred.data.session;
+  const params=new URLSearchParams(location.hash.slice(1));
+  const tokenHash=params.get('token_hash'),tokenType=params.get('type');
+  let session=null;
+  if(tokenHash&&tokenType==='magiclink'){
+    history.replaceState(null,'',location.pathname+location.search);
+    const verified=await supabase.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
+    if(verified.error)throw verified.error;
+    session=verified.data.session;
+  }else{
+    const current=await supabase.auth.getSession();
+    if(current.error)throw current.error;
+    session=current.data.session;
   }
- }
- if(!session?.user)return null;
- if(session.user.is_anonymous)throw new Error('Les sessions anonymes ne sont pas autorisées. Ouvrez Univers entreprise depuis votre session Univers.');
- accessLevel='admin';
- return session;
+  if(!session?.user&&window.parent!==window){
+    const handoff=await requestParentSession();
+    if(handoff?.access_token&&handoff?.refresh_token){
+      const transferred=await supabase.auth.setSession({access_token:handoff.access_token,refresh_token:handoff.refresh_token});
+      if(transferred.error)throw transferred.error;
+      session=transferred.data.session;
+    }
+  }
+  if(!session?.user)return null;
+  if(session.user.is_anonymous)throw new Error('Les sessions anonymes ne sont pas autorisées. Ouvrez Univers entreprise depuis votre session Univers.');
+  accessLevel='admin';
+  return session;
 }
+
 let organizationId=null,companyProfileId=null;
+
 window.addEventListener('message',event=>{
- if(event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
- supabase.auth.signOut({scope:'local'}).catch(error=>console.warn('Déconnexion de la session centrale Univers entreprise',error)).finally(()=>{user=null;records=[];location.reload();});
+  if(event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
+  supabase.auth.signOut({scope:'local'}).catch(error=>console.warn('Déconnexion',error)).finally(()=>{user=null;records=[];location.reload();});
 });
+
 async function loadRecords(){
- if(!user||user.is_anonymous)throw new Error('Une session personnelle Univers est obligatoire.');
- const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
- if(orgError)throw orgError;
- if(ownedOrg)organizationId=ownedOrg.id;
- else{
-  const {data:membership,error:membershipError}=await supabase.from('company_memberships').select('organization_id').eq('user_id',user.id).eq('status','active').limit(1).maybeSingle();
-  if(membershipError)throw membershipError;
-  organizationId=membership?.organization_id||null;
- }
- if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Univers.');
- const loadWarnings=[];
- const optionalRead=async(label,query)=>{
-  const result=await query;
-  if(result.error){console.warn('Lecture facultative indisponible ('+label+'):',result.error);loadWarnings.push(label);return {...result,data:null};}
-  return result;
- };
- const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements,contracts,workSchedules,timeEntries]=await Promise.all([
-  supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
-  optionalRead('profil entreprise',supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle()),
-  optionalRead('employés',supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name')),
-  optionalRead('équipes',supabase.from('company_teams').select('*').eq('organization_id',organizationId).order('name')),
-  optionalRead('membres des équipes',supabase.from('company_team_members').select('*').eq('organization_id',organizationId).is('ended_at',null)),
-  optionalRead('congés',supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false})),
-  optionalRead('types de congés',supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true)),
-  optionalRead('périodes de paie',supabase.from('payroll_periods').select('*').eq('organization_id',organizationId).order('period_start',{ascending:false})),
-  optionalRead('bulletins',supabase.from('payroll_statements').select('*').eq('organization_id',organizationId).order('payment_date',{ascending:false})),
-  optionalRead('contrats',supabase.from('employment_contracts').select('*').eq('organization_id',organizationId).order('start_date',{ascending:false})),
-  optionalRead('plannings',supabase.from('work_schedules').select('*').eq('organization_id',organizationId).order('valid_from',{ascending:false})),
-  optionalRead('pointages',supabase.from('time_entries').select('*').eq('organization_id',organizationId).order('work_date',{ascending:false}))
- ]);
- if(legacy.error)throw legacy.error;
- companyProfileId=profile.data?.id||null;
- const normalized=[...(legacy.data||[])];
- if(profile.data){
-  const p=profile.data,settings=p.settings||{};
-  normalized.push({id:p.id,record_key:p.id,module_key:'company',payload:{
-   name:p.trade_name||p.legal_name,legal_form:p.legal_form||'',siret:p.siret||'',vat:p.vat_number||'',
-   email:p.email||'',phone:p.phone||'',website:p.website||'',address:p.address_line1||'',
-   postal_code:p.postal_code||'',city:p.city||'',country:p.country_code||'FR',
-   contact_name:settings.contact_name||'',notes:settings.notes||''
-  }});
- }
- for(const e of employees.data||[]){
-  normalized.push({id:e.id,record_key:e.id,module_key:'employees',payload:{
-   first_name:e.first_name,last_name:e.last_name,birth_date:e.birth_date||'',
-   address:e.address_line1||'',postal_code:e.postal_code||'',city:e.city||'',country:e.country_code||'FR',
-   email:e.work_email||e.personal_email||'',phone:e.work_phone||e.personal_phone||'',
-   job_title:e.job_title||'',team:'',contract_type:'Autre',start_date:e.hire_date||'',
-   contract_end_date:e.termination_date||'',status:({active:'Actif',on_leave:'En congé',suspended:'Suspendu',ended:'Sorti',preboarding:'À venir'})[e.employment_status]||'Actif',
-   notes:e.notes||''
-  }});
- }
- const employeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
- const membersByTeam=new Map();
- for(const membership of teamMembers.data||[]){
-  const employee=employeeById.get(membership.employee_id);
-  if(employee){const names=membersByTeam.get(membership.team_id)||[];names.push(employee.first_name+' '+employee.last_name);membersByTeam.set(membership.team_id,names);}
- }
- for(const t of teams.data||[]){
-  const manager=employeeById.get(t.manager_employee_id);
-  normalized.push({id:t.id,record_key:t.id,module_key:'teams',payload:{
-   name:t.name,manager:manager?[manager.first_name,manager.last_name].join(' '):'',
-   members:(membersByTeam.get(t.id)||[]).join(', '),responsibilities:t.description||'',notes:''
-  }});
- }
- for(const employeeRecord of normalized.filter(row=>row.module_key==='employees')){
-  const employeeId=employeeRecord.id;
-  const teamNames=(teams.data||[]).filter(team=>(teamMembers.data||[]).some(link=>link.team_id===team.id&&link.employee_id===employeeId)).map(team=>team.name);
-  employeeRecord.payload.team=teamNames.join(', ');
- }
- const relatedEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
- for(const contract of contracts.data||[]){
-  const employee=relatedEmployeeById.get(contract.employee_id);
-  normalized.push({id:contract.id,record_key:contract.id,module_key:'contracts',payload:{
-   employee:employee?[employee.first_name,employee.last_name].join(' '):'',contract_type:contract.contract_type,
-   start_date:contract.start_date,end_date:contract.end_date||'',trial_period_end:contract.trial_period_end||'',
-   weekly_hours:contract.weekly_hours??'',work_time_type:contract.work_time_type||'',job_title:contract.job_title||'',
-   classification:contract.classification||'',gross_monthly_salary:contract.gross_monthly_salary??'',
-   currency:contract.currency||'EUR',status:contract.status,signed_at:contract.signed_at||'',
-   document_ref:contract.metadata?.document_ref||'',notes:contract.metadata?.notes||''
-  }});
- }
- for(const schedule of workSchedules.data||[]){
-  const employee=relatedEmployeeById.get(schedule.employee_id),meta=schedule.schedule||{};
-  normalized.push({id:schedule.id,record_key:schedule.id,module_key:'planning',payload:{
-   name:meta.name||'Planning de travail',team:meta.team||'',employee:employee?[employee.first_name,employee.last_name].join(' '):'',
-   start_date:schedule.valid_from,end_date:schedule.valid_until||'',weekly_hours:schedule.weekly_hours??'',
-   schedule:meta.details||'',status:meta.status||'Publié',notes:meta.notes||''
-  }});
- }
- for(const entry of timeEntries.data||[]){
-  const employee=relatedEmployeeById.get(entry.employee_id);
-  const localTime=value=>value?new Date(value).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
-  normalized.push({id:entry.id,record_key:entry.id,module_key:'time',payload:{
-   employee:employee?[employee.first_name,employee.last_name].join(' '):'',work_date:entry.work_date,
-   start_time:localTime(entry.started_at),end_time:localTime(entry.ended_at),break_minutes:entry.break_minutes,
-   entry_type:({work:'Travail',overtime:'Heures supplémentaires',absence:'Absence',travel:'Déplacement',training:'Formation'})[entry.entry_type]||'Travail',
-   status:({draft:'Brouillon',submitted:'Soumis',approved:'Validé',rejected:'Refusé'})[entry.status]||'Brouillon',notes:entry.note||''
-  }});
- }
- const payrollEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
- const payrollPeriodById=new Map((payrollPeriods.data||[]).map(p=>[p.id,p]));
- for(const statement of payrollStatements.data||[]){
-  const employee=payrollEmployeeById.get(statement.employee_id);
-  const period=payrollPeriodById.get(statement.payroll_period_id);
-  normalized.push({id:statement.id,record_key:statement.id,module_key:'payroll',payload:{
-   employee:employee?[employee.first_name,employee.last_name].join(' '):'',
-   period:period?.period_start?.slice(0,7)||'',
-   country:statement.country_code||'FR',currency:statement.currency||'EUR',
-   convention:statement.collective_agreement||'',gross_salary:statement.gross_amount??'',
-   net_social:statement.social_net_amount??'',net_taxable:statement.taxable_net_amount??'',
-   net_before_tax:statement.net_before_tax??'',withholding_rate:statement.withholding_rate??'',
-   withholding_amount:statement.withholding_amount??'',net_salary:statement.net_paid??'',
-   employer_total:statement.employer_total??'',payment_date:statement.payment_date||'',
-   provider:statement.provider||'',status:({'preparing':'À préparer','to_review':'Variables à contrôler','sent_to_provider':'Transmis au prestataire','received':'Bulletin reçu','distributed':'Distribué','closed':'Clôturé'})[statement.status]||'À préparer',
-   document_ref:statement.document_reference||statement.provider_reference||'',notes:statement.notes||''
-  }});
- }
- const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
- for(const request of leaveRequests.data||[]){
-  const employee=employeeById.get(request.employee_id),type=leaveTypeById.get(request.leave_type_id);
-  normalized.push({id:request.id,record_key:request.id,module_key:'leave',payload:{
-   employee:employee?[employee.first_name,employee.last_name].join(' '):'',
-   type:type?.name||'Autre',start_date:request.start_date,end_date:request.end_date,
-   days:Number(request.requested_days),status:({pending:'À valider',approved:'Acceptée',rejected:'Refusée',cancelled:'Annulée'})[request.status]||'À valider',
-   notes:request.employee_comment||''
-  }});
- }
- records=normalized.sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
- updateStats();
- if(loadWarnings.length)toast('Certaines rubriques ne sont pas disponibles pour le moment : '+loadWarnings.join(', ')+'. Les autres données restent accessibles.');
+  if(!user||user.is_anonymous)throw new Error('Une session personnelle Univers est obligatoire.');
+  const {data:ownedOrg,error:orgError}=await supabase.from('organizations').select('id,name').eq('owner_id',user.id).limit(1).maybeSingle();
+  if(orgError)throw orgError;
+  if(ownedOrg)organizationId=ownedOrg.id;
+  else{
+    const {data:membership,error:membershipError}=await supabase.from('company_memberships').select('organization_id').eq('user_id',user.id).eq('status','active').limit(1).maybeSingle();
+    if(membershipError)throw membershipError;
+    organizationId=membership?.organization_id||null;
+  }
+  if(!organizationId)throw new Error('Aucune entreprise ne vous est attribuée dans Univers.');
+  const loadWarnings=[];
+  const optionalRead=async(label,query)=>{
+    const result=await query;
+    if(result.error){console.warn('Lecture facultative ('+label+'):',result.error);loadWarnings.push(label);return {...result,data:null};}
+    return result;
+  };
+  const [legacy,profile,employees,teams,teamMembers,leaveRequests,leaveTypes,payrollPeriods,payrollStatements,contracts,workSchedules,timeEntries]=await Promise.all([
+    supabase.from('app_records').select('id,module_key,record_key,payload,created_at,updated_at').eq('owner_id',user.id).eq('app_slug',APP).order('updated_at',{ascending:false}).limit(3000),
+    optionalRead('profil entreprise',supabase.from('company_profiles').select('*').eq('organization_id',organizationId).limit(1).maybeSingle()),
+    optionalRead('employés',supabase.from('employees').select('*').eq('organization_id',organizationId).order('last_name')),
+    optionalRead('équipes',supabase.from('company_teams').select('*').eq('organization_id',organizationId).order('name')),
+    optionalRead('membres des équipes',supabase.from('company_team_members').select('*').eq('organization_id',organizationId).is('ended_at',null)),
+    optionalRead('congés',supabase.from('leave_requests').select('*').eq('organization_id',organizationId).order('created_at',{ascending:false})),
+    optionalRead('types de congés',supabase.from('leave_types').select('*').eq('organization_id',organizationId).eq('is_active',true)),
+    optionalRead('périodes de paie',supabase.from('payroll_periods').select('*').eq('organization_id',organizationId).order('period_start',{ascending:false})),
+    optionalRead('bulletins',supabase.from('payroll_statements').select('*').eq('organization_id',organizationId).order('payment_date',{ascending:false})),
+    optionalRead('contrats',supabase.from('employment_contracts').select('*').eq('organization_id',organizationId).order('start_date',{ascending:false})),
+    optionalRead('plannings',supabase.from('work_schedules').select('*').eq('organization_id',organizationId).order('valid_from',{ascending:false})),
+    optionalRead('pointages',supabase.from('time_entries').select('*').eq('organization_id',organizationId).order('work_date',{ascending:false}))
+  ]);
+  if(legacy.error)throw legacy.error;
+  companyProfileId=profile.data?.id||null;
+  const normalized=[...(legacy.data||[])];
+  if(profile.data){
+    const p=profile.data,settings=p.settings||{};
+    normalized.push({id:p.id,record_key:p.id,module_key:'company',payload:{
+      name:p.trade_name||p.legal_name,legal_form:p.legal_form||'',siret:p.siret||'',vat:p.vat_number||'',
+      email:p.email||'',phone:p.phone||'',website:p.website||'',address:p.address_line1||'',
+      postal_code:p.postal_code||'',city:p.city||'',country:p.country_code||'FR',
+      contact_name:settings.contact_name||'',notes:settings.notes||''
+    }});
+  }
+  for(const e of employees.data||[]){
+    normalized.push({id:e.id,record_key:e.id,module_key:'employees',payload:{
+      first_name:e.first_name,last_name:e.last_name,birth_date:e.birth_date||'',
+      address:e.address_line1||'',postal_code:e.postal_code||'',city:e.city||'',country:e.country_code||'FR',
+      email:e.work_email||e.personal_email||'',phone:e.work_phone||e.personal_phone||'',
+      job_title:e.job_title||'',team:'',contract_type:'Autre',start_date:e.hire_date||'',
+      contract_end_date:e.termination_date||'',status:({active:'Actif',on_leave:'En congé',suspended:'Suspendu',ended:'Sorti',preboarding:'À venir'})[e.employment_status]||'Actif',
+      notes:e.notes||''
+    }});
+  }
+  const employeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+  const membersByTeam=new Map();
+  for(const membership of teamMembers.data||[]){
+    const employee=employeeById.get(membership.employee_id);
+    if(employee){const names=membersByTeam.get(membership.team_id)||[];names.push(employee.first_name+' '+employee.last_name);membersByTeam.set(membership.team_id,names);}
+  }
+  for(const t of teams.data||[]){
+    const manager=employeeById.get(t.manager_employee_id);
+    normalized.push({id:t.id,record_key:t.id,module_key:'teams',payload:{
+      name:t.name,manager:manager?[manager.first_name,manager.last_name].join(' '):'',
+      members:(membersByTeam.get(t.id)||[]).join(', '),responsibilities:t.description||'',notes:''
+    }});
+  }
+  for(const employeeRecord of normalized.filter(row=>row.module_key==='employees')){
+    const employeeId=employeeRecord.id;
+    const teamNames=(teams.data||[]).filter(team=>(teamMembers.data||[]).some(link=>link.team_id===team.id&&link.employee_id===employeeId)).map(team=>team.name);
+    employeeRecord.payload.team=teamNames.join(', ');
+  }
+  const relatedEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+  for(const contract of contracts.data||[]){
+    const employee=relatedEmployeeById.get(contract.employee_id);
+    normalized.push({id:contract.id,record_key:contract.id,module_key:'contracts',payload:{
+      employee:employee?[employee.first_name,employee.last_name].join(' '):'',contract_type:contract.contract_type,
+      start_date:contract.start_date,end_date:contract.end_date||'',trial_period_end:contract.trial_period_end||'',
+      weekly_hours:contract.weekly_hours??'',work_time_type:contract.work_time_type||'',job_title:contract.job_title||'',
+      classification:contract.classification||'',gross_monthly_salary:contract.gross_monthly_salary??'',
+      currency:contract.currency||'EUR',status:contract.status,signed_at:contract.signed_at||'',
+      document_ref:contract.metadata?.document_ref||'',notes:contract.metadata?.notes||''
+    }});
+  }
+  for(const schedule of workSchedules.data||[]){
+    const employee=relatedEmployeeById.get(schedule.employee_id),meta=schedule.schedule||{};
+    normalized.push({id:schedule.id,record_key:schedule.id,module_key:'planning',payload:{
+      name:meta.name||'Planning de travail',team:meta.team||'',employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+      start_date:schedule.valid_from,end_date:schedule.valid_until||'',weekly_hours:schedule.weekly_hours??'',
+      schedule:meta.details||'',status:meta.status||'Publié',notes:meta.notes||''
+    }});
+  }
+  for(const entry of timeEntries.data||[]){
+    const employee=relatedEmployeeById.get(entry.employee_id);
+    const localTime=value=>value?new Date(value).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
+    normalized.push({id:entry.id,record_key:entry.id,module_key:'time',payload:{
+      employee:employee?[employee.first_name,employee.last_name].join(' '):'',work_date:entry.work_date,
+      start_time:localTime(entry.started_at),end_time:localTime(entry.ended_at),break_minutes:entry.break_minutes,
+      entry_type:({work:'Travail',overtime:'Heures supplémentaires',absence:'Absence',travel:'Déplacement',training:'Formation'})[entry.entry_type]||'Travail',
+      status:({draft:'Brouillon',submitted:'Soumis',approved:'Validé',rejected:'Refusé'})[entry.status]||'Brouillon',notes:entry.note||''
+    }});
+  }
+  const payrollEmployeeById=new Map((employees.data||[]).map(e=>[e.id,e]));
+  const payrollPeriodById=new Map((payrollPeriods.data||[]).map(p=>[p.id,p]));
+  for(const statement of payrollStatements.data||[]){
+    const employee=payrollEmployeeById.get(statement.employee_id);
+    const period=payrollPeriodById.get(statement.payroll_period_id);
+    normalized.push({id:statement.id,record_key:statement.id,module_key:'payroll',payload:{
+      employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+      period:period?.period_start?.slice(0,7)||'',
+      country:statement.country_code||'FR',currency:statement.currency||'EUR',
+      convention:statement.collective_agreement||'',gross_salary:statement.gross_amount??'',
+      net_social:statement.social_net_amount??'',net_taxable:statement.taxable_net_amount??'',
+      net_before_tax:statement.net_before_tax??'',withholding_rate:statement.withholding_rate??'',
+      withholding_amount:statement.withholding_amount??'',net_salary:statement.net_paid??'',
+      employer_total:statement.employer_total??'',payment_date:statement.payment_date||'',
+      provider:statement.provider||'',status:({'preparing':'À préparer','to_review':'Variables à contrôler','sent_to_provider':'Transmis au prestataire','received':'Bulletin reçu','distributed':'Distribué','closed':'Clôturé'})[statement.status]||'À préparer',
+      document_ref:statement.document_reference||statement.provider_reference||'',notes:statement.notes||''
+    }});
+  }
+  const leaveTypeById=new Map((leaveTypes.data||[]).map(t=>[t.id,t]));
+  for(const request of leaveRequests.data||[]){
+    const employee=employeeById.get(request.employee_id),type=leaveTypeById.get(request.leave_type_id);
+    normalized.push({id:request.id,record_key:request.id,module_key:'leave',payload:{
+      employee:employee?[employee.first_name,employee.last_name].join(' '):'',
+      type:type?.name||'Autre',start_date:request.start_date,end_date:request.end_date,
+      days:Number(request.requested_days),status:({pending:'À valider',approved:'Acceptée',rejected:'Refusée',cancelled:'Annulée'})[request.status]||'À valider',
+      notes:request.employee_comment||''
+    }});
+  }
+  records=normalized.sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||'')));
+  updateStats();
+  if(loadWarnings.length)toast('Certaines rubriques indisponibles : '+loadWarnings.join(', '));
 }
+
 function primaryRowsFor(module){return records.filter(row=>row.module_key===module);}
 function rowsFor(module){return records.filter(row=>row.module_key===module||(Array.isArray(row.payload?.categories)&&row.payload.categories.includes(module)));}
+
 function updateStats(){
- $('statEmployees').textContent=String(primaryRowsFor('employees').filter(r=>!['Sorti','Fin de contrat'].includes(r.payload.status||'Actif')).length);
- $('statTeams').textContent=String(primaryRowsFor('teams').length);
- $('statRequests').textContent=String(primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length);
- $('statLeave').textContent=String(primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length);
+  const set=(id,val)=>{const el=$(id);if(el)el.textContent=String(val);};
+  set('statEmployees',primaryRowsFor('employees').filter(r=>!['Sorti','Fin de contrat'].includes(r.payload.status||'Actif')).length);
+  set('statTeams',primaryRowsFor('teams').length);
+  set('statRequests',primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length);
+  set('statLeave',primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length);
 }
+
 function formatValue(value,key){
- if(value===null||value===undefined||value==='')return '—';
- if(key==='gross_salary'||key==='net_salary')return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(value)||0);
- return String(value);
+  if(value===null||value===undefined||value==='')return '—';
+  if(key==='gross_salary'||key==='net_salary')return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(value)||0);
+  return String(value);
 }
+
 function emptyState(title,description){
- return '<div class="empty"><b>'+esc(title)+'</b>'+esc(description)+'</div>';
+  return '<div class="empty"><b>'+esc(title)+'</b><p>'+esc(description)+'</p></div>';
 }
+
 function renderOverview(){
- const company=primaryRowsFor('company')[0]?.payload||{};
- const employeeCount=primaryRowsFor('employees').filter(r=>!['Sorti','Fin de contrat'].includes(r.payload.status||'Actif')).length;
- const pending=primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length;
- const pendingLeave=primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
- const cards=[
-  ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
-  ['♙','Employés',employeeCount+' dossier(s) salarié(s)','employees'],
-  ['▤','Contrats de travail',primaryRowsFor('contracts').length+' contrat(s)','contracts'],
-  ['♧','Équipes et fonctions',primaryRowsFor('teams').length+' équipe(s) enregistrée(s)','teams'],
-  ['▤','Courriers et documents',primaryRowsFor('letters').length+' élément(s) suivi(s)','letters'],
-  ['✉','Demandes',pending+' demande(s) à traiter','requests'],
-  ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
-  ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s) de paie','payroll'],
-  ['§','LEGISLATION','Droit, accords d’entreprise et conventions collectives','legislation'],
-  ['§','Lexique juridique','Référentiel France, Europe et international','lexicon'],
-  ['↔','Communications',primaryRowsFor('messages').length+' échange(s) suivi(s)','messages'],
-  ['▦','Plannings et horaires',primaryRowsFor('planning').length+' planning(s)','planning'],
-  ['◷','Temps et pointage',primaryRowsFor('time').length+' relevé(s) horaire(s)','time'],
-  ['€','Frais professionnels',primaryRowsFor('expenses').length+' note(s) de frais','expenses'],
-  ['▣','Fournisseurs et achats',primaryRowsFor('suppliers').length+' fournisseur(s)','suppliers'],
-  ['▤','Budgets et dépenses',primaryRowsFor('budgets').length+' budget(s)','budgets'],
-  ['♙','Recrutement',primaryRowsFor('recruitment').length+' candidature(s)','recruitment'],
-  ['◆','Formations',primaryRowsFor('training').length+' formation(s)','training'],
-  ['★','Entretiens et évolution',primaryRowsFor('performance').length+' suivi(s)','performance'],
-  ['⌘','Projets et activités',primaryRowsFor('projects').length+' projet(s)','projects']
- ];
- $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" type="button" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div><div class="notice warning"><strong>Rappel :</strong> les dossiers créés en accès direct sont enregistrés dans l’espace anonyme de ce navigateur. Ils ne sont pas rattachés à un compte personnel. L’ouverture des accès individuels aux employés et l’envoi direct de messages nécessitent la configuration de leurs comptes et permissions centrales.</div>';
+  const company=primaryRowsFor('company')[0]?.payload||{};
+  const employeeCount=primaryRowsFor('employees').filter(r=>!['Sorti','Fin de contrat'].includes(r.payload.status||'Actif')).length;
+  const pending=primaryRowsFor('requests').filter(r=>['Nouvelle','En cours','En attente'].includes(r.payload.status)).length;
+  const pendingLeave=primaryRowsFor('leave').filter(r=>(r.payload.status||'À valider')==='À valider').length;
+  const cards=[
+    ['▣','Identité de l’entreprise','Coordonnées et informations administratives','company'],
+    ['♙','Employés',employeeCount+' dossier(s) salarié(s)','employees'],
+    ['▤','Contrats de travail',primaryRowsFor('contracts').length+' contrat(s)','contracts'],
+    ['♧','Équipes et fonctions',primaryRowsFor('teams').length+' équipe(s)','teams'],
+    ['▤','Courriers et documents',primaryRowsFor('letters').length+' élément(s)','letters'],
+    ['✉','Demandes',pending+' demande(s) à traiter','requests'],
+    ['◷','Congés et absences',pendingLeave+' demande(s) en attente','leave'],
+    ['€','Salaires et bulletins',primaryRowsFor('payroll').length+' période(s)','payroll'],
+    ['§','LEGISLATION','Droit, accords et conventions','legislation'],
+    ['§','Lexique juridique','Référentiel France, Europe, international','lexicon'],
+    ['↔','Communications',primaryRowsFor('messages').length+' échange(s)','messages'],
+    ['▦','Plannings et horaires',primaryRowsFor('planning').length+' planning(s)','planning'],
+    ['◷','Temps et pointage',primaryRowsFor('time').length+' relevé(s)','time'],
+    ['€','Frais professionnels',primaryRowsFor('expenses').length+' note(s)','expenses'],
+    ['▣','Fournisseurs et achats',primaryRowsFor('suppliers').length+' fournisseur(s)','suppliers'],
+    ['▤','Budgets et dépenses',primaryRowsFor('budgets').length+' budget(s)','budgets'],
+    ['♙','Recrutement',primaryRowsFor('recruitment').length+' candidature(s)','recruitment'],
+    ['◆','Formations',primaryRowsFor('training').length+' formation(s)','training'],
+    ['★','Entretiens et évolution',primaryRowsFor('performance').length+' suivi(s)','performance'],
+    ['⌘','Projets et activités',primaryRowsFor('projects').length+' projet(s)','projects']
+  ];
+  $('content').innerHTML='<div class="panel-head"><div><h3>Vue d’ensemble</h3><p>'+esc(company.name||'Complétez la fiche de votre entreprise pour commencer.')+'</p></div><span class="tag">Espace centralisé</span></div><div class="cards">'+cards.map(c=>'<button class="module-card" type="button" data-go="'+c[3]+'"><div style="font-size:22px;color:var(--cyan);margin-bottom:7px">'+c[0]+'</div><h4>'+c[1]+'</h4><p>'+esc(c[2])+'</p></button>').join('')+'</div>';
 }
+
 function canEdit(){return !!user&&!user.is_anonymous&&(accessLevel==='admin'||accessLevel==='user');}
+
 const payrollLexicon=[
- {term:'Bulletin de paie / Payslip',area:'France',meaning:'Document remis au salarié qui détaille la rémunération de la période, les cotisations et contributions, les retenues, les montants nets et les informations obligatoires.',point:'En France, les mentions sont encadrées notamment par les articles R.3243-1 et suivants du Code du travail. Le modèle dépend de la situation et des textes applicables.',source:'Code du travail — bulletin de paie',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
- {term:'Salaire brut / Gross pay',area:'France & international',meaning:'Rémunération avant déduction des cotisations salariales et, selon les systèmes, des retenues fiscales.',point:'Ne pas confondre salaire brut contractuel, assiette de cotisations et coût employeur.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
- {term:'Net à payer avant impôt',area:'France',meaning:'Montant net résultant des éléments de paie après les cotisations et contributions salariales, avant déduction du prélèvement à la source.',point:'Il se distingue du net effectivement versé après retenue à la source.',source:'Code du travail — bulletin de paie',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
- {term:'Net à payer / Net pay',area:'France & international',meaning:'Somme effectivement due au salarié pour la période après les retenues applicables.',point:'La définition précise et les retenues dépendent du régime fiscal et social de la juridiction.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
- {term:'Montant net social',area:'France',meaning:'Montant de référence destiné notamment à faciliter la déclaration des ressources pour certaines prestations sociales.',point:'Ce montant obéit à des règles de calcul spécifiques ; il ne correspond ni au net imposable ni nécessairement au net versé.',source:'Service-Public — bulletin de paie',url:'https://www.service-public.fr/particuliers/vosdroits/F2308'},
- {term:'Net imposable / Taxable income',area:'France',meaning:'Montant de rémunération retenu pour le calcul de l’impôt sur le revenu selon les règles fiscales applicables.',point:'Il peut différer du net à payer et du montant net social. Le prélèvement à la source est calculé à partir du revenu imposable.',source:'Direction générale des Finances publiques',url:'https://www.impots.gouv.fr/calcul-du-prelevement-la-source-2018'},
- {term:'Prélèvement à la source (PAS) / Withholding tax',area:'France',meaning:'Retenue de l’impôt sur le revenu opérée directement sur le revenu versé au salarié par le collecteur, selon le taux transmis par l’administration fiscale.',point:'Le taux peut être personnalisé, individualisé ou neutre selon la situation. Le collecteur applique les informations reçues.',source:'Direction générale des Finances publiques',url:'https://www.impots.gouv.fr/calcul-du-prelevement-la-source-2018'},
- {term:'Assiette de cotisation / Contribution base',area:'France & international',meaning:'Élément ou montant servant de base au calcul d’une cotisation, contribution ou taxe.',point:'Chaque prélèvement peut avoir une assiette, des exclusions, un plafond et une période propres.',source:'Urssaf',url:'https://www.urssaf.fr/'},
- {term:'Cotisation salariale / Employee contribution',area:'France & international',meaning:'Prélèvement social mis à la charge du salarié et déduit de sa rémunération selon les règles applicables.',point:'Les taux, assiettes et exonérations varient selon le pays, le statut et la période.',source:'Urssaf',url:'https://www.urssaf.fr/'},
- {term:'Cotisation patronale / Employer contribution',area:'France & international',meaning:'Cotisation ou contribution due par l’employeur au titre de l’emploi et de la rémunération.',point:'Elle entre dans le coût employeur mais n’est pas une retenue sur le net du salarié.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
- {term:'CSG et CRDS',area:'France',meaning:'Contributions sociales françaises portant sur une partie des revenus d’activité et de remplacement, selon des assiettes et règles spécifiques.',point:'Leur traitement dépend de la nature du revenu et des règles en vigueur à la date de paie.',source:'Urssaf',url:'https://www.urssaf.fr/'},
- {term:'DSN — Déclaration sociale nominative',area:'France',meaning:'Déclaration sociale dématérialisée périodique produite à partir des données de paie et des événements concernant les salariés.',point:'La DSN est un flux déclaratif réglementé. Une simple exportation de tableau ne constitue pas une DSN conforme.',source:'Net-entreprises',url:'https://www.net-entreprises.fr/'},
- {term:'Plafond de la Sécurité sociale (PASS)',area:'France',meaning:'Valeur de référence utilisée pour déterminer certaines assiettes ou limites de cotisations et prestations.',point:'Le montant évolue et doit être daté dans le paramétrage de paie.',source:'Urssaf',url:'https://www.urssaf.fr/'},
- {term:'SMIC',area:'France',meaning:'Salaire minimum interprofessionnel de croissance, minimum légal de rémunération applicable selon les règles françaises.',point:'Le contrôle doit tenir compte de la durée du travail, des éléments retenus et des règles particulières applicables.',source:'Service-Public',url:'https://www.service-public.fr/'},
- {term:'Heures supplémentaires / Overtime',area:'France & international',meaning:'Heures effectuées au-delà de la durée de travail de référence selon la loi, l’accord collectif ou le contrat applicable.',point:'Les seuils, majorations, contingents et repos compensateurs sont juridictionnels et peuvent dépendre d’accords collectifs.',source:'OIT — Glossary of industrial relations',url:'https://www.ilo.org/media/309421/download'},
- {term:'Heures complémentaires',area:'France',meaning:'Heures effectuées au-delà de la durée contractuelle par un salarié à temps partiel, dans les limites et conditions légales ou conventionnelles.',point:'À distinguer des heures supplémentaires d’un salarié à temps complet.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/'},
- {term:'Convention collective / Collective agreement',area:'France & international',meaning:'Accord négocié entre organisations représentatives qui fixe des règles applicables à un secteur, une entreprise ou une catégorie de travailleurs.',point:'En France, l’identification de la convention et de la classification peut avoir des effets directs sur les minima, primes et conditions de travail.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/'},
- {term:'Classification et coefficient',area:'France',meaning:'Positionnement du salarié dans la grille conventionnelle ou statutaire, selon les fonctions, compétences et responsabilités.',point:'Ne pas déduire automatiquement la classification du seul intitulé du poste.',source:'Code du travail — article R.3243-1',url:'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048841718/2026-01-23'},
- {term:'Congés payés / Paid annual leave',area:'France & international',meaning:'Périodes de repos rémunérées acquises et prises selon les règles du droit applicable.',point:'Les droits, périodes d’acquisition, décompte et indemnisation varient entre pays et parfois selon les accords collectifs.',source:'Directive européenne 2003/88/CE',url:'https://eur-lex.europa.eu/eli/dir/2003/88/oj'},
- {term:'Indemnité compensatrice de congés payés',area:'France',meaning:'Somme versée lorsque des congés acquis n’ont pas pu être pris et doivent être indemnisés, notamment à la rupture du contrat.',point:'Le calcul répond à des méthodes légales spécifiques ; il ne doit pas être estimé par un taux générique.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/
+  {term:'Bulletin de paie / Payslip',area:'France',meaning:'Document remis au salarié qui détaille la rémunération, les cotisations et retenues.',point:'En France, les mentions sont encadrées par les articles R.3243-1 et suivants du Code du travail.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000018487280/'},
+  {term:'Salaire brut / Gross pay',area:'France & international',meaning:'Rémunération avant déduction des cotisations salariales et retenues fiscales.',point:'Ne pas confondre brut contractuel, assiette de cotisations et coût employeur.',source:'OIT',url:'https://www.ilo.org/media/309421/download'},
+  {term:'Net à payer avant impôt',area:'France',meaning:'Montant net après cotisations salariales, avant déduction du prélèvement à la source.',point:'Se distingue du net effectivement versé après retenue à la source.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/'},
+  {term:'Net imposable / Taxable income',area:'France',meaning:'Montant de rémunération retenu pour le calcul de l’impôt sur le revenu.',point:'Peut différer du net à payer et du montant net social.',source:'DGFIP',url:'https://www.impots.gouv.fr/'},
+  {term:'Prélèvement à la source (PAS)',area:'France',meaning:'Retenue de l’impôt sur le revenu opérée directement sur le revenu versé, selon le taux transmis par l’administration fiscale.',point:'Le taux peut être personnalisé, individualisé ou neutre.',source:'DGFIP',url:'https://www.impots.gouv.fr/'},
+  {term:'Assiette de cotisation',area:'France & international',meaning:'Élément ou montant servant de base au calcul d’une cotisation, contribution ou taxe.',point:'Chaque prélèvement peut avoir une assiette, des exclusions, un plafond et une période propres.',source:'Urssaf',url:'https://www.urssaf.fr/'},
+  {term:'Cotisation salariale / patronale',area:'France',meaning:'Prélèvements sociaux à la charge du salarié ou de l’employeur.',point:'La cotisation patronale entre dans le coût employeur, la salariale est déduite du net.',source:'Urssaf',url:'https://www.urssaf.fr/'},
+  {term:'DSN — Déclaration sociale nominative',area:'France',meaning:'Déclaration sociale dématérialisée périodique produite à partir des données de paie.',point:'Une simple exportation de tableau ne constitue pas une DSN conforme.',source:'Net-entreprises',url:'https://www.net-entreprises.fr/'},
+  {term:'SMIC',area:'France',meaning:'Salaire minimum interprofessionnel de croissance.',point:'Le contrôle tient compte de la durée du travail et des éléments retenus.',source:'Service-Public',url:'https://www.service-public.fr/'},
+  {term:'Heures supplémentaires / Overtime',area:'France & international',meaning:'Heures effectuées au-delà de la durée de travail de référence.',point:'Seuils, majorations, contingents et repos compensateurs dépendent de la loi et des accords.',source:'OIT',url:'https://www.ilo.org/'},
+  {term:'Convention collective',area:'France',meaning:'Accord négocié qui fixe des règles applicables à un secteur, une entreprise ou une catégorie.',point:'L’identification de la convention et de la classification peut avoir des effets directs sur les minima et primes.',source:'Code du travail',url:'https://www.legifrance.gouv.fr/'},
+  {term:'Congés payés / Paid annual leave',area:'France & international',meaning:'Périodes de repos rémunérées acquises et prises selon les règles applicables.',point:'Droits, périodes d’acquisition, décompte et indemnisation varient entre pays et accords.',source:'Directive 2003/88/CE',url:'https://eur-lex.europa.eu/eli/dir/2003/88/oj'}
+];
+
+function renderLexicon(){
+  const entries=payrollLexicon.map(item=>'<article class="module-card" data-lexicon-entry><div class="eyebrow">'+esc(item.area)+'</div><h4>'+esc(item.term)+'</h4><p>'+esc(item.meaning)+'</p><div class="notice">'+esc(item.point)+'</div><p style="margin-top:8px"><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source)+' ↗</a></p></article>').join('');
+  $('content').innerHTML='<div class="panel-head"><div><h3>Lexique juridique et social</h3><p>Notions de paie, droit du travail et protection sociale.</p></div><span class="tag">'+payrollLexicon.length+' notions</span></div><div class="toolbar"><input class="field" id="lexiconSearch" placeholder="Rechercher un terme, une notion…"></div><div class="cards">'+entries+'</div>';
+}
+
+function renderLegislation(){
+  const items=rowsFor('legislation');
+  const rows=items.length?renderTable('legislation',items):emptyState('Aucun texte ou accord enregistré.','Ajoutez la convention collective applicable et les accords d’entreprise pour constituer votre référentiel.');
+  $('content').innerHTML='<div class="panel-head"><div><h3>LEGISLATION</h3><p>Le référentiel central des règles qui encadrent l’entreprise.</p></div><span class="tag">'+items.length+' texte(s)</span></div><div class="notice"><strong>Objectif :</strong> identifier, conserver et comparer les textes applicables à chaque sujet RH et paie.</div><div class="notice warning"><strong>Attention :</strong> un accord d’entreprise ne prime pas sur toute la loi. L’ordre public légal reste applicable.</div>'+rows;
+}
+
+function renderModule(module){
+  activeModule=module;
+  const def=definitions[module];if(!def)return renderOverview();
+  const items=rowsFor(module);
+  $('content').innerHTML='<div class="panel-head"><div><h3>'+esc(def.title)+'</h3><p>'+esc(def.intro)+'</p></div>'+(canEdit()?'<span class="tag">Création depuis la colonne de gauche</span>':'<span class="tag">Lecture seule</span>')+'</div>'+(
+    def.single?renderCompany(items.find(row=>row.module_key===module)):renderTable(module,items)
+  );
+}
+
+function renderCompany(row){
+  const p=row?.payload||{};
+  if(!row)return emptyState('Votre fiche entreprise n’est pas encore renseignée.','Utilisez « + Ajouter » dans la colonne de gauche pour créer la fiche.');
+  const fields=definitions.company.fields;
+  return '<div class="cards">'+fields.filter(f=>p[f[0]]).map(f=>'<article class="module-card"><p>'+esc(f[1])+'</p><h4>'+esc(p[f[0]])+'</h4></article>').join('')+'</div><div class="notice">'+esc(p.notes||'Fiche entreprise enregistrée.')+'</div><div style="margin-top:14px">'+(canEdit()?'<button class="btn primary" data-edit="company" data-key="'+esc(row.record_key)+'">Modifier la fiche</button>':'')+'</div>';
+}
+
+function renderTable(module,items){
+  const def=definitions[module],cols=def.columns;
+  if(!items.length)return emptyState('Aucun élément enregistré.','Ajoutez votre premier élément pour commencer à organiser cette rubrique.');
+  const headings=cols.map(key=>'<th>'+esc(def.fields.find(f=>f[0]===key)?.[1]||key)+'</th>').join('');
+  const rows=items.map(row=>{
+    const p=row.payload||{},source=row.module_key;
+    const fallback=p.name||[p.first_name,p.last_name].filter(Boolean).join(' ')||p.title||p.subject||p.employee||p.period||'Fiche liée';
+    return '<tr>'+cols.map((key,index)=>'<td>'+esc(formatValue(p[key]||(index===0?fallback:''),key))+'</td>').join('')+'<td><div class="row-actions">'+(canEdit()?'<button class="btn small" data-edit="'+esc(source)+'" data-key="'+esc(row.record_key)+'">Modifier</button>':'<span class="tag">Lecture seule</span>')+(canEdit()?'<button class="btn small danger" data-delete="'+esc(source)+'" data-key="'+esc(row.record_key)+'">Supprimer</button>':'')+'</div></td></tr>';
+  }).join('');
+  return '<div class="toolbar"><input class="field" id="tableSearch" placeholder="Rechercher dans cette rubrique…"><span class="tag">'+items.length+' élément(s)</span></div><div class="table-wrap"><table><thead><tr>'+headings+'<th style="text-align:right">Actions</th></tr></thead><tbody id="tableRows">'+rows+'</tbody></table></div>';
+}
+
+function openEditor(module,record){
+  if(!canEdit()){toast('Votre niveau d’accès ne permet pas de modifier.');return;}
+  if(module==='overview'){openCreationChooser();return;}
+  const cameFromChooser=choosingCreation;
+  const def=definitions[module];
+  if(def?.single&&!record){record=primaryRowsFor(module)[0]||null;}
+  editorReturnToChooser=cameFromChooser;
+  choosingCreation=false;
+  activeModule=module;
+  editing={module,record:record||null};
+  render();
+}
+
+function openCreationChooser(){
+  if(!canEdit()){toast('Votre niveau d’accès ne permet pas de créer.');return;}
+  clearTimeout(autoSaveTimer);
+  creationReturnModule=activeModule;
+  editorReturnToChooser=false;
+  choosingCreation=true;
+  editing=null;
+  render();
+}
+
+function renderCreationChooser(){
+  const items=Object.entries(definitions).map(([key,def])=>({key,title:def.title,description:def.intro}));
+  $('content').innerHTML='<div class="editor-page"><div class="editor-page-head"><div><div class="eyebrow">Nouvelle création</div><h3>Que souhaitez-vous ajouter ?</h3><p style="margin:4px 0 0;font-size:12px">Choisissez une rubrique.</p></div><button class="btn" type="button" id="backFromChooser">← Retour à l’accueil</button></div><div class="cards">'+items.map(item=>'<button class="module-card" type="button" data-create-module="'+esc(item.key)+'"><h4>'+esc(item.title)+'</h4><p>'+esc(item.description)+'</p><span class="tag" style="margin-top:12px">Créer une fiche →</span></button>').join('')+'</div></div>';
+  $('backFromChooser').addEventListener('click',()=>{choosingCreation=false;activeModule=creationReturnModule;render();});
+}
+
+function renderEditorPage(){
+  const module=editing.module,record=editing.record,def=definitions[module],payload=record?.payload||{};
+  const categoryOptions=Object.entries(definitions).filter(([key])=>key!==module&&key!=='company');
+  const categoryMarkup=categoryOptions.map(([key,item])=>'<label class="category-pick"><input type="checkbox" name="categories" value="'+esc(key)+'" '+((payload.categories||[]).includes(key)?'checked':'')+'><span>'+esc(item.title)+'</span></label>').join('');
+  $('content').innerHTML='<div class="editor-page">'+
+    '<div class="editor-page-head"><div><div class="eyebrow">'+(record?'Fiche existante':'Nouvelle fiche')+'</div><h3>'+(record?'Modifier : ':'Créer : ')+esc(def.title)+'</h3><p style="margin:4px 0 0;font-size:12px">Tous les changements sont enregistrés automatiquement.</p></div><div style="display:flex;align-items:center;gap:10px"><span class="autosave" id="autosaveStatus">● Sauvegarde auto activée</span><button class="btn" type="button" id="backToCategory">'+(editorReturnToChooser?'← Retour au choix':'← Retour à la rubrique')+'</button></div></div>'+
+    '<form id="pageRecordForm" class="editor-section" autocomplete="off"><div class="form-grid">'+def.fields.map(f=>{
+      const key=f[0],value=payload[key]??'',type=f[2],required=f[3]===true,options=f[4],nameFormat=module==='employees'&&key==='first_name'?'first':module==='employees'&&key==='last_name'?'last':'';let control='';
+      if(type==='textarea')control='<textarea class="field" name="'+key+'" data-autosave '+(required?'required':'')+'>'+esc(value)+'</textarea>';
+      else if(type==='select')control='<select class="field" name="'+key+'" data-autosave '+(required?'required':'')+'><option value="">— Sélectionner —</option>'+options.map(v=>'<option value="'+esc(v)+'" '+(value===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>';
+      else control='<input class="field" name="'+key+'" type="'+type+'" value="'+esc(value)+'" data-autosave '+(nameFormat?'data-name-format="'+nameFormat+'" ':'')+(required?'required':'')+(type==='number'?' step="0.01" min="0"':'')+'>';
+      return '<div class="form-row '+(type==='textarea'?'full':'')+'"><label>'+esc(f[1])+(required?' *':'')+'</label>'+control+'</div>';
+    }).join('')+'</div>'+
+    '<div style="height:1px;background:var(--border-soft);margin:18px 0"></div><h4 style="margin:0 0 8px">Classement complémentaire</h4><p style="margin:0 0 12px;font-size:12px">Cette fiche sera enregistrée dans sa rubrique principale et pourra apparaître dans d’autres catégories.</p><div class="category-picks">'+categoryMarkup+'</div>'+
+    '<div class="notice" id="saveFeedback">Les informations sont sauvegardées au fur et à mesure.</div></form></div>';
+  const form=$('pageRecordForm');
+  form.addEventListener('input',event=>{formatEmployeeNameInput(event);scheduleAutoSave();});
+  form.addEventListener('change',scheduleAutoSave);
+  $('backToCategory').addEventListener('click',leaveEditor);
+}
+
+let autoSaveTimer=null,autoSavePromise=null;
+
+function setSaveStatus(message,isError=false){
+  const status=$('autosaveStatus'),feedback=$('saveFeedback');
+  if(status){status.textContent=message;status.style.color=isError?'var(--rose)':'var(--emerald)';}
+  if(feedback)feedback.textContent=isError?message:'Les informations sont sauvegardées automatiquement dans Univers entreprise.';
+}
+
+function collectEditorPayload(){
+  const form=$('pageRecordForm'),payload={};
+  definitions[editing.module].fields.forEach(f=>{
+    const value=new FormData(form).get(f[0]);
+    payload[f[0]]=value===null?'':(f[2]==='number'&&value!==''?Number(value):String(value??'').trim());
+  });
+  payload.categories=[...form.querySelectorAll('input[name="categories"]:checked')].map(input=>input.value);
+  return payload;
+}
+
+function formatEmployeeNameInput(event){
+  const input=event.target;
+  if(!input.matches('[data-name-format]'))return;
+  const start=input.selectionStart,end=input.selectionEnd,raw=input.value;
+  const formatted=input.dataset.nameFormat==='last'?raw.toLocaleUpperCase('fr-FR'):raw.toLocaleLowerCase('fr-FR').replace(/^[\p{L}]/u,char=>char.toLocaleUpperCase('fr-FR'));
+  if(formatted!==raw){input.value=formatted;try{input.setSelectionRange(start,end);}catch{}}
+}
+
+function scheduleAutoSave(){
+  if(!editing||!canEdit())return;
+  setSaveStatus('Modification détectée · sauvegarde…');
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer=setTimeout(()=>saveDraft(),650);
+}
+
+async function saveDraft(){
+  if(!editing||!user?.id||user.is_anonymous)return false;
+  if(autoSavePromise){
+    try{await autoSavePromise;}catch{return false;}
+    if(!editing)return true;
+    return saveDraft();
+  }
+  const form=$('pageRecordForm');if(!form)return true;
+  const payload=collectEditorPayload(),module=editing.module,record=editing.record;
+  const hasContent=definitions[module].fields.some(f=>String(payload[f[0]]??'').trim()!=='')||payload.categories.length>0;
+  if(!hasContent){setSaveStatus('En attente de votre première information.');return true;}
+  const work=(async()=>{
+    setSaveStatus('● Enregistrement en cours…');
+    if(record?.id){
+      const {error}=await supabase.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('owner_id',user.id).eq('app_slug',APP).eq('id',record.id);
+      if(error)throw error;
+      if(editing)editing.record={...record,payload};
+    }else{
+      const recordKey=module==='company'?'profile':crypto.randomUUID();
+      const {data,error}=await supabase.from('app_records').insert({owner_id:user.id,app_slug:APP,module_key:module,record_key:recordKey,payload}).select('id,record_key,module_key,payload,created_at,updated_at').single();
+      if(error)throw error;
+      if(editing)editing.record=data;
+    }
+  })();
+  autoSavePromise=work;
+  try{
+    await work;
+    setSaveStatus('✓ Enregistré automatiquement');
+    return true;
+  }catch(error){
+    setSaveStatus('Erreur de sauvegarde : '+(error.message||error),true);
+    return false;
+  }finally{autoSavePromise=null;}
+}
+
+async function leaveEditor(){
+  clearTimeout(autoSaveTimer);
+  const saved=await saveDraft();
+  if(!saved)return;
+  const returnToChooser=editorReturnToChooser;
+  editing=null;
+  try{await loadRecords();}catch(e){console.warn(e);}
+  if(returnToChooser){choosingCreation=true;editorReturnToChooser=false;}
+  else{choosingCreation=false;}
+  render();
+}
+
+async function deleteRecord(module,key){
+  if(!canEdit()||!confirm('Supprimer définitivement cet élément ?'))return;
+  if(module==='company'){toast('La fiche entreprise principale ne peut pas être supprimée.');return;}
+  const result=await supabase.from('app_records').delete().eq('owner_id',user.id).eq('app_slug',APP).eq('module_key',module).eq('record_key',key);
+  if(result.error)throw result.error;
+  await loadRecords();render();toast('Élément supprimé.');
+}
+
+function render(){
+  $('app').classList.toggle('editor-mode',!!editing||choosingCreation);
+  const copy=moduleCopy[activeModule]||moduleCopy.overview;
+  if($('heroEyebrow'))$('heroEyebrow').textContent=copy[0];
+  if($('heroTitle'))$('heroTitle').textContent=copy[1];
+  if($('heroText'))$('heroText').textContent=copy[2];
+  const stats=$('stats');if(stats)stats.hidden=activeModule!=='overview';
+  document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.module===activeModule));
+  if(choosingCreation){renderCreationChooser();return;}
+  if(editing){renderEditorPage();return;}
+  if(activeModule==='overview')renderOverview();
+  else if(activeModule==='lexicon')renderLexicon();
+  else if(activeModule==='legislation')renderLegislation();
+  else renderModule(activeModule);
+}
+
+$('nav').addEventListener('click',event=>{
+  const button=event.target.closest('[data-module]');
+  if(!button)return;
+  if(!user){toast('Connectez-vous depuis Univers pour ouvrir les rubriques.');return;}
+  if(editing){
+    clearTimeout(autoSaveTimer);
+    leaveEditor().then(()=>{choosingCreation=false;activeModule=button.dataset.module;render();});
+  }else{
+    choosingCreation=false;
+    activeModule=button.dataset.module;
+    render();
+  }
+});
+
+$('sidebarAdd').addEventListener('click',()=>{
+  if(!user){toast('Connectez-vous depuis Univers pour créer une fiche.');return;}
+  activeModule==='overview'?openCreationChooser():openEditor(activeModule,null);
+});
+
+$('content').addEventListener('click',async event=>{
+  const create=event.target.closest('[data-create-module]');
+  if(create){openEditor(create.dataset.createModule,null);return;}
+  const go=event.target.closest('[data-go]');
+  if(go){choosingCreation=false;activeModule=go.dataset.go;render();return;}
+  const edit=event.target.closest('[data-edit]');
+  if(edit){
+    const row=rowsFor(edit.dataset.edit).find(r=>r.record_key===edit.dataset.key);
+    if(!row){toast('Cette fiche est introuvable.');return;}
+    openEditor(edit.dataset.edit,row);
+    return;
+  }
+  const del=event.target.closest('[data-delete]');
+  if(del){
+    try{await deleteRecord(del.dataset.delete,del.dataset.key);}
+    catch(error){toast('Suppression impossible : '+error.message);}
+  }
+});
+
+$('content').addEventListener('input',event=>{
+  if(event.target.id==='tableSearch'){
+    const q=event.target.value.toLocaleLowerCase('fr');
+    document.querySelectorAll('#tableRows tr').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));
+  }
+  if(event.target.id==='lexiconSearch'){
+    const q=event.target.value.toLocaleLowerCase('fr');
+    document.querySelectorAll('[data-lexicon-entry]').forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(q));
+  }
+});
+
+async function activateSession(session){
+  user=session?.user||null;
+  if(!user)throw new Error('La session de travail centrale n’a pas pu être initialisée.');
+  await loadRecords();
+  if($('workspace'))$('workspace').hidden=false;
+  render();
+}
+
+function renderStartupError(error){
+  if($('workspace'))$('workspace').hidden=false;
+  if($('stats'))$('stats').hidden=true;
+  if($('heroEyebrow'))$('heroEyebrow').textContent='Connexion centrale';
+  if($('heroTitle'))$('heroTitle').textContent='Votre espace Univers entreprise';
+  if($('heroText'))$('heroText').textContent='Les données de cette application restent dans l’infrastructure centrale Univers.';
+  if($('content'))$('content').innerHTML='<div class="auth-gate" role="alert"><h3>Connexion Univers nécessaire</h3><p>'+esc(error?.message||'La connexion centrale est indisponible.')+'</p><p>Ouvrez Univers entreprise depuis le centre de pilotage Univers après vous être connecté.</p><p><a href="https://univers.rodolphetorrestirado.com/">Retourner à Univers</a></p></div>';
+}
+
+async function start(){
+  try{
+    const session=await getSession();
+    if(!session)throw new Error('Aucune session Univers active. Ouvrez cette application depuis le centre de pilotage.');
+    await activateSession(session);
+  }catch(error){
+    user=null;records=[];accessLevel='viewer';
+    try{updateStats();}catch{}
+    console.error('Initialisation de Univers entreprise :',error);
+    renderStartupError(error);
+  }
+}
+
+start();
+</script>
+
+<script>
+(function(){
+  const dock=document.getElementById('enterpriseDock');
+  const toggle=document.getElementById('sidebarToggle');
+  if(!dock||!toggle)return;
+  toggle.addEventListener('click',()=>{
+    const expanded=dock.classList.toggle('dock-expanded');
+    toggle.setAttribute('aria-expanded',String(expanded));
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      dock.classList.remove('dock-expanded');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+  document.addEventListener('click',event=>{
+    if(!dock.contains(event.target)&&!toggle.contains(event.target)&&!matchMedia('(hover: hover)').matches){
+      dock.classList.remove('dock-expanded');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+})();
+</script>
+</body>
+</html>
