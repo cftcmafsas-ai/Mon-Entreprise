@@ -87,6 +87,24 @@ body{background-image:linear-gradient(rgba(3,7,18,.80),rgba(3,7,18,.80)),url("./
 #app th,#app td{color:#fff!important}
 #app .field,#app .category-pick,#app .editor-section,#app .table-wrap{background:rgba(3,9,24,.18)!important}
 #app .btn.primary{color:#fff!important}
+
+/* Correctif final de lisibilité : neutralise les anciennes couleurs noires,
+   y compris les éléments du dock et les contenus créés dynamiquement. */
+:root{color-scheme:dark;--text:#fff!important;--muted:#fff!important}
+html,body,#app{color:#fff!important}
+#app :where(*):not(svg):not(path):not(i):not(img){color:#fff!important}
+#app :where(a,a:visited,a:hover,a:active){color:#fff!important}
+#app :where(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,legend,th,td,li,summary,em){color:#fff!important}
+#app :where(button,button *,input,textarea,select,option){color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app :where(input,textarea,select){caret-color:#fff!important}
+#app :where(input,textarea)::placeholder{color:rgba(255,255,255,.78)!important;-webkit-text-fill-color:rgba(255,255,255,.78)!important;opacity:1!important}
+#app :where(.sidebar,.sidebar *,#enterpriseDock,#enterpriseDock *,#nav,#nav *,#sidebarToggle,#sidebarAdd,.dock-toggle,.side-brand,.side-brand *, .side-title,.side-note,.nav button,.nav button *){color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app :where(.sidebar-add,.sidebar-add *,#sidebarToggle,.dock-toggle){color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app :where(.sidebar,.sidebar *,#enterpriseDock,#enterpriseDock *){text-shadow:none!important}
+#app :where(.stat strong,.tag,.secure,.autosave){color:#fff!important}
+#app :where(th,td){color:#fff!important}
+#app :where(.auth-gate,.auth-gate *){color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app :where(input,textarea,select,option){background-color:rgba(3,9,23,.55)!important}
 </style>
 <link rel="stylesheet" href="https://univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
 </head>
